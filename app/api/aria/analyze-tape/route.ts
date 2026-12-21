@@ -1,5 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk'
-import { getAriaClient, ariaGuard } from '@/lib/aria-client'
+import { getUsableAriaClient, ariaGuard } from '@/lib/aria-client'
 import { z } from 'zod'
 import { rateLimit } from '@/lib/rate-limit'
 
@@ -87,7 +87,7 @@ export async function POST(req: Request) {
       { status: 503 }
     )
   }
-  const aria = await getAriaClient()
+  const aria = await getUsableAriaClient()
   if (!aria) {
     return Response.json(
       { error: 'Analysis unavailable — set ANTHROPIC_API_KEY' },

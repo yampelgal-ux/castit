@@ -63,6 +63,17 @@ export async function ariaReady(): Promise<{ ready: boolean; via?: string; reaso
 }
 
 /**
+ * A Claude client only when Aria can actually answer right now. On Vercel the
+ * gateway credentials always exist, so getAriaClient() alone would send calls
+ * to an account with no AI credit and every Aria screen would show an error.
+ * Routes use this so they fall back to their offline behaviour instead.
+ */
+export async function getUsableAriaClient(): Promise<AriaClient | null> {
+  const state = await ariaReady()
+  return state.ready ? getAriaClient() : null
+}
+
+/**
  * Only signed-in CastIt users may use Aria (it costs money per call).
  * Returns a 401 Response to send back, or null when the caller is allowed.
  */

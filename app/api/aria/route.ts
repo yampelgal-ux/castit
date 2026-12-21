@@ -1,5 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk'
-import { getAriaClient, ariaGuard } from '@/lib/aria-client'
+import { getUsableAriaClient, ariaGuard } from '@/lib/aria-client'
 import { z } from 'zod'
 import { rateLimit } from '@/lib/rate-limit'
 
@@ -222,7 +222,7 @@ export async function POST(req: Request) {
     return Response.json({ error: 'Invalid request body' }, { status: 400 })
   }
 
-  const aria = await getAriaClient()
+  const aria = await getUsableAriaClient()
   if (!aria) {
     // graceful demo fallback per mode
     if (body.mode === 'custom_scene' && body.scene?.upcomingLines?.length) {

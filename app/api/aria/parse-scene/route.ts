@@ -1,5 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk'
-import { getAriaClient, ariaGuard } from '@/lib/aria-client'
+import { getUsableAriaClient, ariaGuard } from '@/lib/aria-client'
 import { z } from 'zod'
 import { rateLimit } from '@/lib/rate-limit'
 
@@ -61,7 +61,7 @@ export async function POST(req: Request) {
     return Response.json({ error: 'Invalid request body' }, { status: 400 })
   }
 
-  const aria = await getAriaClient()
+  const aria = await getUsableAriaClient()
   if (!aria) {
     // Demo fallback: parse simple "NAME: line" format from text
     if (body.text) {
