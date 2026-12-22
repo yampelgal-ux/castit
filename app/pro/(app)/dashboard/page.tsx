@@ -10,6 +10,7 @@ import {
   Inbox, Zap, AlertTriangle, ClipboardCheck, BarChart3, Building2,
 } from "lucide-react";
 import { Header } from "@/components/Header";
+import { ModeSwitch } from "@/components/ModeSwitch";
 import { ProDigestCard } from "@/components/ProDigestCard";
 import { AccountButton } from "@/components/AccountButton";
 import { useStore } from "@/lib/store";
@@ -86,6 +87,7 @@ export default function ProDashboardPage() {
         }
         right={
           <>
+            <ModeSwitch />
             <Link href="/notifications" className="p-2 text-text-muted" aria-label="Notifications">
               <Bell className="w-5 h-5" />
             </Link>

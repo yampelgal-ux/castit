@@ -109,6 +109,7 @@ export async function publishMyProfile(userId: string, p: Profile, reels: MyReel
   const isTalent = p.role !== "Casting Pro";
   const baseUsername = (p.username || p.name).toLowerCase().replace(/[^a-z0-9_]/g, "") || `user${userId.slice(0, 6)}`;
 
+  const talentCard = isTalent ? toTalentCard(userId, p, photo, reels, headshots) : null;
   const row = {
     id: userId,
     username: baseUsername,
@@ -116,7 +117,9 @@ export async function publishMyProfile(userId: string, p: Profile, reels: MyReel
     bio: p.bio ?? null,
     photo_url: photo ?? null,
     role: toDbRole(p.role),
-    talent_card: isTalent ? toTalentCard(userId, p, photo, reels, headshots) : null,
+    // A casting director's row leaves talent_card alone, so an account that
+    // switches modes (admins can) keeps its actor reels for when it switches back.
+    ...(talentCard ? { talent_card: talentCard } : {}),
     updated_at: new Date().toISOString(),
   };
 
@@ -132,7 +135,7 @@ export async function publishMyProfile(userId: string, p: Profile, reels: MyReel
     report({ ok: false, error: error.message, at: Date.now(), reels: 0 });
     return;
   }
-  report({ ok: true, at: Date.now(), reels: row.talent_card?.reels?.length ?? 0 });
+  report({ ok: true, at: Date.now(), reels: talentCard?.reels?.length ?? 0 });
 
   if (isTalent) {
     const tc = p.typecast || {};

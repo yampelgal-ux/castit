@@ -28,6 +28,7 @@ import { signOutEverywhere } from "@/lib/cloud/auth";
 import { FeedbackSheet } from "@/components/FeedbackSheet";
 import { AgencyRequests } from "@/components/AgencyRequests";
 import { ProfileCompleteness } from "@/components/ProfileCompleteness";
+import { ModeSwitch } from "@/components/ModeSwitch";
 import { disablePush, enablePush, pushStatus, type PushStatus } from "@/lib/cloud/push";
 import { useT } from "@/lib/i18n";
 import { haptic } from "@/lib/haptics";
@@ -42,6 +43,7 @@ export default function SettingsPage() {
       <Header back title={L("הגדרות", "Settings")} />
       <GuardianBanner />
       <div className="px-4 pt-4 space-y-6">
+        <ModeSwitch variant="card" />
         <ProfileCompleteness />
         <ProfileSection L={L} />
         <VideosSection L={L} />
