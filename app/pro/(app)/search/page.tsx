@@ -174,14 +174,14 @@ export default function ProSearchPage() {
             className="flex-1 h-12 px-4 rounded-2xl bg-bg-elevated border border-border flex items-center gap-2 text-sm text-text-muted"
           >
             <Filter className="w-4 h-4 text-gold" />
-            <span className="flex-1 text-left">
+            <span className="flex-1 text-start">
               {activeCount === 0
                 ? (he ? "הוספת פילטרים לסינון מדויק" : "Add filters to narrow your search")
                 : he ? `${activeCount} פילטרים פעילים` : `${activeCount} filter${activeCount > 1 ? "s" : ""} active`}
             </span>
             <ChevronDown className="w-4 h-4" />
           </button>
-          <div className="h-12 px-4 rounded-2xl bg-gold/10 border border-gold/30 flex flex-col items-center justify-center min-w-[80px]">
+          <div className="h-12 px-4 rounded-2xl bg-hi/20 border border-gold/30 flex flex-col items-center justify-center min-w-[80px]">
             <span className="font-display text-base text-gold tnum leading-none">{ranked.length}</span>
             <span className="text-[0.6875rem] uppercase tracking-wider text-gold/80 leading-none mt-0.5">{t("srch.matches")}</span>
           </div>
@@ -235,7 +235,7 @@ export default function ProSearchPage() {
               key={search.id}
               className={cn(
                 "shrink-0 h-9 ps-3 pe-1 rounded-full border flex items-center gap-1.5 text-xs",
-                activeSaved === search.id ? "border-gold bg-gold/10" : "border-border bg-bg-elevated"
+                activeSaved === search.id ? "border-gold bg-hi/20" : "border-border bg-bg-elevated"
               )}
             >
               <button
@@ -296,7 +296,7 @@ export default function ProSearchPage() {
                   isSelected ? "border-gold/60" : "border-border"
                 )}
               >
-                <RowWrap {...rowProps} className="flex gap-3 p-3 w-full text-left">
+                <RowWrap {...rowProps} className="flex gap-3 p-3 w-full text-start">
                   {selectMode && (
                     <div className="self-center shrink-0">
                       {isSelected ? <CheckSquare className="w-5 h-5 text-gold" /> : <Square className="w-5 h-5 text-text-subtle" />}
@@ -389,7 +389,7 @@ export default function ProSearchPage() {
               </button>
               <button
                 onClick={() => setBulkOpen(true)}
-                className="ml-auto h-9 px-4 rounded-full bg-gold text-on-accent text-xs font-semibold inline-flex items-center gap-1.5"
+                className="ms-auto h-9 px-4 rounded-full bg-gold text-on-accent text-xs font-semibold inline-flex items-center gap-1.5"
               >
                 <Send className="w-3.5 h-3.5" /> Invite all
               </button>
@@ -415,7 +415,7 @@ export default function ProSearchPage() {
 function MatchBadge({ score }: { score: number }) {
   const tone =
     score >= 85 ? "bg-success/15 text-success border-success/30"
-    : score >= 65 ? "bg-gold/15 text-gold border-gold/30"
+    : score >= 65 ? "bg-hi/45 text-gold border-gold/30"
     : "bg-bg text-text-muted border-border";
   return (
     <span className={cn("text-[0.6875rem] tnum font-semibold px-2 py-0.5 rounded-full border whitespace-nowrap", tone)}>
@@ -426,9 +426,9 @@ function MatchBadge({ score }: { score: number }) {
 
 function Chip({ children, onClear }: { children: React.ReactNode; onClear: () => void }) {
   return (
-    <span className="shrink-0 inline-flex items-center gap-1 h-7 pl-2.5 pr-1 rounded-full bg-gold/10 border border-gold/30 text-gold text-[0.6875rem]">
+    <span className="shrink-0 inline-flex items-center gap-1 h-7 ps-2.5 pe-1 rounded-full bg-hi/20 border border-gold/30 text-gold text-[0.6875rem]">
       {children}
-      <button onClick={onClear} className="w-5 h-5 grid place-items-center rounded-full hover:bg-gold/20">
+      <button onClick={onClear} className="w-5 h-5 grid place-items-center rounded-full hover:bg-hi/45">
         <X className="w-3 h-3" />
       </button>
     </span>
@@ -557,7 +557,7 @@ function MultiTags({ label, options, value, onChange, o = (v) => v }: { label: s
               onClick={() => onChange(active ? value.filter((v) => v !== opt) : [...value, opt])}
               className={cn(
                 "h-8 px-3 rounded-full text-xs border transition-colors",
-                active ? "border-gold bg-gold/15 text-gold" : "border-border bg-bg text-text-muted hover:border-border-strong"
+                active ? "border-gold bg-hi/45 text-gold" : "border-border bg-bg text-text-muted hover:border-border-strong"
               )}
             >
               {o(opt)}

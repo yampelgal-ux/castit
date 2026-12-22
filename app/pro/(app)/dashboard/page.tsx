@@ -117,13 +117,13 @@ export default function ProDashboardPage() {
               "block rounded-2xl p-4 border relative overflow-hidden",
               inboxCounts.urgent > 0
                 ? "bg-gradient-to-br from-danger/10 via-bg-elevated to-bg-elevated border-danger/40"
-                : "bg-gradient-to-br from-gold/10 via-bg-elevated to-bg-elevated border-gold/30"
+                : "bg-gradient-to-br from-hi/40 via-bg-elevated to-bg-elevated border-gold/30"
             )}
           >
             <div className="flex items-center gap-3">
               <div className={cn(
                 "w-11 h-11 rounded-xl grid place-items-center shrink-0",
-                inboxCounts.urgent > 0 ? "bg-danger/20 text-danger" : "bg-gold/20 text-gold"
+                inboxCounts.urgent > 0 ? "bg-danger/20 text-danger" : "bg-hi/45 text-gold"
               )}>
                 {inboxCounts.urgent > 0 ? <AlertTriangle className="w-5 h-5" /> : <Inbox className="w-5 h-5" />}
               </div>
@@ -156,7 +156,7 @@ export default function ProDashboardPage() {
             className="block rounded-2xl p-3 bg-bg-elevated border border-gold/30 hover:border-gold/50 transition"
           >
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-gold/15 text-gold grid place-items-center shrink-0">
+              <div className="w-9 h-9 rounded-lg bg-hi/45 text-gold grid place-items-center shrink-0">
                 <Zap className="w-4 h-4" />
               </div>
               <div className="flex-1">
@@ -175,7 +175,7 @@ export default function ProDashboardPage() {
             className="block rounded-2xl p-3 bg-bg-elevated border border-gold/30 hover:border-gold/50 transition"
           >
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-gold/15 text-gold grid place-items-center shrink-0">
+              <div className="w-9 h-9 rounded-lg bg-hi/45 text-gold grid place-items-center shrink-0">
                 <Bell className="w-4 h-4" />
               </div>
               <div className="flex-1 min-w-0">
@@ -254,11 +254,11 @@ export default function ProDashboardPage() {
         {/* Projects hero */}
         <Link
           href="/pro/projects"
-          className="block rounded-3xl p-5 bg-gradient-to-br from-gold/15 via-bg-elevated to-bg-elevated border border-gold/30 relative overflow-hidden"
+          className="block rounded-3xl p-5 bg-gradient-to-br from-hi/40 via-bg-elevated to-bg-elevated border border-gold/30 relative overflow-hidden"
         >
-          <div className="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-gold/15 blur-2xl" />
+          <div className="absolute -end-8 -top-8 w-32 h-32 rounded-full bg-hi/45 blur-2xl" />
           <div className="relative flex items-center gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-gold/20 grid place-items-center shrink-0">
+            <div className="w-14 h-14 rounded-2xl bg-hi/45 grid place-items-center shrink-0">
               <FolderOpen className="w-7 h-7 text-gold" />
             </div>
             <div className="flex-1 min-w-0">
@@ -290,7 +290,7 @@ export default function ProDashboardPage() {
         {/* Empty state */}
         {projects.length === 0 && (
           <section className="rounded-2xl border border-border bg-bg-elevated p-5 text-center">
-            <div className="w-12 h-12 rounded-2xl bg-gold/10 text-gold grid place-items-center mx-auto mb-3">
+            <div className="w-12 h-12 rounded-2xl bg-hi/20 text-gold grid place-items-center mx-auto mb-3">
               <FolderOpen className="w-6 h-6" />
             </div>
             <h3 className="font-display text-lg">{t("pd.empty.title")}</h3>
@@ -314,7 +314,7 @@ function KPI({
   icon: Icon, label, value, tone, href, urgent,
 }: { icon: any; label: string; value: number; tone: "gold" | "plum" | "sage" | "success"; href: string; urgent?: boolean }) {
   const color = {
-    gold:    { bg: "bg-gold/12",    fg: "text-gold" },
+    gold:    { bg: "bg-hi/45",    fg: "text-gold" },
     plum:    { bg: "bg-plum/20",    fg: "text-plum-light" },
     sage:    { bg: "bg-sage/15",    fg: "text-sage" },
     success: { bg: "bg-success/15", fg: "text-success" },
@@ -336,7 +336,7 @@ function KPI({
 function QuickAction({ icon: Icon, label, tone, href }: { icon: any; label: string; tone: "gold" | "violet" | "plum" | "sage"; href: string }) {
   const color = {
     sage:   "bg-sage/15 text-sage border-sage/30",
-    gold:   "bg-gold/10 text-gold border-gold/30",
+    gold:   "bg-hi/20 text-gold border-gold/30",
     violet: "bg-violet/15 text-violet border-violet/30",
     plum:   "bg-plum/15 text-plum-light border-plum-light/30",
   }[tone];
@@ -368,7 +368,7 @@ function PendingRow({ s, i }: { s: Submission; i: number }) {
           <div className="text-sm font-semibold truncate">{s.talentName}</div>
           <div className="text-[0.6875rem] text-text-muted">{timeAgo(s.createdAt, t)}</div>
         </div>
-        <span className="text-[0.6875rem] px-2 py-0.5 rounded-full bg-gold/15 text-gold border border-gold/30 font-semibold uppercase tracking-wider">
+        <span className="text-[0.6875rem] px-2 py-0.5 rounded-full bg-hi/45 text-gold border border-gold/30 font-semibold uppercase tracking-wider">
           {t("pd.review")}
         </span>
       </Link>

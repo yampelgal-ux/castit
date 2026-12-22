@@ -68,7 +68,7 @@ export function ReportSheet({ kind, targetUser, targetId, onClose, onBlocked }: 
 
         {state === "done" ? (
           <div className="px-6 py-10 text-center">
-            <div className="w-12 h-12 mx-auto rounded-full bg-gold/15 text-gold grid place-items-center"><Check className="w-6 h-6" /></div>
+            <div className="w-12 h-12 mx-auto rounded-full bg-hi/45 text-gold grid place-items-center"><Check className="w-6 h-6" /></div>
             <p className="font-semibold mt-4">{L("תודה, הדיווח התקבל", "Thanks, we got your report")}</p>
             <p className="text-sm text-text-muted mt-1">
               {alsoBlock && canBlock
@@ -83,7 +83,7 @@ export function ReportSheet({ kind, targetUser, targetId, onClose, onBlocked }: 
             <div className="space-y-2" role="radiogroup">
               {REASONS.map((r) => (
                 <button key={r.id} role="radio" aria-checked={reason === r.id} onClick={() => setReason(r.id)}
-                  className={`w-full text-start px-4 h-12 rounded-2xl border text-sm flex items-center justify-between ${reason === r.id ? "border-gold bg-gold/10" : "border-border"}`}>
+                  className={`w-full text-start px-4 h-12 rounded-2xl border text-sm flex items-center justify-between ${reason === r.id ? "border-gold bg-hi/20" : "border-border"}`}>
                   {L(r.he, r.en)}
                   {reason === r.id && <Check className="w-4 h-4 text-gold" />}
                 </button>

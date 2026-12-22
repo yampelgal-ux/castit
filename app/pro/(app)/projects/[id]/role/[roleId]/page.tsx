@@ -187,21 +187,21 @@ export default function RoleDetailPage() {
             <div className="font-semibold">{L("הזמנה בוואטסאפ", "Invite on WhatsApp")}</div>
             <div className="text-[0.6875rem] text-text-muted">{L("קישור לשחקנים שעוד לא ב-CastIt", "A link for actors not on CastIt yet")}</div>
           </div>
-          <ChevronRight className="w-4 h-4 text-text-muted rtl:rotate-180" aria-hidden />
+          <ChevronRight className="w-4 h-4 text-text-muted" aria-hidden />
         </button>
 
         <button
           onClick={() => setInviting("board")}
           className="w-full flex items-center gap-2.5 p-2.5 rounded-2xl bg-bg-elevated border border-border hover:border-gold/40 text-sm text-start"
         >
-          <div className="w-8 h-8 rounded-lg bg-gold/15 text-gold grid place-items-center shrink-0">
+          <div className="w-8 h-8 rounded-lg bg-hi/45 text-gold grid place-items-center shrink-0">
             <Megaphone className="w-4 h-4" aria-hidden />
           </div>
           <div className="flex-1">
             <div className="font-semibold">{L("פרסום כאודישן פתוח", "Post as an open audition")}</div>
             <div className="text-[0.6875rem] text-text-muted">{L("כל השחקנים באפליקציה יוכלו להגיש", "Every actor on the app can apply")}</div>
           </div>
-          <ChevronRight className="w-4 h-4 text-text-muted rtl:rotate-180" aria-hidden />
+          <ChevronRight className="w-4 h-4 text-text-muted" aria-hidden />
         </button>
 
         {/* Optional: compare tapes */}
@@ -306,7 +306,7 @@ export default function RoleDetailPage() {
                   <XCircle className="w-3.5 h-3.5" /> {L("דחייה לכולם", "Pass all")}
                 </button>
                 <button onClick={() => bulkApply((sid) => confirmBooked(sid))}
-                  className="h-10 rounded-xl bg-success text-on-accent text-xs font-semibold inline-flex items-center justify-center gap-1.5">
+                  className="h-10 rounded-xl bg-success text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5">
                   <Check className="w-3.5 h-3.5" /> {L("בחירה לכולם", "Select all")}
                 </button>
               </div>
@@ -355,7 +355,7 @@ function Mini({ icon: Icon, label, value }: { icon: any; label: string; value: s
 
 function PipeStat({ label, value, tone }: { label: string; value: number; tone: "gold" | "success" | "sage" }) {
   const colors = {
-    gold:    { bg: "bg-gold/10",    fg: "text-gold" },
+    gold:    { bg: "bg-hi/20",    fg: "text-gold" },
     success: { bg: "bg-success/10", fg: "text-success" },
     sage:    { bg: "bg-sage/10",    fg: "text-sage" },
   }[tone];
@@ -412,7 +412,7 @@ function SubmissionRow({
             : <>{L("הוזמן/ה", "Invited")} {timeAgo(s.createdAt, he)}</>}
         </div>
       </div>
-      {!selectMode && <ChevronRight className="w-4 h-4 text-text-muted shrink-0 rtl:rotate-180" />}
+      {!selectMode && <ChevronRight className="w-4 h-4 text-text-muted shrink-0" />}
     </>
   );
 
@@ -423,7 +423,7 @@ function SubmissionRow({
       transition={{ delay: i * 0.04 }}
       className={cn(
         "rounded-2xl bg-bg-elevated border overflow-hidden transition-colors",
-        selectMode && selected ? "border-gold/50 bg-gold/5" : "border-border"
+        selectMode && selected ? "border-gold/50 bg-hi/20" : "border-border"
       )}
     >
       {selectMode ? (
@@ -459,7 +459,7 @@ function SubmissionRow({
               haptic("medium");
               onAction();
             }}
-            className="h-9 rounded-xl bg-success text-on-accent text-xs font-semibold inline-flex items-center justify-center gap-1.5"
+            className="h-9 rounded-xl bg-success text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5"
           >
             <Check className="w-3.5 h-3.5" /> {L("בחירה", "Select")}
           </button>

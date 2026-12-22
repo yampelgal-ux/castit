@@ -60,7 +60,7 @@ export function TalentNotes({ talentId, talentName }: { talentId: string; talent
         <div className="w-8 h-8 rounded-lg bg-bg grid place-items-center shrink-0">
           <StickyNote className="w-4 h-4 text-text-muted" />
         </div>
-        <div className="flex-1 text-left min-w-0">
+        <div className="flex-1 text-start min-w-0">
           <div className="flex items-center gap-1.5">
             <span className="text-sm font-semibold">{L("הערות פרטיות", "Private notes")}</span>
             <Lock className="w-3 h-3 text-text-subtle" />
@@ -74,7 +74,7 @@ export function TalentNotes({ talentId, talentName }: { talentId: string; talent
         {tags.length > 0 && !open && (
           <div className="flex gap-1 max-w-[120px] overflow-hidden">
             {tags.slice(0, 2).map((t) => (
-              <span key={t} className="text-[0.6875rem] px-1.5 py-0.5 rounded-full bg-gold/10 text-gold border border-gold/30 truncate">
+              <span key={t} className="text-[0.6875rem] px-1.5 py-0.5 rounded-full bg-hi/20 text-gold border border-gold/30 truncate">
                 {t}
               </span>
             ))}
@@ -103,9 +103,9 @@ export function TalentNotes({ talentId, talentName }: { talentId: string; talent
                 {tags.length > 0 && (
                   <div className="flex flex-wrap gap-1.5 mb-2">
                     {tags.map((t) => (
-                      <span key={t} className="inline-flex items-center gap-1 h-7 pl-2.5 pr-1 rounded-full bg-gold/10 border border-gold/30 text-gold text-[0.6875rem]">
+                      <span key={t} className="inline-flex items-center gap-1 h-7 ps-2.5 pe-1 rounded-full bg-hi/20 border border-gold/30 text-gold text-[0.6875rem]">
                         {t}
-                        <button onClick={() => removeTag(t)} className="w-5 h-5 grid place-items-center rounded-full hover:bg-gold/20">
+                        <button onClick={() => removeTag(t)} className="w-5 h-5 grid place-items-center rounded-full hover:bg-hi/45">
                           <X className="w-3 h-3" />
                         </button>
                       </span>
@@ -182,7 +182,7 @@ export function TalentNotes({ talentId, talentName }: { talentId: string; talent
                     <div className="flex gap-1.5 mt-1">
                       {agent.email && (
                         <a href={`mailto:${agent.email}`}
-                          className="flex-1 h-8 rounded-full bg-gold/10 text-gold border border-gold/30 text-[0.6875rem] font-semibold inline-flex items-center justify-center gap-1">
+                          className="flex-1 h-8 rounded-full bg-hi/20 text-gold border border-gold/30 text-[0.6875rem] font-semibold inline-flex items-center justify-center gap-1">
                           <Mail className="w-3 h-3" aria-hidden /> {L("מייל", "Email")}
                         </a>
                       )}
@@ -215,7 +215,7 @@ export function TalentNotes({ talentId, talentName }: { talentId: string; talent
                 onClick={save}
                 className={cn(
                   "w-full h-10 rounded-2xl text-sm font-semibold inline-flex items-center justify-center gap-2",
-                  saved ? "bg-success text-on-accent" : "bg-gold text-on-accent"
+                  saved ? "bg-success text-white" : "bg-gold text-on-accent"
                 )}
               >
                 {saved ? <><Check className="w-4 h-4" aria-hidden /> {L("נשמר", "Saved")}</> : L("שמירת ההערות", "Save notes")}

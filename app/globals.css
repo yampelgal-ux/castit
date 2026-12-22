@@ -54,6 +54,27 @@ html, body {
 
 * { box-sizing: border-box; }
 
+/* ─── Right-to-left ───
+   Icons that point along the reading direction are drawn as in English and
+   mirrored here, so screens never pick a left or right arrow themselves. */
+.lucide-chevron-left:dir(rtl), .lucide-chevron-right:dir(rtl),
+.lucide-arrow-left:dir(rtl), .lucide-arrow-right:dir(rtl),
+.lucide-corner-up-left:dir(rtl), .lucide-undo-2:dir(rtl) { scale: -1 1; }
+/* An empty email or password box shows its Hebrew hint on the right. */
+html[dir="rtl"] input[dir="ltr"]:placeholder-shown { direction: rtl; }
+/* Letter-spacing and capitals are Latin styling; they pull Hebrew words apart. */
+html[lang="he"] :is(.tracking-wide, .tracking-wider, .tracking-widest) { letter-spacing: 0; }
+
+/* Clear keyboard focus everywhere, and a small press response on touch */
+:focus-visible { outline: 2px solid rgb(var(--text)); outline-offset: 2px; }
+:is(input, textarea, select):focus-visible { outline: none; }
+label:focus-within:has(input:focus-visible) { border-color: rgb(var(--text)); }
+:is(input, textarea, select).border:focus-visible { border-color: rgb(var(--text)); box-shadow: 0 0 0 1px rgb(var(--text)); }
+button:not(:disabled):active { filter: brightness(0.94); }
+button:disabled { cursor: not-allowed; }
+input::placeholder, textarea::placeholder { color: rgb(var(--text-subtle)); }
+p, h1, h2, h3 { text-wrap: pretty; }
+
 /* ─── Device frame (desktop "phone mockup", invisible on mobile) ─── */
 .device-frame {
   min-height: 100dvh;

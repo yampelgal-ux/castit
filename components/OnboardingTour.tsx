@@ -112,7 +112,7 @@ export function OnboardingTour() {
   const isLast = step === steps.length - 1;
 
   const toneCls =
-    current.tone === "gold" ? "bg-gold/15 text-gold border-gold/30"
+    current.tone === "gold" ? "bg-hi/45 text-gold border-gold/30"
     : current.tone === "plum" ? "bg-plum/15 text-plum-light border-plum/30"
     : "bg-sage/15 text-sage border-sage/30";
 
@@ -167,7 +167,7 @@ export function OnboardingTour() {
               onClick={dismiss}
               className="block mt-4 h-10 rounded-full bg-bg border border-gold/30 text-xs font-semibold text-gold inline-flex items-center justify-center gap-1.5 w-full"
             >
-              {current.cta.label[i]} <ChevronLeft className="w-3 h-3 ltr:rotate-180" aria-hidden />
+              {current.cta.label[i]} <ChevronRight className="w-3 h-3" aria-hidden />
             </Link>
           )}
 
@@ -178,7 +178,7 @@ export function OnboardingTour() {
                 onClick={prev}
                 className="h-11 px-4 rounded-full bg-bg border border-border text-xs font-semibold inline-flex items-center justify-center gap-1.5 text-text-muted"
               >
-                <ChevronRight className="w-3.5 h-3.5 ltr:rotate-180" aria-hidden /> {he ? "חזרה" : "Back"}
+                <ChevronLeft className="w-3.5 h-3.5" aria-hidden /> {he ? "חזרה" : "Back"}
               </button>
             )}
             <button
@@ -188,7 +188,7 @@ export function OnboardingTour() {
               {isLast ? (
                 <><Check className="w-4 h-4" aria-hidden /> {he ? "יאללה, מתחילים" : "Let's go"}</>
               ) : (
-                <>{he ? "הבא" : "Next"} ({step + 1}/{steps.length}) <ChevronLeft className="w-4 h-4 ltr:rotate-180" aria-hidden /></>
+                <>{he ? "הבא" : "Next"} ({step + 1}/{steps.length}) <ChevronRight className="w-4 h-4" aria-hidden /></>
               )}
             </button>
           </div>

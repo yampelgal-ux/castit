@@ -233,7 +233,7 @@ export function BulkRolesSheet({ projectId, mode, onClose, onCreated }: Props) {
                   className={cn(
                     "rounded-2xl p-3 border transition",
                     keep.has(i)
-                      ? "bg-gold/5 border-gold/30"
+                      ? "bg-hi/20 border-gold/30"
                       : "bg-bg border-border opacity-50"
                   )}
                 >

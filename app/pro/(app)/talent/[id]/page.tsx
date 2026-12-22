@@ -246,7 +246,7 @@ function HistoryRow({ entry, i }: { entry: Entry; i: number }) {
                   <Sparkles className="w-3 h-3" /> Active callback
                 </span>
               )}
-              <ChevronRight className="w-3 h-3 ml-auto text-text-muted" />
+              <ChevronRight className="w-3 h-3 ms-auto text-text-muted" />
             </div>
           </div>
         </div>

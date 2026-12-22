@@ -74,13 +74,13 @@ export function AriaBriefBuilder({ onApply, onOpenManual }: Props) {
   const chips = parsed ? collectChips(parsed) : [];
 
   return (
-    <div className="rounded-2xl bg-gradient-to-br from-gold/8 via-bg-elevated to-plum/8 border border-gold/30 overflow-hidden">
+    <div className="rounded-2xl bg-gradient-to-br from-hi/40 via-bg-elevated to-plum/8 border border-gold/30 overflow-hidden">
       <div className="px-4 pt-3 pb-2 flex items-center gap-2">
         <Sparkles className="w-4 h-4 text-gold" />
         <span className="text-[0.6875rem] uppercase tracking-widest text-gold font-semibold">{L("תארו את התפקיד", "Describe the role")}</span>
         <button
           onClick={onOpenManual}
-          className="ml-auto text-[0.6875rem] text-text-muted inline-flex items-center gap-1 hover:text-text"
+          className="ms-auto text-[0.6875rem] text-text-muted inline-flex items-center gap-1 hover:text-text"
         >
           <Settings2 className="w-3 h-3" /> {L("פילטרים ידניים", "Manual filters")}
         </button>
@@ -146,7 +146,7 @@ export function AriaBriefBuilder({ onApply, onOpenManual }: Props) {
               ) : (
                 <div className="flex flex-wrap gap-1.5">
                   {chips.map((c) => (
-                    <span key={c} className="h-7 px-2.5 rounded-full bg-gold/10 border border-gold/30 text-gold text-[0.6875rem] inline-flex items-center">
+                    <span key={c} className="h-7 px-2.5 rounded-full bg-hi/20 border border-gold/30 text-gold text-[0.6875rem] inline-flex items-center">
                       {c}
                     </span>
                   ))}

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   Search, FolderOpen, Wand2, Zap, Users, Send, ClipboardCheck,
-  ArrowLeft, Sparkles, FileText, PlayCircle, CheckCircle2, Clock,
+  ArrowRight, Sparkles, FileText, PlayCircle, CheckCircle2, Clock,
 } from "lucide-react";
 import { useStore } from "@/lib/store";
 
@@ -108,7 +108,7 @@ export default function GuidePage() {
     <div className="min-h-dvh bg-bg" dir="rtl">
       {/* Hero */}
       <div className="relative overflow-hidden border-b border-border">
-        <div className="absolute inset-0 bg-gradient-to-b from-gold/10 via-transparent to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-hi/40 via-transparent to-transparent pointer-events-none" />
         <div className="absolute -top-20 -left-16 w-72 h-72 rounded-full bg-plum/20 blur-3xl pointer-events-none" />
         <div className="relative max-w-[560px] mx-auto px-6 pt-12 pb-8">
           <div className="font-display text-4xl font-black tracking-editorial">
@@ -146,7 +146,7 @@ export default function GuidePage() {
           >
             <div className="p-5">
               <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-2xl bg-gold/15 grid place-items-center shrink-0">
+                <div className="w-10 h-10 rounded-2xl bg-hi/45 grid place-items-center shrink-0">
                   <s.icon className="w-5 h-5 text-gold" />
                 </div>
                 <div>
@@ -173,7 +173,7 @@ export default function GuidePage() {
                 href={s.href}
                 className="block border-t border-border bg-bg/40 px-5 py-3 text-sm font-semibold text-gold inline-flex items-center gap-1.5 w-full"
               >
-                {s.cta} <ArrowLeft className="w-3.5 h-3.5" />
+                {s.cta} <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             )}
           </motion.div>

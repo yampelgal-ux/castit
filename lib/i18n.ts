@@ -3,10 +3,9 @@ import { create } from "zustand";
 import { useEffect, useState } from "react";
 
 // ─── Lightweight i18n ──────────────────────────────────
-// Document stays LTR (the UI was built LTR-first with physical CSS props).
-// Hebrew text renders correctly via the browser's bidi algorithm + dir="auto"
-// on text containers. The toggle swaps copy, not layout — keeps every screen
-// visually stable in both languages.
+// The whole document follows the language: <html lang dir> is "he rtl" or
+// "en ltr". Write layouts with logical classes (ms-, pe-, start-, text-start)
+// and draw arrows as they look in English; app/globals.css mirrors them in RTL.
 
 export type Lang = "he" | "en";
 
@@ -26,15 +25,24 @@ function initialLang(): Lang {
   return stored === "he" || stored === "en" ? stored : "he";
 }
 
+/** Keep <html lang dir> in step with the chosen language. */
+function reflect(l: Lang) {
+  if (typeof document === "undefined") return;
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === "he" ? "rtl" : "ltr";
+}
+
 export const useLangStore = create<LangState>((set, get) => ({
   lang: "he",
   setLang: (l) => {
+    reflect(l);
     if (typeof window !== "undefined") window.localStorage.setItem(KEY, l);
     set({ lang: l });
   },
   toggle: () => {
     const next: Lang = get().lang === "he" ? "en" : "he";
     if (typeof window !== "undefined") window.localStorage.setItem(KEY, next);
+    reflect(next);
     set({ lang: next });
   },
 }));
@@ -45,10 +53,6 @@ export function useHydrateLang() {
   useEffect(() => {
     const l = initialLang();
     setLang(l);
-    // Reflect on <html> for a11y + screen readers (lang only, not dir)
-    if (typeof document !== "undefined") {
-      document.documentElement.lang = l;
-    }
   }, [setLang]);
 }
 
@@ -58,6 +62,7 @@ type Entry = { en: string; he: string };
 
 const DICT: Record<string, Entry> = {
   // Navigation (talent)
+  "nav.main":          { en: "Main menu",  he: "תפריט ראשי" },
   "nav.feed":          { en: "Feed",       he: "פיד" },
   "nav.discover":      { en: "Discover",   he: "גילוי" },
   "nav.auditions":     { en: "Auditions",  he: "אודישנים" },
@@ -82,6 +87,7 @@ const DICT: Record<string, Entry> = {
   "welcome.proLine1":  { en: "I'm a casting professional", he: "אני איש ליהוק מקצועי" },
 
   // Common actions
+  "common.close":      { en: "Close",    he: "סגירה" },
   "common.next":       { en: "Next",     he: "הבא" },
   "common.back":       { en: "Back",     he: "חזור" },
   "common.skip":       { en: "Skip",     he: "דלג" },
@@ -138,6 +144,7 @@ const DICT: Record<string, Entry> = {
   "picker.gallerySub": { en: "An existing photo", he: "תמונה שכבר קיימת" },
 
   // Aria FAB (shared — appears across talent screens)
+  "fab.open":          { en: "Open Aria, the assistant", he: "פתיחת Aria, העוזרת" },
   "fab.quickActions":  { en: "Quick actions", he: "פעולות מהירות" },
   "fab.heading":       { en: "What does your agent need?", he: "מה הסוכן שלך צריך?" },
   "fab.credits":       { en: "Aria credits remaining", he: "קרדיטים של Aria נותרו" },
@@ -179,7 +186,7 @@ const DICT: Record<string, Entry> = {
   "pd.projectsTitle":  { en: "Projects & Auditions", he: "פרויקטים ואודישנים" },
   "pd.projectsSub":    { en: "Organize tapes by project and role — decide callbacks.", he: "ארגן טייפים לפי פרויקט ותפקיד — החלט על callbacks." },
   "pd.awaiting":       { en: "Awaiting your call", he: "ממתין להחלטתך" },
-  "pd.seeAll":         { en: "See all →", he: "הצג הכל →" },
+  "pd.seeAll":         { en: "See all", he: "הצג הכל" },
   "pd.review":         { en: "Review", he: "סקירה" },
   "pd.empty.title":    { en: "Start your first project", he: "הפרויקט הראשון שלך" },
   "pd.empty.sub":      { en: "Create a casting folder, add roles, then send audition invites to talents you find via search or reels.", he: "פותחים תיקיית ליהוק, מוסיפים תפקידים, ושולחים הזמנות לאודישן לשחקנים מהחיפוש או מהרילים." },

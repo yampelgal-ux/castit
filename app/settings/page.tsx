@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Camera, Upload, Trash2, Bell, Accessibility, Globe, User, Film, Cloud, CloudOff,
-  LogOut, LogIn, Smartphone, Check, Type, Shield, Ban, FileText, AlertTriangle, MessageSquareText, Building2 } from "lucide-react";
+  ChevronRight, LogOut, LogIn, Smartphone, Check, Type, Shield, Ban, FileText, AlertTriangle, MessageSquareText, Building2 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { deleteMyAccount, refreshHidden, unblockUser, useHidden } from "@/lib/cloud/safety";
 import { useTrust } from "@/lib/cloud/trust";
@@ -176,7 +176,7 @@ function ProfileSection({ L }: { L: LFn }) {
       {profile.role !== "Casting Pro" && (
         <Link href="/typecast" className="flex items-center justify-between px-4 py-3 min-h-[56px] text-sm font-semibold">
           {L("נתונים פיזיים ומראה (Typecast)", "Physical details (Typecast)")}
-          <span aria-hidden>‹</span>
+          <ChevronRight className="w-4 h-4 text-text-muted" aria-hidden />
         </Link>
       )}
     </Section>

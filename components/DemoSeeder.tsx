@@ -53,11 +53,11 @@ export function DemoSeeder() {
             initial={{ opacity: 0, y: 20, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.9 }}
-            className="fixed bottom-24 right-4 z-40 max-w-[300px]"
+            className="fixed bottom-24 end-4 z-40 max-w-[300px]"
           >
             <button
               onClick={() => { setShowSheet(true); dismissBadge(); }}
-              className="rounded-2xl bg-gold/95 backdrop-blur text-on-accent px-4 py-3 shadow-2xl flex items-center gap-2.5 text-right"
+              className="rounded-2xl bg-gold/95 backdrop-blur text-on-accent px-4 py-3 shadow-2xl flex items-center gap-2.5 text-end"
             >
               <Sparkles className="w-4 h-4 shrink-0" />
               <div className="flex-1 min-w-0">
@@ -66,7 +66,7 @@ export function DemoSeeder() {
               </div>
               <button
                 onClick={(e) => { e.stopPropagation(); dismissBadge(); }}
-                className="ml-1 opacity-70"
+                className="ms-1 opacity-70"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -87,7 +87,7 @@ export function DemoSeeder() {
               <div className="w-12 h-1 rounded-full bg-border mx-auto mb-4" />
 
               <div className="flex items-center gap-2 mb-1">
-                <div className="w-9 h-9 rounded-xl bg-gold/15 grid place-items-center">
+                <div className="w-9 h-9 rounded-xl bg-hi/45 grid place-items-center">
                   <Sparkles className="w-5 h-5 text-gold" />
                 </div>
                 <h2 className="font-display text-2xl">דמו חי של CastIt</h2>
@@ -140,7 +140,7 @@ function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-start justify-between gap-3 py-1">
       <span className="text-text-muted">{label}</span>
-      <span className="text-text text-right">{value}</span>
+      <span className="text-text text-end">{value}</span>
     </div>
   );
 }

@@ -188,12 +188,12 @@ export default function DiscoverPage() {
             aria-label={lang === "he" ? "סינון" : "Filters"}
             className={cn(
               "relative w-11 h-11 grid place-items-center rounded-full border transition-colors",
-              filtersActive ? "bg-gold/10 border-gold/40 text-gold" : "bg-bg-elevated border-border"
+              filtersActive ? "bg-hi/20 border-gold/40 text-gold" : "bg-bg-elevated border-border"
             )}
           >
             <SlidersHorizontal className="w-4 h-4" />
             {filtersActive && (
-              <span className="absolute -top-1 -right-1 min-w-[16px] h-4 rounded-full bg-gold text-on-accent text-[0.6875rem] font-bold grid place-items-center px-1">
+              <span className="absolute -top-1 -end-1 min-w-[16px] h-4 rounded-full bg-gold text-on-accent text-[0.6875rem] font-bold grid place-items-center px-1">
                 {countActiveFilters(filters)}
               </span>
             )}
@@ -223,13 +223,13 @@ export default function DiscoverPage() {
               <button
                 key={ss.id}
                 onClick={() => loadSavedSearch(ss)}
-                className="shrink-0 h-7 px-3 rounded-full text-[0.6875rem] font-medium border border-gold/30 text-gold bg-gold/8 flex items-center gap-1.5"
+                className="shrink-0 h-7 px-3 rounded-full text-[0.6875rem] font-medium border border-gold/30 text-gold bg-hi/20 flex items-center gap-1.5"
               >
                 <BookmarkCheck className="w-3 h-3" />
                 {ss.name}
                 <span
                   onClick={(e) => { e.stopPropagation(); deleteSavedSearch(ss.id); }}
-                  className="ml-0.5 text-text-muted hover:text-text"
+                  className="ms-0.5 text-text-muted hover:text-text"
                 >
                   ×
                 </span>
@@ -244,7 +244,7 @@ export default function DiscoverPage() {
         <motion.div
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mx-4 mt-4 p-3 rounded-2xl bg-gradient-to-r from-gold/10 to-violet/10 border border-gold/20 flex items-center gap-3"
+          className="mx-4 mt-4 p-3 rounded-2xl bg-gradient-to-r from-hi/40 to-violet/10 border border-gold/20 flex items-center gap-3"
         >
           <Sparkles className="w-4 h-4 text-gold shrink-0" />
           <p className="text-xs text-text">
@@ -291,7 +291,7 @@ export default function DiscoverPage() {
                 cards.push(
                   <div
                     key="featured"
-                    className="col-span-2 rounded-2xl overflow-hidden bg-gradient-to-r from-gold/15 to-violet/15 border border-gold/30 p-4 flex items-center gap-4"
+                    className="col-span-2 rounded-2xl overflow-hidden bg-gradient-to-r from-hi/40 to-violet/15 border border-gold/30 p-4 flex items-center gap-4"
                   >
                     <div className="relative shrink-0">
                       <img
@@ -299,7 +299,7 @@ export default function DiscoverPage() {
                         alt={FEATURED_TALENT!.name}
                         className="w-16 h-16 rounded-full object-cover border-2 border-gold/40"
                       />
-                      <span className="absolute -top-1 -right-1 px-1.5 py-0.5 rounded-full bg-gold text-on-accent text-[0.6875rem] font-bold uppercase tracking-wide">
+                      <span className="absolute -top-1 -end-1 px-1.5 py-0.5 rounded-full bg-gold text-on-accent text-[0.6875rem] font-bold uppercase tracking-wide">
                         Featured
                       </span>
                     </div>
@@ -340,7 +340,7 @@ export default function DiscoverPage() {
 
                     {filtersActive && (
                       <div className={cn(
-                        "absolute top-2 left-2 px-2 py-1 rounded-full text-[0.6875rem] font-bold tnum backdrop-blur",
+                        "absolute top-2 start-2 px-2 py-1 rounded-full text-[0.6875rem] font-bold tnum backdrop-blur",
                         score >= 80 ? "bg-success/90 text-white"
                           : score >= 60 ? "bg-gold/90 text-on-accent"
                           : "bg-bg/80 text-text border border-border"
@@ -350,12 +350,12 @@ export default function DiscoverPage() {
                     )}
 
                     {t.verified && (
-                      <div className="absolute top-2 right-2">
+                      <div className="absolute top-2 end-2">
                         <VerifiedBadge />
                       </div>
                     )}
 
-                    <div className="absolute bottom-2 left-2 right-2 space-y-1">
+                    <div className="absolute bottom-2 start-2 end-2 space-y-1">
                       <div className="text-sm font-semibold text-white truncate">{t.name}</div>
                       <div className="flex items-center gap-2 text-[0.6875rem] text-white/80">
                         <span className="tnum">{t.typecast.heightCm}cm</span>
@@ -478,7 +478,7 @@ function FilterSheet({
             </button>
           </div>
 
-          <div className="space-y-7 max-h-[62vh] overflow-y-auto no-scrollbar pr-1">
+          <div className="space-y-7 max-h-[62vh] overflow-y-auto no-scrollbar pe-1">
             {/* Height */}
             <Section title="Height" value={`${filters.heightMin}–${filters.heightMax} cm`}>
               <div className="space-y-2">
@@ -497,7 +497,7 @@ function FilterSheet({
                       }}
                       className="flex-1 accent-gold"
                     />
-                    <span className="text-xs tnum w-10 text-right">{filters[key as "heightMin" | "heightMax"]}</span>
+                    <span className="text-xs tnum w-10 text-end">{filters[key as "heightMin" | "heightMax"]}</span>
                   </div>
                 ))}
               </div>

@@ -120,11 +120,11 @@ export function LoginForm({ variant = "any" }: { variant?: "any" | "pro" }) {
           disabled={!valid || loading}
           className={cn(
             "flex items-center justify-center gap-2 w-full h-14 rounded-2xl font-semibold",
-            valid && !loading ? "bg-gold text-on-accent" : "bg-bg-elevated text-text-subtle"
+            valid && !loading ? "bg-gold text-on-accent" : "bg-border/70 text-text-muted"
           )}
         >
           {loading ? L("נכנסים…", "Signing in…") : L("כניסה", "Sign in")}
-          {!loading && <ArrowRight className="w-4 h-4 rtl:rotate-180" />}
+          {!loading && <ArrowRight className="w-4 h-4" />}
         </button>
 
         {isCloudConfigured() && (

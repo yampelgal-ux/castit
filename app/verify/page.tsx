@@ -53,7 +53,7 @@ export default function VerifyPage() {
             className={`mt-8 w-full h-14 rounded-2xl font-semibold transition-all flex items-center justify-center gap-2 ${
               selfie && id
                 ? "bg-gold text-on-accent hover:bg-gold-dark"
-                : "bg-bg-elevated text-text-subtle"
+                : "bg-border/70 text-text-muted"
             }`}
           >
             Submit for review <ArrowRight className="w-4 h-4" />
@@ -114,7 +114,7 @@ function UploadCard({
   return (
     <button
       onClick={onClick}
-      className={`w-full p-4 rounded-2xl border flex items-center gap-4 text-left transition-all ${
+      className={`w-full p-4 rounded-2xl border flex items-center gap-4 text-start transition-all ${
         done ? "border-violet/50 bg-violet/5" : "border-border bg-bg-elevated hover:border-border-strong"
       }`}
     >

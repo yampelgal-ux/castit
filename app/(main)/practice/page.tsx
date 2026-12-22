@@ -204,9 +204,9 @@ export default function PracticePage() {
             </p>
           </div>
 
-          <div className="rounded-3xl p-5 bg-gradient-to-br from-gold/15 via-wine/15 to-bg-elevated border border-gold/25">
+          <div className="rounded-3xl p-5 bg-gradient-to-br from-hi/40 via-wine/15 to-bg-elevated border border-gold/25">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-gold/20 grid place-items-center">
+              <div className="w-12 h-12 rounded-2xl bg-hi/45 grid place-items-center">
                 <Sparkles className="w-6 h-6 text-gold" />
               </div>
               <div className="flex-1">
@@ -228,7 +228,7 @@ export default function PracticePage() {
                 <button
                   key={p.id}
                   onClick={() => { setScene(p); haptic("medium"); }}
-                  className="w-full text-left rounded-2xl bg-bg-elevated border border-border p-4 hover:border-gold/40 transition-colors"
+                  className="w-full text-start rounded-2xl bg-bg-elevated border border-border p-4 hover:border-gold/40 transition-colors"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex-1 min-w-0">
@@ -242,7 +242,7 @@ export default function PracticePage() {
                     </div>
                     <span className={cn(
                       "text-[0.6875rem] px-2 py-0.5 rounded-full font-semibold uppercase tracking-wider shrink-0",
-                      p.difficulty === "Advanced" ? "bg-danger/15 text-danger" : "bg-gold/15 text-gold"
+                      p.difficulty === "Advanced" ? "bg-danger/15 text-danger" : "bg-hi/45 text-gold"
                     )}>
                       {p.difficulty}
                     </span>
@@ -269,7 +269,7 @@ export default function PracticePage() {
                   className="w-full flex items-center gap-3 p-3 rounded-2xl bg-bg-elevated border border-border hover:border-gold/40"
                 >
                   <img src={s.thumbnail} alt="" className="w-12 h-12 rounded-xl object-cover" />
-                  <div className="flex-1 text-left">
+                  <div className="flex-1 text-start">
                     <div className="text-sm font-semibold">{s.title}</div>
                     <div className="text-[0.6875rem] text-text-muted">{s.source} · {s.difficulty}</div>
                   </div>
@@ -292,8 +292,8 @@ export default function PracticePage() {
             <span className="font-display text-sm tracking-editorial truncate max-w-[180px]">{scene.title}</span>
             <span className="text-[0.6875rem] text-text-muted">
               Aria plays {scene.partnerCharacter}
-              {partnerSpeaking && <span className="text-gold ml-1.5">● speaking</span>}
-              {listening && <span className="text-terra ml-1.5">● you</span>}
+              {partnerSpeaking && <span className="text-gold ms-1.5">● speaking</span>}
+              {listening && <span className="text-terra ms-1.5">● you</span>}
             </span>
           </div>
         }
@@ -301,7 +301,7 @@ export default function PracticePage() {
           <div className="flex items-center gap-1">
             <button
               onClick={() => setVoiceMode((v) => { if (v) stopSpeaking(); return !v; })}
-              className={cn("p-1.5 rounded-full", voiceMode ? "text-gold bg-gold/10" : "text-text-muted")}
+              className={cn("p-1.5 rounded-full", voiceMode ? "text-gold bg-hi/20" : "text-text-muted")}
               title={voiceMode ? "Voice on" : "Voice off"}
             >
               {voiceMode ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
@@ -324,7 +324,7 @@ export default function PracticePage() {
       />
 
       {/* Context strip */}
-      <div className="mx-4 mt-2 px-3 py-2 rounded-xl bg-gold/8 border border-gold/20">
+      <div className="mx-4 mt-2 px-3 py-2 rounded-xl bg-hi/20 border border-gold/20">
         <p className="text-[0.6875rem] text-gold leading-snug italic">"{scene.context}"</p>
       </div>
 
@@ -332,7 +332,7 @@ export default function PracticePage() {
       <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3">
         {lines.length === 0 && (
           <div className="text-center py-12 px-4">
-            <div className="w-16 h-16 rounded-full bg-gold/15 grid place-items-center mx-auto">
+            <div className="w-16 h-16 rounded-full bg-hi/45 grid place-items-center mx-auto">
               <Mic className="w-7 h-7 text-gold" />
             </div>
             <p className="font-display text-lg mt-4">Start the scene</p>
@@ -351,8 +351,8 @@ export default function PracticePage() {
           >
             <div className={cn(
               "max-w-[82%] rounded-2xl",
-              l.from === "me" && "bg-gold text-on-accent rounded-br-md px-4 py-2.5",
-              l.from === "partner" && "bg-bg-elevated border border-border rounded-bl-md px-4 py-2.5",
+              l.from === "me" && "bg-gold text-on-accent rounded-ee-md px-4 py-2.5",
+              l.from === "partner" && "bg-bg-elevated border border-border rounded-es-md px-4 py-2.5",
               l.from === "coach" && "bg-violet/15 border border-violet/30 text-text px-4 py-3 w-full max-w-full"
             )}>
               {l.from === "coach" && (
@@ -384,7 +384,7 @@ export default function PracticePage() {
 
         {listening && interim && (
           <div className="flex justify-end">
-            <div className="max-w-[82%] px-4 py-2.5 rounded-2xl text-sm bg-gold/20 text-gold border border-gold/40 italic">
+            <div className="max-w-[82%] px-4 py-2.5 rounded-2xl text-sm bg-hi/45 text-gold border border-gold/40 italic">
               {interim}…
             </div>
           </div>
@@ -416,7 +416,7 @@ export default function PracticePage() {
             onClick={toggleListen}
             className={cn(
               "w-12 h-12 rounded-full grid place-items-center transition-all shrink-0",
-              listening ? "bg-terra text-text recording-pulse" : "bg-gold text-on-accent"
+              listening ? "bg-terra text-white recording-pulse" : "bg-gold text-on-accent"
             )}
             aria-label={listening ? "Stop" : "Speak"}
           >

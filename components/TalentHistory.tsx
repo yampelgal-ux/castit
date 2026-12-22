@@ -61,7 +61,7 @@ export function TalentHistory({ talentId, talentName }: Props) {
     <div className="rounded-2xl bg-bg-elevated border border-border overflow-hidden">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="w-full p-4 flex items-center gap-3 text-left"
+        className="w-full p-4 flex items-center gap-3 text-start"
       >
         <div className="w-9 h-9 rounded-xl bg-plum/15 text-plum-light grid place-items-center shrink-0">
           <History className="w-4 h-4" />
@@ -106,7 +106,7 @@ function HistoryRow({ entry, i }: { entry: Entry; i: number }) {
   const he = lang === "he";
   const toneCls =
     meta.tone === "success" ? "text-success bg-success/15 border-success/30"
-    : meta.tone === "gold" ? "text-gold bg-gold/15 border-gold/30"
+    : meta.tone === "gold" ? "text-gold bg-hi/45 border-gold/30"
     : meta.tone === "plum" ? "text-plum-light bg-plum/15 border-plum/30"
     : meta.tone === "sage" ? "text-sage bg-sage/15 border-sage/30"
     : meta.tone === "violet" ? "text-violet bg-violet/15 border-violet/30"
@@ -190,7 +190,7 @@ function HistoryRow({ entry, i }: { entry: Entry; i: number }) {
             {project && role && (
               <Link
                 href={`/pro/projects/${project.id}/role/${role.id}/submission/${sub.id}`}
-                className="ml-auto text-[0.6875rem] text-gold font-semibold"
+                className="ms-auto text-[0.6875rem] text-gold font-semibold"
               >
                 Open →
               </Link>

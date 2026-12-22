@@ -84,7 +84,7 @@ export function ProProfileView({ isMe, displayName, photoUrl, bio }: {
             </div>
             {profile.studio && (
               <p className="text-sm text-text-muted mt-0.5 truncate">
-                <Briefcase className="w-3 h-3 inline mr-1 align-text-bottom" />
+                <Briefcase className="w-3 h-3 inline me-1 align-text-bottom" />
                 {profile.studio}
               </p>
             )}
@@ -123,7 +123,7 @@ export function ProProfileView({ isMe, displayName, photoUrl, bio }: {
                 href="/pro/dashboard"
                 className="h-11 px-4 rounded-full bg-gold text-on-accent text-sm font-semibold inline-flex items-center gap-1.5"
               >
-                {L("לסטודיו", "Studio")} <ChevronRight className="w-4 h-4 rtl:rotate-180" />
+                {L("לסטודיו", "Studio")} <ChevronRight className="w-4 h-4" />
               </Link>
             </>
           ) : !DEMO_MODE ? null : (
@@ -245,7 +245,7 @@ function EditProSheet({ onClose }: { onClose: () => void }) {
         <div className="w-12 h-1 rounded-full bg-border mx-auto mb-4" />
         <div className="flex items-center justify-between mb-4">
           <h2 className="font-display text-2xl">{L("עריכת פרופיל מלהק", "Edit pro profile")}</h2>
-          <button onClick={onClose} className="p-2 -mr-2 text-text-muted"><X className="w-5 h-5" /></button>
+          <button onClick={onClose} className="p-2 -me-2 text-text-muted"><X className="w-5 h-5" /></button>
         </div>
 
         <div className="space-y-3">

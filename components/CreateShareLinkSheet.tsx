@@ -152,13 +152,13 @@ export function CreateShareLinkSheet({ open, onClose, talentIds }: Props) {
                       {previews.length} talent{previews.length !== 1 ? "s" : ""}
                     </h2>
                   </div>
-                  <button onClick={onClose} className="p-2 -mr-2 text-text-muted">
+                  <button onClick={onClose} className="p-2 -me-2 text-text-muted">
                     <X className="w-5 h-5" />
                   </button>
                 </div>
 
                 {/* Talent strip */}
-                <div className="flex items-center -space-x-2 mb-4">
+                <div className="flex items-center -space-x-2 rtl:space-x-reverse mb-4">
                   {previews.slice(0, 8).map((t) => (
                     <img
                       key={t.id}

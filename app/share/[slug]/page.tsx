@@ -71,7 +71,7 @@ export default function SharePage() {
     <div className="min-h-dvh bg-bg pb-16" dir={dir}>
       {/* ── Report header (editorial) ── */}
       <div className="relative border-b border-border overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-gold/8 via-transparent to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-hi/40 via-transparent to-transparent pointer-events-none" />
         <div className="max-w-[680px] mx-auto px-6 py-8 relative">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
@@ -99,7 +99,7 @@ export default function SharePage() {
           </div>
 
           {packet.note && (
-            <div className="mt-4 p-4 rounded-2xl bg-gold/8 border border-gold/25">
+            <div className="mt-4 p-4 rounded-2xl bg-hi/20 border border-gold/25">
               <div className="text-[0.6875rem] uppercase tracking-[0.2em] text-gold font-semibold mb-1.5">
                 {t("report.note")}
               </div>
@@ -156,7 +156,7 @@ function ReportEntry({
       {/* Identity row */}
       <div className="flex items-start gap-4 p-5">
         <div className="relative shrink-0">
-          <span className="absolute -top-1.5 -left-1.5 z-10 w-6 h-6 rounded-full bg-gold text-on-accent text-[0.6875rem] font-bold grid place-items-center font-display">
+          <span className="absolute -top-1.5 -start-1.5 z-10 w-6 h-6 rounded-full bg-gold text-on-accent text-[0.6875rem] font-bold grid place-items-center font-display">
             {index + 1}
           </span>
           <img src={talent.photo} alt={talent.name} className="w-20 h-20 rounded-2xl object-cover" />
@@ -180,7 +180,7 @@ function ReportEntry({
               </span>
             ))}
             {talent.typecast.skills.slice(0, 4).map((s) => (
-              <span key={s} className="text-[0.6875rem] px-2 py-0.5 rounded-full bg-gold/10 border border-gold/25 text-gold">{s}</span>
+              <span key={s} className="text-[0.6875rem] px-2 py-0.5 rounded-full bg-hi/20 border border-gold/25 text-gold">{s}</span>
             ))}
           </div>
         </div>

@@ -67,7 +67,7 @@ export function ProjectTeam({ projectId }: { projectId: string }) {
         <div className="w-8 h-8 rounded-lg bg-bg grid place-items-center shrink-0">
           <Users2 className="w-4 h-4 text-text-muted" />
         </div>
-        <div className="flex-1 text-left">
+        <div className="flex-1 text-start">
           <div className="text-sm font-semibold">Team</div>
           <div className="text-[0.6875rem] text-text-muted">
             {members.length === 0
@@ -76,7 +76,7 @@ export function ProjectTeam({ projectId }: { projectId: string }) {
           </div>
         </div>
         {members.length > 0 && !open && (
-          <div className="flex -space-x-1.5">
+          <div className="flex -space-x-1.5 rtl:space-x-reverse">
             {members.slice(0, 3).map((m) => (
               <div key={m.id} className="w-6 h-6 rounded-full bg-plum/30 border-2 border-bg-elevated text-[0.6875rem] grid place-items-center font-bold">
                 {m.name[0]?.toUpperCase()}

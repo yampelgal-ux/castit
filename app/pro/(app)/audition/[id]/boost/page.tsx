@@ -82,7 +82,7 @@ export default function BoostPage() {
           initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
           className="text-center max-w-sm"
         >
-          <div className="w-20 h-20 rounded-full bg-gold/20 grid place-items-center mx-auto mb-5">
+          <div className="w-20 h-20 rounded-full bg-hi/45 grid place-items-center mx-auto mb-5">
             <Rocket className="w-10 h-10 text-gold" />
           </div>
           <h1 className="font-display text-3xl tracking-editorial">Boost live</h1>
@@ -134,14 +134,14 @@ export default function BoostPage() {
               key={t.id}
               onClick={() => { setSelected(t.id); haptic("light"); }}
               className={cn(
-                "w-full text-left rounded-2xl p-4 border-2 transition-all relative",
+                "w-full text-start rounded-2xl p-4 border-2 transition-all relative",
                 selected === t.id
-                  ? "border-gold bg-gradient-to-br from-gold/10 to-bg-elevated"
+                  ? "border-gold bg-gradient-to-br from-hi/40 to-bg-elevated"
                   : "border-border bg-bg-elevated"
               )}
             >
               {t.badge && (
-                <span className="absolute -top-2 left-4 text-[0.6875rem] uppercase tracking-widest font-bold bg-gold text-on-accent px-2 py-0.5 rounded-full">
+                <span className="absolute -top-2 start-4 text-[0.6875rem] uppercase tracking-widest font-bold bg-gold text-on-accent px-2 py-0.5 rounded-full">
                   {t.badge}
                 </span>
               )}
@@ -150,7 +150,7 @@ export default function BoostPage() {
                   <div className="font-display text-xl">{t.name}</div>
                   <div className="text-[0.6875rem] text-text-muted mt-0.5">{t.duration} · {t.reach}</div>
                 </div>
-                <div className="text-right">
+                <div className="text-end">
                   <div className="font-display text-2xl tnum text-gold">${t.price}</div>
                   <div className="text-[0.6875rem] uppercase tracking-wider text-text-subtle">one-time</div>
                 </div>

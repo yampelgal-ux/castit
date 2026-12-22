@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { Check, ChevronLeft } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { useMyReels } from "@/lib/reels-store";
 import { useT } from "@/lib/i18n";
@@ -43,7 +43,7 @@ export function ProfileCompleteness({ compact = false }: { compact?: boolean }) 
           <span className="block text-sm font-semibold">{he ? `הפרופיל שלך ${pct}% מוכן` : `Your profile is ${pct}% ready`}</span>
           <span className="block text-[0.6875rem] text-text-muted truncate">{he ? `הצעד הבא: ${next.he}` : `Next: ${next.en}`}</span>
         </span>
-        <ChevronLeft className="w-4 h-4 text-text-muted ltr:rotate-180" aria-hidden />
+        <ChevronRight className="w-4 h-4 text-text-muted" aria-hidden />
       </Link>
     );
   }
@@ -65,7 +65,7 @@ export function ProfileCompleteness({ compact = false }: { compact?: boolean }) 
             ) : (
               <Link href={s.href} className="flex items-center gap-2 text-xs font-semibold py-1.5">
                 <span className="w-3.5 h-3.5 rounded-full border-2 border-border-strong" aria-hidden /> {he ? s.he : s.en}
-                <ChevronLeft className="w-3.5 h-3.5 text-text-muted ms-auto ltr:rotate-180" aria-hidden />
+                <ChevronRight className="w-3.5 h-3.5 text-text-muted ms-auto" aria-hidden />
               </Link>
             )}
           </li>

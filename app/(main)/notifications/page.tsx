@@ -36,7 +36,7 @@ const ICON: Record<NotifKind, typeof Bell> = {
 
 const COLOR: Record<NotifKind, string> = {
   invite:       "bg-hi text-on-hi",
-  tape_in:      "bg-gold/15 text-gold",
+  tape_in:      "bg-hi/45 text-gold",
   callback:     "bg-success/15 text-success",
   hold:         "bg-hi text-on-hi",
   avail_check:  "bg-plum/15 text-plum-light",
@@ -44,10 +44,10 @@ const COLOR: Record<NotifKind, string> = {
   booked:       "bg-success/15 text-success",
   rejected:     "bg-danger/10 text-danger",
   vote:         "bg-plum/15 text-plum-light",
-  message:      "bg-gold/15 text-gold",
+  message:      "bg-hi/45 text-gold",
   like:         "bg-danger/10 text-danger",
   comment:      "bg-violet/15 text-violet",
-  casting:      "bg-gold/15 text-gold",
+  casting:      "bg-hi/45 text-gold",
   application:  "bg-success/15 text-success",
   reminder:     "bg-hi text-on-hi",
 };
@@ -151,13 +151,13 @@ export default function NotificationsPage() {
                     transition={{ delay: i * 0.02 }}
                     className={cn(
                       "rounded-2xl border overflow-hidden",
-                      n.read ? "bg-bg-elevated border-border" : "bg-gold/5 border-gold/30"
+                      n.read ? "bg-bg-elevated border-border" : "bg-hi/20 border-gold/30"
                     )}
                   >
                     {n.href ? (
                       <Link href={n.href} onClick={() => handleClick(n)}>{body}</Link>
                     ) : (
-                      <button onClick={() => handleClick(n)} className="w-full text-right">{body}</button>
+                      <button onClick={() => handleClick(n)} className="w-full text-start">{body}</button>
                     )}
                   </motion.div>
                 );

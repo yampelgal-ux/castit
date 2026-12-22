@@ -89,7 +89,7 @@ export default function ComparePage() {
                       disabled={disabled}
                       className={cn(
                         "w-full flex items-center gap-2.5 p-2 rounded-xl border text-start transition-all",
-                        on ? "border-gold bg-gold/10" : "border-border bg-bg",
+                        on ? "border-gold bg-hi/20" : "border-border bg-bg",
                         disabled ? "opacity-40" : ""
                       )}
                     >
@@ -155,7 +155,7 @@ function CompareCard({ s, i, onRemove }: { s: Submission; i: number; onRemove: (
         )}
         <button
           onClick={onRemove}
-          className="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/60 grid place-items-center text-white"
+          className="absolute top-2 end-2 w-7 h-7 rounded-full bg-black/60 grid place-items-center text-white"
         >
           <X className="w-3.5 h-3.5" />
         </button>

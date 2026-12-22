@@ -78,7 +78,7 @@ export default function ProReelsPage() {
               )}
             >
               {L("הכל", "All")}
-              {tab === "All" && <span className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gold rounded-full" />}
+              {tab === "All" && <span className="absolute -bottom-1 start-0 end-0 h-0.5 bg-gold rounded-full" />}
             </button>
             <button
               onClick={() => setTab("Matches")}
@@ -88,7 +88,7 @@ export default function ProReelsPage() {
               )}
             >
               <Sparkles className="w-3 h-3" /> {L("התאמות", "Matches")}
-              {tab === "Matches" && <span className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gold rounded-full" />}
+              {tab === "Matches" && <span className="absolute -bottom-1 start-0 end-0 h-0.5 bg-gold rounded-full" />}
             </button>
           </div>
         </div>

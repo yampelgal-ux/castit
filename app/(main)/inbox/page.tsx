@@ -118,19 +118,19 @@ export default function InboxPage() {
         <ProfileCompleteness compact />
 
         <Link href="/auditions" className="flex items-center gap-2.5 p-3 rounded-2xl bg-bg-elevated border border-border hover:border-gold/40">
-          <div className="w-8 h-8 rounded-lg bg-gold/15 text-gold grid place-items-center shrink-0">
+          <div className="w-8 h-8 rounded-lg bg-hi/45 text-gold grid place-items-center shrink-0">
             <Megaphone className="w-4 h-4" aria-hidden />
           </div>
           <div className="flex-1 min-w-0">
             <div className="text-sm font-semibold">{L("אודישנים פתוחים", "Open auditions")}</div>
             <div className="text-[0.6875rem] text-text-muted">{L("תפקידים שכל אחד/ת יכול/ה להגיש אליהם", "Roles anyone can apply to")}</div>
           </div>
-          <ChevronLeft className="w-4 h-4 text-text-muted ltr:rotate-180" aria-hidden />
+          <ChevronRight className="w-4 h-4 text-text-muted" aria-hidden />
         </Link>
 
         {counts.needTape > 0 && tab === "active" && (
-          <div className="flex items-center gap-2.5 p-3 rounded-2xl bg-gold/10 border border-gold/30">
-            <div className="w-8 h-8 rounded-lg bg-gold/20 text-gold grid place-items-center">
+          <div className="flex items-center gap-2.5 p-3 rounded-2xl bg-hi/20 border border-gold/30">
+            <div className="w-8 h-8 rounded-lg bg-hi/45 text-gold grid place-items-center">
               <Video className="w-4 h-4" />
             </div>
             <div className="flex-1 text-sm">
@@ -215,7 +215,7 @@ function AuditionCard({ item, i }: { item: AuditionItem; i: number }) {
       transition={{ delay: i * 0.04 }}
       className={cn(
         "rounded-2xl border overflow-hidden",
-        urgent ? "border-gold/50 bg-gold/5" : "border-border bg-bg-elevated"
+        urgent ? "border-gold/50 bg-hi/20" : "border-border bg-bg-elevated"
       )}
     >
       <div className="p-4">
@@ -275,7 +275,7 @@ function AuditionCard({ item, i }: { item: AuditionItem; i: number }) {
               </button>
               <button
                 onClick={() => respondAvail(true)}
-                className="h-10 rounded-xl bg-success text-on-accent text-sm font-semibold inline-flex items-center justify-center gap-1.5"
+                className="h-10 rounded-xl bg-success text-white text-sm font-semibold inline-flex items-center justify-center gap-1.5"
               >
                 <CheckCircle2 className="w-4 h-4" /> {L("פנוי/ה", "Available")}
               </button>
@@ -301,7 +301,7 @@ function AuditionCard({ item, i }: { item: AuditionItem; i: number }) {
               </button>
               <button
                 onClick={() => respondOffer(true)}
-                className="h-10 rounded-xl bg-success text-on-accent text-sm font-semibold inline-flex items-center justify-center gap-1.5"
+                className="h-10 rounded-xl bg-success text-white text-sm font-semibold inline-flex items-center justify-center gap-1.5"
               >
                 <CheckCircle2 className="w-4 h-4" /> {L("לקבל את ההצעה", "Accept offer")}
               </button>
@@ -319,7 +319,7 @@ function AuditionCard({ item, i }: { item: AuditionItem; i: number }) {
             href={`/inbox/${s.id}/record`}
             className={cn(
               "w-full h-10 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 active:scale-95 transition-transform",
-              callbackTape ? "bg-success text-on-accent" : "bg-gold text-on-accent"
+              callbackTape ? "bg-success text-white" : "bg-gold text-on-accent"
             )}
           >
             <Video className="w-4 h-4" />
@@ -376,7 +376,7 @@ function InPersonCallback({ s, picked, onPick, title }: { s: Submission; picked:
         ))}
       </div>
       <button disabled={!choice} onClick={() => choice && onPick(choice)}
-        className="w-full h-10 rounded-xl bg-success text-on-accent text-sm font-semibold disabled:opacity-40">
+        className="w-full h-10 rounded-xl bg-success text-white text-sm font-semibold disabled:opacity-40">
         {choice ? L(`לקבוע ל-${fmtTime(new Date(choice))}`, `Book ${fmtTime(new Date(choice))}`) : L("בחר/י שעה", "Choose a time")}
       </button>
     </div>

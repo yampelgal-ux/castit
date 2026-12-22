@@ -64,21 +64,21 @@ function Scenes() {
     <>
       <Link
         href="/studio/coach"
-        className="block w-full p-4 rounded-2xl bg-gradient-to-br from-gold/20 via-violet/10 to-bg-elevated border border-gold/30 text-left flex items-center gap-4"
+        className="block w-full p-4 rounded-2xl bg-gradient-to-br from-hi/40 via-violet/10 to-bg-elevated border border-gold/30 text-start flex items-center gap-4"
       >
-        <div className="w-12 h-12 rounded-xl bg-gold/20 grid place-items-center">
+        <div className="w-12 h-12 rounded-xl bg-hi/45 grid place-items-center">
           <Sparkles className="w-5 h-5 text-gold" />
         </div>
         <div className="flex-1">
           <div className="text-sm font-semibold">{L("תרגול עם מאמן AI", "Practice with AI Coach")}</div>
           <div className="text-[0.6875rem] text-text-muted">{L("מעלים את הטקסט, ואריה משחקת איתך את הסצנה.", "Upload your sides — Aria plays the scene with you.")}</div>
         </div>
-        <ChevronRight className="w-4 h-4 text-text-muted rtl:rotate-180" />
+        <ChevronRight className="w-4 h-4 text-text-muted" />
       </Link>
 
       <Link
         href="/studio/upload"
-        className="block w-full p-4 mt-2 rounded-2xl bg-bg-elevated border border-border text-left flex items-center gap-4"
+        className="block w-full p-4 mt-2 rounded-2xl bg-bg-elevated border border-border text-start flex items-center gap-4"
       >
         <div className="w-12 h-12 rounded-xl bg-bg grid place-items-center">
           <Plus className="w-5 h-5 text-text-muted" />
@@ -116,7 +116,7 @@ function Scenes() {
                     className={cn(
                       "text-[0.6875rem] px-2 py-0.5 rounded-full font-medium",
                       s.difficulty === "Advanced" && "bg-danger/15 text-danger",
-                      s.difficulty === "Intermediate" && "bg-gold/15 text-gold",
+                      s.difficulty === "Intermediate" && "bg-hi/45 text-gold",
                       s.difficulty === "Beginner" && "bg-success/15 text-success"
                     )}
                   >
@@ -142,12 +142,12 @@ function Agent() {
       {/* Agent hero */}
       <Link
         href="/studio/agent"
-        className="block rounded-3xl p-5 bg-gradient-to-br from-gold/10 via-violet/10 to-bg-elevated border border-gold/20"
+        className="block rounded-3xl p-5 bg-gradient-to-br from-hi/40 via-violet/10 to-bg-elevated border border-gold/20"
       >
         <div className="flex items-center gap-4">
           <div className="relative">
             <Avatar seed={seed} size={64} />
-            <span className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-success border-2 border-bg-elevated" />
+            <span className="absolute -bottom-1 -end-1 w-5 h-5 rounded-full bg-success border-2 border-bg-elevated" />
           </div>
           <div className="flex-1">
             <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-violet/15 text-violet text-[0.6875rem] font-semibold">
@@ -163,7 +163,7 @@ function Agent() {
           </p>
         )}
         <div className="mt-4 inline-flex items-center gap-1.5 text-xs text-gold font-semibold">
-          {L("לשיחה", "Open chat")} <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
+          {L("לשיחה", "Open chat")} <ChevronRight className="w-3.5 h-3.5" />
         </div>
       </Link>
 

@@ -161,9 +161,9 @@ export default function ProAnalyticsPage() {
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-3xl p-5 bg-gradient-to-br from-gold/15 via-bg-elevated to-plum/10 border border-gold/30 relative overflow-hidden"
+          className="rounded-3xl p-5 bg-gradient-to-br from-hi/40 via-bg-elevated to-plum/10 border border-gold/30 relative overflow-hidden"
         >
-          <div className="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-gold/10 blur-3xl" />
+          <div className="absolute -end-10 -top-10 w-40 h-40 rounded-full bg-hi/20 blur-3xl" />
           <div className="relative">
             <div className="text-[0.6875rem] uppercase tracking-widest text-gold font-semibold mb-3">
               {t("an.thisSeason")}

@@ -76,7 +76,7 @@ export default function AgencyPage() {
 
 function Notice({ text }: { text: string }) {
   return (
-    <div role="status" className="flex gap-2 p-3 rounded-xl bg-gold/10 border border-gold/30 text-sm">
+    <div role="status" className="flex gap-2 p-3 rounded-xl bg-hi/20 border border-gold/30 text-sm">
       <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-gold" aria-hidden /> {text}
     </div>
   );
@@ -241,7 +241,7 @@ function SubmitTab({ actors, onDone, L }: { actors: RosterEntry[]; onDone: () =>
               return (
                 <button key={a.talent_id} role="checkbox" aria-checked={on}
                   onClick={() => setPick((s) => { const n = new Set(s); if (n.has(a.talent_id)) n.delete(a.talent_id); else n.add(a.talent_id); return n; })}
-                  className={cn("w-full flex items-center gap-3 p-2.5 rounded-2xl border text-start", on ? "border-gold bg-gold/10" : "border-border bg-bg-elevated")}>
+                  className={cn("w-full flex items-center gap-3 p-2.5 rounded-2xl border text-start", on ? "border-gold bg-hi/20" : "border-border bg-bg-elevated")}>
                   <span className={cn("w-6 h-6 rounded-md border grid place-items-center shrink-0", on ? "bg-gold border-gold text-on-accent" : "border-border")}>{on && <Check className="w-4 h-4" />}</span>
                   <TalentPhoto src={a.photo_url} name={a.name ?? ""} className="w-9 h-9 rounded-lg shrink-0" />
                   <span className="flex-1 truncate text-sm font-medium">{a.name || a.username}</span>

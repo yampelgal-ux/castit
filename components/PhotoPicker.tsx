@@ -64,7 +64,7 @@ export function PhotoPicker({
                 <button
                   type="button"
                   onClick={() => cameraRef.current?.click()}
-                  className="rounded-2xl bg-gold/15 border border-gold/30 p-5 flex flex-col items-center gap-2 active:scale-95 transition-transform"
+                  className="rounded-2xl bg-hi/45 border border-gold/30 p-5 flex flex-col items-center gap-2 active:scale-95 transition-transform"
                 >
                   <Camera className="w-7 h-7 text-gold" />
                   <span className="text-sm font-semibold">{t("picker.camera")}</span>

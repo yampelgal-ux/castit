@@ -135,7 +135,7 @@ export function InviteLinkSheet({ role, project, mode = "whatsapp", onClose }: {
           <p className="mt-6 text-sm text-text-muted text-center">{L("טוען…", "Loading…")}</p>
         ) : (
           <div className="flex flex-col">
-            <div className={cn("p-3 rounded-2xl border", link?.listed && !link.closed ? "border-gold/50 bg-gold/5" : "border-border bg-bg", mode === "board" ? "mt-4" : "mt-5 order-last")}>
+            <div className={cn("p-3 rounded-2xl border", link?.listed && !link.closed ? "border-gold/50 bg-hi/20" : "border-border bg-bg", mode === "board" ? "mt-4" : "mt-5 order-last")}>
               <label className="flex items-center justify-between gap-3">
                 <span className="flex items-center gap-2 text-sm font-semibold"><Megaphone className="w-4 h-4 text-gold" aria-hidden /> {L("מופיע בלוח האודישנים הפתוחים", "Listed on the open auditions board")}</span>
                 <input type="checkbox" className="w-5 h-5 shrink-0" checked={!!link?.listed && !link.closed} disabled={busy}

@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import { useT } from "@/lib/i18n";
 
 const TONES = {
-  gold:    "bg-gold/15 text-gold border-gold/30",
+  gold:    "bg-hi/45 text-gold border-gold/30",
   plum:    "bg-plum/20 text-plum-light border-plum-light/30",
   sage:    "bg-sage/15 text-sage border-sage/30",
   success: "bg-success/15 text-success border-success/30",

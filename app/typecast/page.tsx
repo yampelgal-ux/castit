@@ -95,7 +95,7 @@ export default function TypecastPage() {
       {/* Top bar */}
       <div className="sticky top-0 z-40 glass border-b border-border">
         <div className="px-4 h-14 flex items-center justify-between">
-          <button onClick={back} aria-label={lang === "he" ? "חזרה" : "Back"} className="-ml-2 p-2 rounded-full hover:bg-bg-elevated">
+          <button onClick={back} aria-label={lang === "he" ? "חזרה" : "Back"} className="-ms-2 p-2 rounded-full hover:bg-bg-elevated">
             <ChevronLeft className="w-5 h-5" />
           </button>
           <span className="text-xs text-text-muted tnum">{L(`שלב ${step + 1} מתוך ${STEPS.length}`, `Step ${step + 1} of ${STEPS.length}`)}</span>
@@ -113,7 +113,7 @@ export default function TypecastPage() {
 
       {/* Mandatory ID notice */}
       <div className="px-6 pt-3">
-        <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-gold/8 border border-gold/20 text-[0.6875rem] text-gold">
+        <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-hi/20 border border-gold/20 text-[0.6875rem] text-gold">
           <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
           <span>{L("הטייפקאסט הוא תעודת הזהות שלך מול המלהקים. ככל שתמלאי יותר, תופיעי ביותר חיפושים.", "Your typecast is your casting ID. The more you fill in, the more searches you show up in.")}</span>
         </div>
@@ -146,7 +146,7 @@ export default function TypecastPage() {
                     {initials}
                   </div>
                 )}
-                <span className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-gold text-on-accent grid place-items-center shadow-[0_2px_6px_rgba(0,0,0,0.5)]">
+                <span className="absolute -bottom-1 -end-1 w-6 h-6 rounded-full bg-gold text-on-accent grid place-items-center shadow-[0_2px_6px_rgba(0,0,0,0.5)]">
                   <Camera className="w-3 h-3" />
                 </span>
               </PhotoPicker>
@@ -357,7 +357,7 @@ function Slider({
       <div className="flex items-baseline justify-between mb-2">
         <Label>{label}</Label>
         <span className="font-display text-2xl text-gold tnum">
-          {value}<span className="text-text-muted text-sm ml-1 font-sans">{unit}</span>
+          {value}<span className="text-text-muted text-sm ms-1 font-sans">{unit}</span>
         </span>
       </div>
       <input

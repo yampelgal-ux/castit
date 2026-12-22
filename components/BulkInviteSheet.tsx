@@ -126,7 +126,7 @@ export function BulkInviteSheet({ open, onClose, talents, onSent }: Props) {
                 </div>
 
                 {/* Avatar strip */}
-                <div className="flex items-center -space-x-2 mb-4" dir="ltr">
+                <div className="flex items-center -space-x-2 rtl:space-x-reverse mb-4" dir="ltr">
                   {talents.slice(0, 8).map((t) => (
                     <img
                       key={t.id}
@@ -157,7 +157,7 @@ export function BulkInviteSheet({ open, onClose, talents, onSent }: Props) {
                           onClick={() => setProject(p)}
                           className={cn(
                             "flex items-center gap-3 p-3 rounded-2xl border text-start transition-all",
-                            project?.id === p.id ? "border-gold bg-gold/8" : "border-border bg-bg hover:border-border-strong"
+                            project?.id === p.id ? "border-gold bg-hi/20" : "border-border bg-bg hover:border-border-strong"
                           )}
                         >
                           <div
@@ -196,7 +196,7 @@ export function BulkInviteSheet({ open, onClose, talents, onSent }: Props) {
                         )}
 
                         {alreadyOnRole.size > 0 && (
-                          <div className="mt-3 p-2.5 rounded-xl bg-gold/8 border border-gold/30 flex items-start gap-2">
+                          <div className="mt-3 p-2.5 rounded-xl bg-hi/20 border border-gold/30 flex items-start gap-2">
                             <AlertCircle className="w-3.5 h-3.5 text-gold shrink-0 mt-0.5" />
                             <div className="text-[0.6875rem] text-text leading-relaxed flex-1">
                               {he
@@ -292,7 +292,7 @@ function SentConfirmation({ invited, skipped, he }: { invited: number; skipped: 
 function EmptyProjects({ onClose, he }: { onClose: () => void; he: boolean }) {
   return (
     <div className="text-center py-8">
-      <div className="w-14 h-14 rounded-2xl bg-gold/10 text-gold grid place-items-center mx-auto mb-3">
+      <div className="w-14 h-14 rounded-2xl bg-hi/20 text-gold grid place-items-center mx-auto mb-3">
         <FolderOpen className="w-6 h-6" />
       </div>
       <h3 className="font-display text-lg mb-1">{he ? "עוד אין פרויקטים" : "No projects yet"}</h3>
@@ -304,7 +304,7 @@ function EmptyProjects({ onClose, he }: { onClose: () => void; he: boolean }) {
         onClick={onClose}
         className="inline-flex items-center gap-2 mt-5 px-5 h-11 rounded-full bg-gold text-on-accent text-sm font-semibold"
       >
-        {he ? "יצירת פרויקט" : "Create project"} <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+        {he ? "יצירת פרויקט" : "Create project"} <ArrowRight className="w-4 h-4" />
       </a>
     </div>
   );

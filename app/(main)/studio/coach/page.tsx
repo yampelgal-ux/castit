@@ -835,9 +835,9 @@ export default function CoachPage() {
           {lastScene && (
             <button
               onClick={() => resumeScene(lastScene)}
-              className="w-full mt-4 rounded-2xl bg-gradient-to-br from-gold/15 to-bg-elevated border border-gold/30 p-3.5 flex items-center gap-3 text-right active:scale-[0.99] transition-transform"
+              className="w-full mt-4 rounded-2xl bg-gradient-to-br from-hi/40 to-bg-elevated border border-gold/30 p-3.5 flex items-center gap-3 text-start active:scale-[0.99] transition-transform"
             >
-              <div className="w-10 h-10 rounded-xl bg-gold/20 grid place-items-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-hi/45 grid place-items-center shrink-0">
                 <Play className="w-4 h-4 text-gold" />
               </div>
               <div className="flex-1 min-w-0">
@@ -989,7 +989,7 @@ export default function CoachPage() {
                   className={cn(
                     "h-16 rounded-xl flex flex-col items-center justify-center gap-0.5 transition",
                     voiceProfile === v.key
-                      ? "bg-gold/15 border-2 border-gold"
+                      ? "bg-hi/45 border-2 border-gold"
                       : "bg-bg-elevated border border-border"
                   )}
                 >
@@ -1118,7 +1118,7 @@ export default function CoachPage() {
                   onClick={() => setSpeakEnabled((v) => !v)}
                   className={cn(
                     "w-8 h-8 rounded-full grid place-items-center",
-                    speakEnabled ? "bg-gold/15 text-gold" : "bg-bg-elevated border border-border text-text-muted"
+                    speakEnabled ? "bg-hi/45 text-gold" : "bg-bg-elevated border border-border text-text-muted"
                   )}
                   title={speakEnabled ? "כיבוי קול" : "הפעלת קול"}
                 >
@@ -1159,7 +1159,7 @@ export default function CoachPage() {
                 }}
                 className={cn(
                   "relative w-[88px] h-[88px] rounded-full grid place-items-center border-2 transition-colors",
-                  "bg-gradient-to-br from-gold/25 via-plum/15 to-gold/5",
+                  "bg-gradient-to-br from-hi/40 via-plum/15 to-gold/5",
                   speaking ? "border-gold" : listening ? "border-terra" : "border-border-strong"
                 )}
               >
@@ -1250,7 +1250,7 @@ export default function CoachPage() {
             const idx = scene.lines.indexOf(nextUserLine);
             const hint = hints[idx];
             return (
-              <div className="px-4 py-3 border-t border-border bg-gold/5">
+              <div className="px-4 py-3 border-t border-border bg-hi/20">
                 <div className="text-[0.6875rem] text-gold uppercase tracking-widest font-semibold mb-1.5">
                   השורה הבאה שלך · {yourCharacter}
                 </div>

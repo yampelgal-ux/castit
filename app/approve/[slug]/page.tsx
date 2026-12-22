@@ -128,7 +128,7 @@ export default function ApprovePage() {
             <p className="text-sm text-text-muted mt-1">{session.roleName}</p>
           )}
           {session.greeting && (
-            <div className="mt-3 p-3 rounded-2xl bg-gold/8 border border-gold/30 text-xs leading-relaxed" dir="auto">
+            <div className="mt-3 p-3 rounded-2xl bg-hi/20 border border-gold/30 text-xs leading-relaxed" dir="auto">
               {session.greeting}
             </div>
           )}
@@ -197,7 +197,7 @@ export default function ApprovePage() {
 }
 
 const VOTE_META: Record<ApprovalVote, { label: [string, string]; cls: string; icon: typeof ThumbsUp }> = {
-  yes:   { label: ["כן", "Yes"],      cls: "bg-success text-on-accent", icon: ThumbsUp },
+  yes:   { label: ["כן", "Yes"],      cls: "bg-success text-white", icon: ThumbsUp },
   maybe: { label: ["אולי", "Maybe"],  cls: "bg-gold text-on-accent",    icon: HelpCircle },
   no:    { label: ["לא", "No"],       cls: "bg-danger text-white",      icon: ThumbsDown },
 };

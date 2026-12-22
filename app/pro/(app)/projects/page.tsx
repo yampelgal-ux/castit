@@ -266,9 +266,9 @@ function NewProjectSheet({ onClose, onCreated }: { onClose: () => void; onCreate
                 type="button"
                 onClick={() => setMode("full")}
                 className={cn(
-                  "p-3 rounded-2xl border text-right transition",
+                  "p-3 rounded-2xl border text-start transition",
                   mode === "full"
-                    ? "bg-gold/10 border-gold"
+                    ? "bg-hi/20 border-gold"
                     : "bg-bg border-border"
                 )}
               >
@@ -284,7 +284,7 @@ function NewProjectSheet({ onClose, onCreated }: { onClose: () => void; onCreate
                 type="button"
                 onClick={() => setMode("quick")}
                 className={cn(
-                  "p-3 rounded-2xl border text-right transition",
+                  "p-3 rounded-2xl border text-start transition",
                   mode === "quick"
                     ? "bg-plum/10 border-plum"
                     : "bg-bg border-border"

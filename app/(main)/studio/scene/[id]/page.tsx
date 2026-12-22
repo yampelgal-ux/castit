@@ -126,7 +126,7 @@ export default function ScenePage() {
       <div className="relative h-44 overflow-hidden spotlight">
         <img src={scene.thumbnail} alt="" className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/50 to-transparent" />
-        <div className="absolute bottom-4 left-5 right-5">
+        <div className="absolute bottom-4 start-5 end-5">
           <div className="text-[0.6875rem] uppercase tracking-[0.25em] text-gold mb-1">{scene.source}</div>
           <h2 className="font-display text-3xl leading-[0.95] tracking-editorial">{scene.title}</h2>
         </div>
@@ -143,10 +143,10 @@ export default function ScenePage() {
               key={c.name}
               onClick={() => setShowVoicePicker(c.name)}
               className={cn(
-                "shrink-0 flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-full border transition-colors",
+                "shrink-0 flex items-center gap-2 ps-2 pe-3 py-1.5 rounded-full border transition-colors",
                 i === 0
                   ? "bg-plum/15 border-plum/40 text-plum-light"
-                  : "bg-gold/10 border-gold/30 text-gold"
+                  : "bg-hi/20 border-gold/30 text-gold"
               )}
             >
               <span className="text-base leading-none">{voiceLabel.emoji}</span>
@@ -172,7 +172,7 @@ export default function ScenePage() {
               className={cn(
                 "px-4 py-3 rounded-2xl border transition-all",
                 activeLine === i
-                  ? "border-gold/60 bg-gold/8 ring-1 ring-gold/20"
+                  ? "border-gold/60 bg-hi/20 ring-1 ring-gold/20"
                   : line.isYou
                   ? "border-plum/30 bg-plum/5"
                   : "border-border bg-bg-elevated"
@@ -242,7 +242,7 @@ export default function ScenePage() {
             className={cn(
               "flex-1 h-14 rounded-2xl font-semibold flex items-center justify-center gap-3 transition-all",
               recording
-                ? "bg-terra text-text recording-pulse"
+                ? "bg-terra text-white recording-pulse"
                 : "bg-gold text-on-accent hover:bg-gold-dark"
             )}
           >
@@ -345,7 +345,7 @@ function VoicePickerSheet({
                       className={cn(
                         "h-14 rounded-xl border flex flex-col items-center justify-center gap-0.5 transition-all",
                         cv.voice === v
-                          ? "border-gold bg-gold/10"
+                          ? "border-gold bg-hi/20"
                           : "border-border bg-bg hover:border-border-strong"
                       )}
                     >
@@ -365,7 +365,7 @@ function VoicePickerSheet({
                       className={cn(
                         "h-14 rounded-xl border flex flex-col items-center justify-center gap-0.5 transition-all",
                         cv.tone === t
-                          ? "border-gold bg-gold/10"
+                          ? "border-gold bg-hi/20"
                           : "border-border bg-bg hover:border-border-strong"
                       )}
                     >

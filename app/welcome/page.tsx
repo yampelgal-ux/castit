@@ -42,7 +42,7 @@ export default function WelcomePage() {
       {/* Content */}
       <div className="relative z-10 flex flex-col min-h-dvh px-7 pt-16 pb-10">
         {/* Language toggle — top corner */}
-        <div className="absolute top-5 right-5 z-20">
+        <div className="absolute top-5 end-5 z-20">
           <LanguageToggle />
         </div>
 
@@ -72,7 +72,7 @@ export default function WelcomePage() {
             </p>
 
             <div className="mt-5 flex items-center gap-2" dir={dir}>
-              <div className="flex -space-x-2">
+              <div className="flex -space-x-2 rtl:space-x-reverse">
                 <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=80&q=80&auto=format&fit=crop" alt="" className="w-7 h-7 rounded-full object-cover border-2 border-bg" />
                 <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&q=80&auto=format&fit=crop" alt="" className="w-7 h-7 rounded-full object-cover border-2 border-bg" />
                 <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&q=80&auto=format&fit=crop" alt="" className="w-7 h-7 rounded-full object-cover border-2 border-bg" />

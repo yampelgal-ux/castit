@@ -37,8 +37,8 @@ export function BottomNav() {
   const { t } = useT();
 
   return (
-    <nav className="fixed bottom-0 inset-x-0 z-30 max-w-[440px] mx-auto">
-      <div className="glass border-t border-border px-1 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+    <nav aria-label={t("nav.main")} className="fixed bottom-0 inset-x-0 z-30 max-w-[440px] mx-auto">
+      <div className="glass border-t border-border px-1 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
         <div className="flex justify-around items-center">
           {items.map((item) => {
             const { href, icon: Icon, tkey } = item;
@@ -49,24 +49,25 @@ export function BottomNav() {
               <Link
                 key={href}
                 href={href}
+                aria-current={active ? "page" : undefined}
                 onClick={() => haptic("light")}
                 className={cn(
-                  "flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl transition-all relative",
-                  active ? "text-gold" : "text-text-muted hover:text-text"
+                  "flex flex-col items-center gap-0.5 flex-1 min-w-0 min-h-[48px] justify-center rounded-xl transition-colors relative",
+                  active ? "text-text" : "text-text-muted hover:text-text"
                 )}
               >
-                <div className="relative">
+                <div className={cn("relative grid place-items-center h-7 w-12 rounded-full transition-colors", active && "bg-hi text-on-hi")}>
                   <Icon
-                    className={cn("w-5 h-5 transition-transform", active && "scale-110")}
+                    className={"w-5 h-5"}
                     strokeWidth={active ? 2.4 : 2}
                   />
                   {showBadge && unread > 0 && (
-                    <span className="absolute -top-1 -right-1 min-w-[14px] h-3.5 rounded-full bg-danger text-white text-[0.6875rem] font-bold grid place-items-center px-0.5">
+                    <span className="absolute -top-1 end-1.5 min-w-[14px] h-3.5 rounded-full bg-danger text-white text-[0.6875rem] font-bold grid place-items-center px-0.5">
                       {unread > 9 ? "9+" : unread}
                     </span>
                   )}
                 </div>
-                <span className={cn("text-[0.6875rem] font-medium tracking-wide", active && "text-gold")}>
+                <span className={cn("text-[0.6875rem] font-medium", active && "font-bold")}>
                   {label}
                 </span>
               </Link>

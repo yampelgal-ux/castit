@@ -275,9 +275,9 @@ function BuildSession({ onCreated }: { onCreated: () => void }) {
                 key={s.id}
                 onClick={() => toggleSubmission(s.id)}
                 className={cn(
-                  "w-full flex items-center gap-3 p-3 rounded-2xl border transition text-right",
+                  "w-full flex items-center gap-3 p-3 rounded-2xl border transition text-start",
                   selected.has(s.id)
-                    ? "bg-gold/10 border-gold/40"
+                    ? "bg-hi/20 border-gold/40"
                     : "bg-bg-elevated border-border"
                 )}
               >

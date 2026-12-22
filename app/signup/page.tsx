@@ -100,7 +100,7 @@ export default function SignupPage() {
             onClick={() => router.push("/onboarding")}
             className="flex items-center justify-center gap-2 w-full h-14 rounded-2xl font-semibold bg-gold text-on-accent"
           >
-            {L("להמשיך בהגדרה", "Continue setting up")} <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+            {L("להמשיך בהגדרה", "Continue setting up")} <ArrowRight className="w-4 h-4" />
           </button>
         </div>
       </div>
@@ -130,7 +130,7 @@ export default function SignupPage() {
                 onClick={() => setRole(r.id as any)}
                 className={cn(
                   "p-4 rounded-2xl text-start border transition-all",
-                  active ? "border-gold bg-gold/5 ring-1 ring-gold/40" : "border-border bg-bg-elevated"
+                  active ? "border-gold bg-hi/20 ring-1 ring-gold/40" : "border-border bg-bg-elevated"
                 )}
               >
                 <Icon className={cn("w-5 h-5 mb-3", active ? "text-gold" : "text-text-muted")} />
@@ -175,11 +175,11 @@ export default function SignupPage() {
           disabled={!valid || loading}
           className={cn(
             "flex items-center justify-center gap-2 w-full h-14 rounded-2xl font-semibold transition-all",
-            valid && !loading ? "bg-gold text-on-accent hover:bg-gold-dark" : "bg-bg-elevated text-text-subtle"
+            valid && !loading ? "bg-gold text-on-accent hover:bg-gold-dark" : "bg-border/70 text-text-muted"
           )}
         >
           {loading ? L("פותחים חשבון…", "Creating account…") : L("המשך", "Continue")}
-          {!loading && <ArrowRight className="w-4 h-4 rtl:rotate-180" />}
+          {!loading && <ArrowRight className="w-4 h-4" />}
         </button>
 
         <p className="text-center text-[0.6875rem] text-text-subtle leading-relaxed">

@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
-  Inbox, Clock, AlertTriangle, PlayCircle, Send, ChevronLeft,
+  Inbox, Clock, AlertTriangle, PlayCircle, Send, ChevronRight,
   Calendar as CalendarIcon, Sparkles, Filter, Zap,
 } from "lucide-react";
 import { Header } from "@/components/Header";
@@ -30,7 +30,7 @@ const REASON_META: Record<InboxItem["reason"], {
 
 const TONE_CLS: Record<string, string> = {
   danger:  "bg-danger/15 text-danger border-danger/30",
-  gold:    "bg-gold/15 text-gold border-gold/30",
+  gold:    "bg-hi/45 text-gold border-gold/30",
   plum:    "bg-plum/15 text-plum-light border-plum/30",
   sage:    "bg-sage/15 text-sage border-sage/30",
   violet:  "bg-violet/15 text-violet border-violet/30",
@@ -181,7 +181,7 @@ export default function ProInboxPage() {
                         {item.project.title} · {item.role.name}
                       </div>
                     </div>
-                    <ChevronLeft className="w-4 h-4 text-text-muted shrink-0" />
+                    <ChevronRight className="w-4 h-4 text-text-muted shrink-0" />
                   </div>
                 </Link>
               </motion.div>

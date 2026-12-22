@@ -207,7 +207,7 @@ function MessagesContent() {
                 // In casting mode the list is keyed by talent; open (or start) the real chat with them.
                 router.push(isPro && userId && isRealUserId(c.id) ? `/messages?with=${c.id}` : `/messages/${c.id}`)
               }
-              className="w-full flex items-center gap-3 p-3 rounded-2xl bg-bg-elevated border border-border text-left"
+              className="w-full flex items-center gap-3 p-3 rounded-2xl bg-bg-elevated border border-border text-start"
             >
               {c.photo ? (
                 <img src={c.photo} alt={c.name} className="w-12 h-12 rounded-full object-cover shrink-0" />

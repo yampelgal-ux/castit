@@ -63,7 +63,7 @@ export function SidesFileInput({ roleId, value, onChange }: Props) {
   if (value) {
     return (
       <div className="rounded-2xl bg-bg border border-border p-3 flex items-center gap-3">
-        <div className="w-9 h-9 rounded-lg bg-gold/15 text-gold grid place-items-center shrink-0">
+        <div className="w-9 h-9 rounded-lg bg-hi/45 text-gold grid place-items-center shrink-0">
           <FileText className="w-4 h-4" />
         </div>
         <div className="flex-1 min-w-0">
@@ -128,9 +128,9 @@ export function SidesFileViewer({ file }: { file: RoleSidesFile }) {
     <button
       type="button"
       onClick={() => downloadSidesFile(file.blobKey, file.name)}
-      className="w-full rounded-2xl bg-gold/10 border border-gold/30 p-3 flex items-center gap-3 text-right active:scale-[0.99] transition-transform"
+      className="w-full rounded-2xl bg-hi/20 border border-gold/30 p-3 flex items-center gap-3 text-start active:scale-[0.99] transition-transform"
     >
-      <div className="w-10 h-10 rounded-xl bg-gold/20 text-gold grid place-items-center shrink-0">
+      <div className="w-10 h-10 rounded-xl bg-hi/45 text-gold grid place-items-center shrink-0">
         <FileText className="w-5 h-5" />
       </div>
       <div className="flex-1 min-w-0">

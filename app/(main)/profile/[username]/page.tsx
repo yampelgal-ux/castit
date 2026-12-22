@@ -162,7 +162,7 @@ export default function ProfilePage() {
             <h1 className="font-display text-2xl">{talent.name}</h1>
             {talent.verified && <VerifiedBadge />}
             {isMe && streak > 0 && (
-              <div className="ml-1 flex items-center gap-1 px-2 py-0.5 rounded-full bg-orange-500/15 border border-orange-500/30">
+              <div className="ms-1 flex items-center gap-1 px-2 py-0.5 rounded-full bg-orange-500/15 border border-orange-500/30">
                 <Flame className="w-3 h-3 text-orange-400" />
                 <span className="text-[0.6875rem] font-bold text-orange-400 tnum">{streak}</span>
               </div>
@@ -244,7 +244,7 @@ export default function ProfilePage() {
                   </div>
                 </div>
               </div>
-              <button className="mt-3 w-full h-9 rounded-xl border border-gold/30 text-gold text-xs font-semibold bg-gold/5">
+              <button className="mt-3 w-full h-9 rounded-xl border border-gold/30 text-gold text-xs font-semibold bg-hi/20">
                 Upgrade to see all viewers
               </button>
             </div>
@@ -347,7 +347,7 @@ export default function ProfilePage() {
               {DEMO_MODE && !isMe && theirReels.length === 0 && REELS.filter((r) => r.talentId === talent.id).map((r) => (
                 <div key={r.id} className="aspect-[3/4] rounded-md overflow-hidden bg-bg-elevated relative">
                   <img src={r.poster} alt="" className="w-full h-full object-cover" />
-                  <div className="absolute bottom-1 left-1 text-[0.6875rem] text-white font-semibold drop-shadow tnum">▶ {formatNumber(r.likes)}</div>
+                  <div className="absolute bottom-1 start-1 text-[0.6875rem] text-white font-semibold drop-shadow tnum">▶ {formatNumber(r.likes)}</div>
                 </div>
               ))}
             </div>
