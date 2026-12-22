@@ -91,6 +91,9 @@ type AgendaStore = {
   events: AgendaEvent[];
   add: (e: Omit<AgendaEvent, "id">) => AgendaEvent;
   remove: (id: string) => void;
+  update: (id: string, patch: Partial<Omit<AgendaEvent, "id">>) => AgendaEvent | null;
+  /** Put back an event exactly as it was (undo of an edit or delete). */
+  restore: (e: AgendaEvent) => void;
 };
 
 export const useAgendaStore = create<AgendaStore>()(
@@ -103,6 +106,14 @@ export const useAgendaStore = create<AgendaStore>()(
         return ev;
       },
       remove: (id) => set({ events: get().events.filter((x) => x.id !== id) }),
+      update: (id, patch) => {
+        const cur = get().events.find((x) => x.id === id);
+        if (!cur) return null;
+        const next = { ...cur, ...patch, id };
+        set({ events: get().events.map((x) => (x.id === id ? next : x)) });
+        return next;
+      },
+      restore: (e) => set({ events: [...get().events.filter((x) => x.id !== e.id), e] }),
     }),
     { name: "castit_agenda_v1", storage: createJSONStorage(() => localStorage) }
   )
@@ -126,7 +137,7 @@ export function agendaBriefing(userId: string | null): string {
   const now = Date.now();
   const { events, actions, items } = getAgenda(userId, false);
   const fmt = (e: AgendaEvent) =>
-    `- [${e.kind}] ${e.title} — ${e.start}${e.location ? ` @ ${e.location}` : ""}${e.note ? ` (${e.note})` : ""}`;
+    `- ${e.source === "audition" ? "(from an audition)" : `id ${e.id}`} [${e.kind}] ${e.title} — ${e.start}${e.location ? ` @ ${e.location}` : ""}${e.note ? ` (${e.note})` : ""}`;
   const upcoming = events.filter((e) => eventTime(e) >= now - 3600_000).slice(0, 25);
   const active = items.filter((i) => !["booked", "rejected"].includes(i.submission.stage));
   return [

@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 // talent's auditions and calendar; the tools Aria calls (calendar events,
 // reminders, availability) are applied here on the device, with undo.
 
-type DoneAction = { label: string; kind: "event" | "block"; ref: string };
+type DoneAction = { label: string; kind: "event" | "block" | "edit"; ref: string };
 type Msg = { from: "user" | "agent"; text: string; time: string; actions?: DoneAction[] };
 type ToolCall = { id: string; name: string; input: Record<string, unknown> };
 
@@ -40,6 +40,8 @@ export default function AgentChatPage() {
   const { profile, userId } = useStore();
   const addEvent = useAgendaStore((s) => s.add);
   const removeEvent = useAgendaStore((s) => s.remove);
+  const updateEvent = useAgendaStore((s) => s.update);
+  const restoreEvent = useAgendaStore((s) => s.restore);
 
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [text, setText] = useState("");
@@ -103,6 +105,26 @@ export default function AgentChatPage() {
       const when = new Date(eventTime(ev)).toLocaleString(he ? "he-IL" : "en-US", { weekday: "short", hour: "2-digit", minute: "2-digit" });
       return { kind: "event", ref: ev.id, label: `${L("תזכורת", "Reminder")}: ${i.text} · ${when}` };
     }
+    if ((call.name === "update_calendar_event" || call.name === "delete_calendar_event") && i.id) {
+      // Only the user's own and Aria's events can change; audition dates belong to the casting.
+      const before = useAgendaStore.getState().events.find((e) => e.id === i.id);
+      if (!before) return null;
+      if (call.name === "delete_calendar_event") {
+        removeEvent(before.id);
+        return { kind: "edit", ref: JSON.stringify(before), label: `${L("הוסר מהיומן", "Removed")}: ${before.title}` };
+      }
+      const kinds: AgendaKind[] = ["audition", "callback", "shoot", "self_tape", "personal", "reminder"];
+      const patch: Partial<typeof before> = {};
+      if (i.title) patch.title = i.title;
+      if (i.start) { patch.start = toIso(i.start); patch.allDay = i.start.length <= 10; }
+      if (i.kind && kinds.includes(i.kind as AgendaKind)) patch.kind = i.kind as AgendaKind;
+      if (i.location !== undefined) patch.location = i.location || undefined;
+      if (i.note !== undefined) patch.note = i.note || undefined;
+      const after = updateEvent(before.id, patch);
+      if (!after) return null;
+      const when = new Date(eventTime(after)).toLocaleString(he ? "he-IL" : "en-US", { weekday: "short", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" });
+      return { kind: "edit", ref: JSON.stringify(before), label: `${L("עודכן", "Updated")}: ${after.title} · ${when}` };
+    }
     if (call.name === "block_calendar" && i.from) {
       const status = i.status === "available" ? "available" : "busy";
       const before = JSON.stringify(loadBlocks());
@@ -114,6 +136,7 @@ export default function AgentChatPage() {
 
   function undo(a: DoneAction) {
     if (a.kind === "event") removeEvent(a.ref);
+    else if (a.kind === "edit") { try { restoreEvent(JSON.parse(a.ref)); } catch {} }
     else { try { saveBlocks(JSON.parse(a.ref)); } catch {} }
     setUndone((s) => new Set(s).add(a.ref));
   }

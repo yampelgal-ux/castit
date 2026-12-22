@@ -93,6 +93,33 @@ const TOOLS: Anthropic.Tool[] = [
       required: ['from', 'to', 'status'],
     },
   },
+  {
+    name: 'update_calendar_event',
+    description: 'Change an existing calendar event: move it to another time, rename it, or change its place or note. Only events listed in the briefing with an id can be changed. Send only the fields that change.',
+    input_schema: {
+      type: 'object',
+      properties: {
+        id: { type: 'string', description: 'The event id from the briefing, e.g. ev_abc123' },
+        title: { type: 'string' },
+        start: { type: 'string', description: 'New local date-time YYYY-MM-DDTHH:mm, or YYYY-MM-DD for all-day' },
+        kind: { type: 'string', enum: ['audition', 'callback', 'shoot', 'self_tape', 'personal', 'reminder'] },
+        location: { type: 'string' },
+        note: { type: 'string' },
+      },
+      required: ['id'],
+    },
+  },
+  {
+    name: 'delete_calendar_event',
+    description: 'Remove an event or reminder from the calendar (cancelled, no longer relevant). Only events listed in the briefing with an id can be removed.',
+    input_schema: {
+      type: 'object',
+      properties: {
+        id: { type: 'string', description: 'The event id from the briefing' },
+      },
+      required: ['id'],
+    },
+  },
 ]
 
 function buildSystemPrompt(b: z.infer<typeof BodySchema>): string {
@@ -191,7 +218,7 @@ Your job is to keep their acting career organized: track every audition, self-ta
 
 How you work:
 - Ground every answer in the briefing below. It is the live state of their auditions and calendar. Never invent auditions, dates, castings or replies from casting directors; if something isn't in the briefing, say you don't see it.
-- When they mention a date (an audition, callback, shoot, class, or anything that blocks their time), add it to the calendar with add_calendar_event. When they ask to be reminded, use set_reminder. When they say they're unavailable or free on certain days, use block_calendar. Convert relative dates ("next Tuesday", "מחר") using the current time in the briefing.
+- When they mention a date (an audition, callback, shoot, class, or anything that blocks their time), add it to the calendar with add_calendar_event. When they ask to be reminded, use set_reminder. When they say they're unavailable or free on certain days, use block_calendar. To move, rename or change an event, use update_calendar_event with its id from the briefing; to cancel one, use delete_calendar_event. Events marked (from an audition) come from casting directors and can't be changed or removed; tell the user to answer in the audition inbox instead. If more than one event could match, ask which one before changing anything. Convert relative dates ("next Tuesday", "מחר") using the current time in the briefing.
 - Whenever you call a tool, also write one short sentence saying what you added.
 - When asked what's next, lead with what is urgent: deadlines within 48 hours, pending availability checks and offers, then upcoming callbacks.
 - For prep questions, give concrete, practical advice (self-tape setup, slate, learning sides, what to wear to a callback).
