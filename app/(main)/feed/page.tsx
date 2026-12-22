@@ -5,6 +5,7 @@ import { useAllReels } from "@/lib/cloud/talents";
 import { Brand } from "@/components/Brand";
 import { ReelCard } from "@/components/reels/ReelCard";
 import { useT } from "@/lib/i18n";
+import { ModeSwitch } from "@/components/ModeSwitch";
 
 export default function FeedPage() {
   const { lang } = useT();
@@ -18,10 +19,13 @@ export default function FeedPage() {
       {/* Header overlay */}
       <div className="fixed top-0 inset-x-0 z-30 max-w-[440px] mx-auto px-5 pt-4 pb-3 flex items-center justify-between bg-gradient-to-b from-black/70 to-transparent">
         <Brand size="sm" className="text-white" />
-        <Link href="/studio/upload" aria-label={he ? "העלאת סרטון" : "Upload a video"}
-          className="h-9 px-3 rounded-full bg-hi text-on-hi text-xs font-bold inline-flex items-center gap-1.5">
-          <Upload className="w-4 h-4" aria-hidden /> {he ? "סרטון חדש" : "New video"}
-        </Link>
+        <div className="flex items-center gap-2">
+          <ModeSwitch />
+          <Link href="/studio/upload" aria-label={he ? "העלאת סרטון" : "Upload a video"}
+            className="h-9 px-3 rounded-full bg-hi text-on-hi text-xs font-bold inline-flex items-center gap-1.5">
+            <Upload className="w-4 h-4" aria-hidden /> {he ? "סרטון חדש" : "New video"}
+          </Link>
+        </div>
       </div>
 
       {items.map(({ reel, talent }) => <ReelCard key={reel.id} reel={reel} talent={talent!} />)}
