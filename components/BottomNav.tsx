@@ -38,13 +38,13 @@ export function BottomNav() {
 
   return (
     <nav aria-label={t("nav.main")} className="fixed bottom-0 inset-x-0 z-30 max-w-[440px] mx-auto">
-      <div className="glass border-t border-border px-1 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+      <div className="bg-bg-elevated border-t border-border px-1 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
         <div className="flex justify-around items-center">
           {items.map((item) => {
             const { href, icon: Icon, tkey } = item;
             const label = t(tkey);
             const showBadge = !!item.badgeFor;
-            const active = !!pathname && (pathname === href || pathname.startsWith(href + "/") || (href === "/profile/me" && pathname.startsWith("/profile/")));
+            const active = !!pathname && (pathname === href || pathname.startsWith(href + "/"));
             return (
               <Link
                 key={href}
@@ -62,7 +62,7 @@ export function BottomNav() {
                     strokeWidth={active ? 2.4 : 2}
                   />
                   {showBadge && unread > 0 && (
-                    <span className="absolute -top-1 end-1.5 min-w-[14px] h-3.5 rounded-full bg-danger text-white text-[0.6875rem] font-bold grid place-items-center px-0.5">
+                    <span className="absolute -top-1 end-1.5 min-w-[1.125rem] h-[1.125rem] rounded-full bg-danger text-white text-[0.625rem] leading-none font-bold grid place-items-center px-0.5">
                       {unread > 9 ? "9+" : unread}
                     </span>
                   )}

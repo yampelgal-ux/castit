@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { StickyNote, Tag, X, Check, Plus, Lock, UserRound, Mail, Phone } from "lucide-react";
+import { StickyNote, Tag, X, Check, Plus, Lock, UserRound, Mail, Phone, ChevronDown } from "lucide-react";
 import { getTalentNote, setTalentNote, getAllTags, setTalentAgent, type AgentContact } from "@/lib/talent-notes-store";
 import { cn } from "@/lib/utils";
 import { useT } from "@/lib/i18n";
@@ -80,10 +80,7 @@ export function TalentNotes({ talentId, talentName }: { talentId: string; talent
             ))}
           </div>
         )}
-        <span className={cn(
-          "text-text-muted text-xs transition-transform",
-          open ? "rotate-180" : ""
-        )}>▾</span>
+        <ChevronDown className={cn("w-4 h-4 text-text-muted transition-transform", open && "rotate-180")} aria-hidden />
       </button>
 
       <AnimatePresence initial={false}>

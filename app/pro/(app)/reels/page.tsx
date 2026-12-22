@@ -66,7 +66,7 @@ export default function ProReelsPage() {
       <div className="fixed top-0 inset-x-0 z-30 max-w-[440px] mx-auto px-5 pt-4 pb-3 bg-gradient-to-b from-black/70 to-transparent">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="text-[0.6875rem] px-1.5 py-0.5 rounded-full bg-plum/30 text-plum-light font-semibold tracking-wider">PRO</span>
+            <span className="text-[0.6875rem] px-1.5 py-0.5 rounded-full bg-white/20 text-white font-semibold tracking-wider">PRO</span>
             <span className="font-display text-base text-white">{L("גילוי", "Discover")}</span>
           </div>
           <div className="flex items-center gap-3 text-xs">
@@ -78,7 +78,7 @@ export default function ProReelsPage() {
               )}
             >
               {L("הכל", "All")}
-              {tab === "All" && <span className="absolute -bottom-1 start-0 end-0 h-0.5 bg-gold rounded-full" />}
+              {tab === "All" && <span className="absolute -bottom-1 start-0 end-0 h-0.5 bg-hi rounded-full" />}
             </button>
             <button
               onClick={() => setTab("Matches")}
@@ -88,7 +88,7 @@ export default function ProReelsPage() {
               )}
             >
               <Sparkles className="w-3 h-3" /> {L("התאמות", "Matches")}
-              {tab === "Matches" && <span className="absolute -bottom-1 start-0 end-0 h-0.5 bg-gold rounded-full" />}
+              {tab === "Matches" && <span className="absolute -bottom-1 start-0 end-0 h-0.5 bg-hi rounded-full" />}
             </button>
           </div>
         </div>
@@ -118,9 +118,11 @@ export default function ProReelsPage() {
       <div className="snap-feed no-scrollbar bg-black">
         {feed.length === 0 ? (
           <div className="h-dvh flex flex-col items-center justify-center text-center px-6 text-white/70">
-            <Sparkles className="w-10 h-10 text-gold mb-3" />
-            <p className="font-display text-xl text-white">{L("אין התאמות לאודישן הזה", "No matches for this audition")}</p>
-            <p className="text-sm mt-1.5 max-w-xs">{L("נסו בריף פחות מגביל, או עברו ל", "Try a less restrictive brief — or switch to ")}<span className="text-gold">{L("הכל", "All")}</span>.</p>
+            <Sparkles className="w-10 h-10 text-hi mb-3" />
+            <p className="font-display text-xl text-white">{REELS.length === 0 ? L("עוד אין סרטונים", "No videos yet") : L("אין התאמות לאודישן הזה", "No matches for this audition")}</p>
+            <p className="text-sm mt-1.5 max-w-xs">{REELS.length === 0
+              ? L("סרטונים ששחקנים מעלים לפרופיל יופיעו כאן.", "Videos actors add to their profile show up here.")
+              : L("אפשר להקל בדרישות, או לעבור ל״הכל״.", "Try a looser brief, or switch to All.")}</p>
           </div>
         ) : (
           feed.map(({ reel, talent, match }) => (
@@ -171,7 +173,7 @@ function ProReelView({
             "px-2.5 py-1 rounded-full backdrop-blur-md text-xs font-semibold border inline-flex items-center gap-1 tnum text-white",
             match.score >= 85 ? "bg-success/30 border-success/60" : match.score >= 65 ? "bg-hi/30 border-hi/60" : "bg-white/15 border-white/30"
           )}>
-            <Sparkles className="w-3 h-3" /> {match.score}% match
+            <Sparkles className="w-3 h-3" /> {L(`${match.score}% התאמה`, `${match.score}% match`)}
           </span>
         ) : undefined}
         railExtra={

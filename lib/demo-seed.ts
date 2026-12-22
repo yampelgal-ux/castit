@@ -272,7 +272,7 @@ export function seedDemo(): void {
   addNotification({
     audience: "pro",
     kind: "hold",
-    title: "Hold עומד לפוג: Shiran Mor",
+    title: "החזקה עומדת להיגמר: Shiran Mor",
     body: "Maya — Lead · נשארו 12 שעות, החליטי בהקדם",
     href: `/pro/projects/${after.id}/role/${mayaRole.id}/submission/${s_maya_t5.id}`,
   });

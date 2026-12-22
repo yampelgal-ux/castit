@@ -43,14 +43,14 @@ export function BulkRolesSheet({ projectId, mode, onClose, onCreated }: Props) {
       });
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
-        throw new Error(err.error ?? "הזיהוי נכשל, נסה שוב");
+        throw new Error(err.error ?? "הזיהוי נכשל, אפשר לנסות שוב");
       }
       const data: { roles: ParsedRole[] } = await res.json();
-      if (!data.roles?.length) throw new Error("לא זיהיתי תפקידים. נסה טקסט ברור יותר.");
+      if (!data.roles?.length) throw new Error("לא נמצאו תפקידים. כדאי לנסות טקסט ברור יותר.");
       setParsed(data.roles);
       setKeep(new Set(data.roles.map((_, i) => i)));
     } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : "משהו השתבש, נסה שוב");
+      setError(e instanceof Error ? e.message : "משהו השתבש, אפשר לנסות שוב");
     } finally {
       setParsing(false);
     }
@@ -126,7 +126,7 @@ export function BulkRolesSheet({ projectId, mode, onClose, onCreated }: Props) {
               <h2 className="font-display text-2xl">יצירת תפקידים עם Aria</h2>
             </div>
             <p className="text-xs text-text-muted mb-4">
-              העלה casting breakdown או הדבק טקסט — Aria תזהה את כל התפקידים.
+              מעלים או מדביקים את רשימת התפקידים (breakdown), ו-Aria מזהה את כולם.
             </p>
 
             {/* Upload buttons — camera / gallery / file */}
@@ -289,7 +289,7 @@ export function BulkRolesSheet({ projectId, mode, onClose, onCreated }: Props) {
                 keep.size > 0 ? "bg-gold text-on-accent" : "bg-bg text-text-subtle"
               )}
             >
-              <Plus className="w-4 h-4" /> צור {keep.size} תפקיד{keep.size !== 1 ? "ים" : ""}
+              <Plus className="w-4 h-4" /> {keep.size === 1 ? "יצירת תפקיד אחד" : `יצירת ${keep.size} תפקידים`}
             </button>
           </>
         )}

@@ -23,20 +23,14 @@ const SLIDES: Slide[] = [
   // ─── Cover ─────────────────────────────────────────
   {
     id: "cover",
-    eyebrow: "Where talent meets opportunity",
+    eyebrow: "כישרון פוגש הזדמנות",
     title: "CastIt",
-    body: "הפלטפורמה הראשונה שמחברת שחקנים, מלהקים וסוכנויות בתהליך אחד מקצה לקצה — עם AI בלב.",
+    body: "שחקנים, מלהקים וסוכנויות בתהליך אחד, מההזמנה הראשונה ועד החתימה.",
     tone: "gold",
     visual: (
       <div className="space-y-3">
-        <div className="flex items-center justify-center gap-4">
-          <div className="font-display text-[120px] leading-none">
-            Cast<span className="text-gold">It</span>
-          </div>
-        </div>
-        <div className="text-center text-xs text-text-muted uppercase tracking-[0.3em]">
-          הדגמה · 2026
-        </div>
+        <div className="h-3 clapper rounded-full max-w-[240px] mx-auto" aria-hidden />
+        <div className="text-center text-xs text-text-muted">הדגמה · 2026</div>
       </div>
     ),
   },
@@ -45,14 +39,14 @@ const SLIDES: Slide[] = [
   {
     id: "problem",
     eyebrow: "השוק",
-    title: "$4.2B שמנוהל ב-WhatsApp",
-    body: "תעשיית הליהוק עובדת על מיילים, גיליונות ושיחות. אין פלטפורמה אחת שמנהלת את כל התהליך — מההזמנה הראשונית ועד החתימה.",
+    title: "ליהוק שמנוהל בוואטסאפ",
+    body: "הליהוק מתפזר בין מיילים, גיליונות ושיחות, וטייפים הולכים לאיבוד. ב-CastIt כל התהליך במקום אחד.",
     tone: "plum",
     visual: (
       <div className="grid grid-cols-3 gap-3 max-w-md mx-auto">
-        <Stat value="$4.2B" label="שוק גלובלי" />
-        <Stat value="85%" label="self-tape" />
-        <Stat value="0" label="פתרונות שלמים" />
+        <Stat value="1" label="מקום לכל הטייפים" />
+        <Stat value="8" label="שלבים מסודרים" />
+        <Stat value="0" label="קבצים שהלכו לאיבוד" />
       </div>
     ),
   },
@@ -83,7 +77,7 @@ const SLIDES: Slide[] = [
     id: "coach",
     eyebrow: "AI Coach",
     title: "אימון עם שותף וירטואלי",
-    body: "מעלים סצנה (תמונה, טקסט או PDF) → בוחרים את התפקיד שלך, את הקול והטונציה של השותף → מתאמנים. Aria משחקת איתך את הסצנה, מקליטה את הביצוע שלך, שומרת בספרייה.",
+    body: "מעלים סצנה (תמונה או טקסט) ובוחרים את התפקיד שלך, את הקול והטונציה של השותף, ומתאמנים. Aria משחקת איתך את הסצנה, מקליטה את הביצוע שלך, שומרת בספרייה.",
     tone: "plum",
     visual: <CoachVisual />,
     cta: { label: "AI Coach", href: "/studio/coach" },
@@ -166,8 +160,8 @@ export default function TourPage() {
   // Keyboard nav
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (e.key === "ArrowRight" || e.key === " ") next();
-      if (e.key === "ArrowLeft") prev();
+      if (e.key === "ArrowLeft" || e.key === " ") next(); // Hebrew reads right to left
+      if (e.key === "ArrowRight") prev();
       if (e.key === "Escape") setAutoplay(false);
     }
     window.addEventListener("keydown", onKey);
@@ -185,7 +179,7 @@ export default function TourPage() {
         <Link
           href="/welcome"
           className="w-9 h-9 rounded-full bg-bg-elevated/80 backdrop-blur border border-border grid place-items-center text-text-muted hover:text-text"
-          aria-label="Exit tour"
+          aria-label="יציאה מההדגמה"
         >
           <X className="w-4 h-4" />
         </Link>
@@ -207,7 +201,8 @@ export default function TourPage() {
           <button
             key={i}
             onClick={() => setIdx(i)}
-            className={`h-1 rounded-full transition-all ${
+            aria-label={`שקף ${i + 1}`}
+            className={`h-1.5 rounded-full transition-all ${
               i === idx ? "w-8 bg-gold" : i < idx ? "w-1.5 bg-gold/40" : "w-1.5 bg-border"
             }`}
           />
@@ -215,8 +210,8 @@ export default function TourPage() {
       </div>
 
       {/* Counter */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 text-[0.6875rem] uppercase tracking-widest text-text-muted tnum">
-        {idx + 1} / {SLIDES.length}
+      <div className="absolute bottom-7 left-1/2 -translate-x-1/2 z-30 text-[0.6875rem] uppercase tracking-widest text-text-muted tnum">
+        <bdi dir="ltr">{idx + 1} / {SLIDES.length}</bdi>
       </div>
 
       {/* Slide */}
@@ -238,7 +233,7 @@ export default function TourPage() {
 
             {/* Title */}
             <h1 className={`font-display tracking-editorial leading-[1.05] ${
-              slide.id === "cover" ? "text-[88px] sm:text-[120px]" : "text-4xl sm:text-5xl"
+              slide.id === "cover" ? "text-[80px] sm:text-[120px]" : "text-4xl sm:text-5xl"
             }`}>
               {slide.title}
             </h1>
@@ -270,16 +265,16 @@ export default function TourPage() {
       <button
         onClick={prev}
         disabled={idx === 0}
-        className="absolute left-4 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-bg-elevated/80 backdrop-blur border border-border grid place-items-center text-text disabled:opacity-30 hover:bg-bg-elevated"
-        aria-label="Previous"
+        className="absolute start-4 bottom-4 z-30 w-11 h-11 rounded-full bg-bg-elevated/80 backdrop-blur border border-border grid place-items-center text-text disabled:opacity-30 hover:bg-bg-elevated"
+        aria-label="הקודם"
       >
         <ArrowLeft className="w-4 h-4" />
       </button>
       <button
         onClick={next}
         disabled={isLast}
-        className="absolute right-4 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-gold text-on-accent grid place-items-center disabled:opacity-40"
-        aria-label="Next"
+        className="absolute end-4 bottom-4 z-30 w-11 h-11 rounded-full bg-gold text-on-accent grid place-items-center disabled:opacity-40"
+        aria-label="הבא"
       >
         <ArrowRight className="w-4 h-4" />
       </button>
@@ -360,7 +355,7 @@ function CoachVisual() {
         </div>
         <div className="flex justify-start">
           <div className="bg-bg-elevated border border-border rounded-2xl rounded-es-md px-3 py-2 max-w-[80%]">
-            <div className="text-[0.6875rem] text-gold uppercase tracking-widest font-semibold">DAVID</div>
+            <div className="text-[0.6875rem] text-gold uppercase tracking-widest font-semibold">דוד</div>
             <div className="text-[0.6875rem] mt-0.5">It's not about you anymore.</div>
           </div>
         </div>

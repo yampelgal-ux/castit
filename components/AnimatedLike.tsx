@@ -2,6 +2,7 @@
 import { Heart } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n";
 
 export function AnimatedLike({
   active,
@@ -14,8 +15,9 @@ export function AnimatedLike({
   size?: number;
   className?: string;
 }) {
+  const he = useT().lang === "he";
   return (
-    <button onClick={onClick} className={cn("relative", className)} aria-label="Like">
+    <button onClick={onClick} className={cn("relative", className)} aria-label={he ? "לייק" : "Like"} aria-pressed={active}>
       <AnimatePresence mode="wait">
         <motion.span
           key={active ? "on" : "off"}

@@ -66,7 +66,7 @@ export default function TalentDossierPage() {
   if (!talent) {
     return (
       <div className="min-h-dvh bg-bg">
-        <Header back title="Talent" />
+        <Header back title={L("שחקן/ית", "Talent")} />
         <EmptyState icon={Sparkles} title={lang === "en" ? "Talent not found" : "השחקן/ית לא נמצא/ה"} />
       </div>
     );
@@ -85,9 +85,9 @@ export default function TalentDossierPage() {
         right={
           <Link
             href={`/profile/${talent.username}`}
-            className="text-[0.6875rem] text-gold font-semibold"
+            className="inline-flex h-10 items-center px-2 -me-2 text-xs text-gold font-semibold"
           >
-            פרופיל
+            {L("פרופיל", "Profile")}
           </Link>
         }
       />
@@ -166,12 +166,12 @@ export default function TalentDossierPage() {
       {/* History — every submission ever */}
       <div className="px-5 mt-5">
         <div className="text-[0.6875rem] uppercase tracking-widest text-text-muted mb-2 inline-flex items-center gap-1.5">
-          <History className="w-3 h-3" /> ההיסטוריה שלך עם {talent.name.split(" ")[0]}
+          <History className="w-3 h-3" /> {L("ההיסטוריה שלך עם", "Your history with")} <bdi>{talent.name.split(" ")[0]}</bdi>
         </div>
         {!loaded ? null : entries.length === 0 ? (
           <div className="rounded-2xl bg-bg-elevated border border-border p-6 text-center">
             <p className="text-xs text-text-muted">
-              עוד לא היו לך אינטראקציות עם {talent.name.split(" ")[0]}. שלח הזמנה לפרויקט כדי להתחיל.
+              {L("עדיין לא עבדתם יחד. הזמנה לאודישן תופיע כאן.", "You haven't worked together yet. An audition invite will show up here.")}
             </p>
           </div>
         ) : (
@@ -196,8 +196,8 @@ function KPI({ label, value, tone }: { label: string; value: number | string; to
 
 function HistoryRow({ entry, i }: { entry: Entry; i: number }) {
   const { sub, role, project } = entry;
-  const meta = STAGE_META[sub.stage];
-  const date = new Date(sub.createdAt).toLocaleDateString(undefined, { month: "short", year: "numeric" });
+  const he = useT().lang === "he";
+  const date = new Date(sub.createdAt).toLocaleDateString(he ? "he-IL" : "en-US", { month: "short", year: "numeric" });
   const tapeCount = sub.tapes.length;
 
   return (
@@ -220,7 +220,7 @@ function HistoryRow({ entry, i }: { entry: Entry; i: number }) {
               <div className="min-w-0">
                 <div className="text-sm font-semibold truncate">{project.title}</div>
                 <div className="text-[0.6875rem] text-text-muted truncate">
-                  as {role.name} · {date}
+                  {he ? "בתפקיד" : "as"} <bdi>{role.name}</bdi> · {date}
                 </div>
               </div>
               <StageBadge stage={sub.stage} />
@@ -228,22 +228,7 @@ function HistoryRow({ entry, i }: { entry: Entry; i: number }) {
             <div className="flex items-center gap-3 mt-1.5 text-[0.6875rem] text-text-muted">
               {tapeCount > 0 && (
                 <span className="inline-flex items-center gap-1">
-                  <FileVideo className="w-3 h-3" /> {tapeCount} tape{tapeCount > 1 ? "s" : ""}
-                </span>
-              )}
-              {sub.stage === "booked" && (
-                <span className="inline-flex items-center gap-1 text-success font-semibold">
-                  <Award className="w-3 h-3" /> Booked
-                </span>
-              )}
-              {sub.stage === "rejected" && (
-                <span className="inline-flex items-center gap-1 text-text-subtle">
-                  <Ban className="w-3 h-3" /> Passed
-                </span>
-              )}
-              {sub.stage === "callback" && (
-                <span className="inline-flex items-center gap-1 text-gold">
-                  <Sparkles className="w-3 h-3" /> Active callback
+                  <FileVideo className="w-3 h-3" /> {he ? (tapeCount === 1 ? "טייפ אחד" : `${tapeCount} טייפים`) : `${tapeCount} tape${tapeCount > 1 ? "s" : ""}`}
                 </span>
               )}
               <ChevronRight className="w-3 h-3 ms-auto text-text-muted" />

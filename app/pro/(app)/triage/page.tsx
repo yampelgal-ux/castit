@@ -23,7 +23,7 @@ type QueueItem = { submission: Submission; role: Role; project: Project };
 type Decision = "callback" | "hold" | "pass";
 
 export default function ProTriagePage() {
-  const { t, dir } = useT();
+  const { t, dir, lang } = useT();
   const [queue, setQueue] = useState<QueueItem[]>([]);
   const [idx, setIdx] = useState(0);
   const [loaded, setLoaded] = useState(false);
@@ -169,7 +169,7 @@ export default function ProTriagePage() {
           <button
             onClick={undo}
             disabled={history.length === 0}
-            className="text-[0.6875rem] text-text-muted disabled:opacity-40"
+            className="h-10 px-2 -me-2 text-xs font-semibold disabled:opacity-40"
           >
             {t("tri.undo")}
           </button>
@@ -178,7 +178,7 @@ export default function ProTriagePage() {
 
       {/* Progress bar */}
       <div className="px-4 mt-1">
-        <div className="h-1 rounded-full bg-bg-elevated overflow-hidden">
+        <div className="h-1 rounded-full bg-border overflow-hidden">
           <div
             className="h-full bg-gold transition-all duration-200"
             style={{ width: `${(idx / queue.length) * 100}%` }}
@@ -187,7 +187,7 @@ export default function ProTriagePage() {
       </div>
 
       {/* Card stack */}
-      <div className="relative px-4 mt-4" style={{ height: "calc(100dvh - 220px)" }}>
+      <div className="relative px-4 mt-4" style={{ height: "calc(100dvh - 256px)", minHeight: 360 }}>
         <AnimatePresence>
           <motion.div
             key={sub.id}
@@ -208,19 +208,19 @@ export default function ProTriagePage() {
               style={{ opacity: callbackOpacity }}
               className="absolute top-6 left-6 z-20 px-3 py-1.5 rounded-xl bg-success text-white font-display text-lg font-bold border-2 border-success rotate-[-12deg]"
             >
-              CALLBACK
+              {t("tri.callback")}
             </motion.div>
             <motion.div
               style={{ opacity: passOpacity }}
               className="absolute top-6 right-6 z-20 px-3 py-1.5 rounded-xl bg-danger text-white font-display text-lg font-bold border-2 border-danger rotate-[12deg]"
             >
-              PASS
+              {t("tri.pass")}
             </motion.div>
             <motion.div
               style={{ opacity: holdOpacity }}
               className="absolute top-1/4 left-1/2 -translate-x-1/2 z-20 px-3 py-1.5 rounded-xl bg-sage text-white font-display text-lg font-bold border-2 border-sage"
             >
-              HOLD
+              {t("tri.hold")}
             </motion.div>
 
             {/* Video / poster */}
@@ -248,6 +248,7 @@ export default function ProTriagePage() {
               {currentTapeSrc && (
                 <button
                   onClick={() => setMuted((m) => !m)}
+                  aria-label={lang === "he" ? (muted ? "הפעלת הקול" : "השתקה") : muted ? "Unmute" : "Mute"}
                   className="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-black/60 backdrop-blur grid place-items-center text-white"
                 >
                   {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
@@ -279,7 +280,7 @@ export default function ProTriagePage() {
                 <Link
                   href={`/pro/projects/${current.project.id}/role/${current.role.id}/submission/${sub.id}`}
                   className="w-8 h-8 rounded-full bg-bg border border-border grid place-items-center text-text-muted shrink-0"
-                  aria-label="Open full submission"
+                  aria-label={lang === "he" ? "לכל הפרטים" : "Open full submission"}
                   onClick={(e) => e.stopPropagation()}
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -287,7 +288,7 @@ export default function ProTriagePage() {
               </div>
 
               {sub.tapes.at(-1)?.note && (
-                <p className="text-[0.6875rem] text-text-muted leading-relaxed mt-3 line-clamp-3">
+                <p className="text-[0.6875rem] text-text-muted leading-relaxed mt-3 line-clamp-3 utext">
                   &quot;{sub.tapes.at(-1)!.note}&quot;
                 </p>
               )}
@@ -297,25 +298,25 @@ export default function ProTriagePage() {
       </div>
 
       {/* Decision buttons */}
-      <div className="absolute bottom-6 left-0 right-0 px-8 flex items-center justify-between gap-4">
+      <div className="mt-4 px-8 flex items-center justify-center gap-8" dir="ltr">
         <button
           onClick={() => decide("pass")}
           className="w-14 h-14 rounded-full bg-bg-elevated border-2 border-danger/50 text-danger grid place-items-center shadow-lg active:scale-95 transition"
-          aria-label="Pass"
+          aria-label={t("tri.pass")}
         >
           <X className="w-7 h-7" strokeWidth={2.5} />
         </button>
         <button
           onClick={() => decide("hold")}
           className="w-12 h-12 rounded-full bg-bg-elevated border-2 border-sage/50 text-sage grid place-items-center shadow-lg active:scale-95 transition"
-          aria-label="Hold"
+          aria-label={t("tri.hold")}
         >
           <ClockIcon className="w-5 h-5" strokeWidth={2.5} />
         </button>
         <button
           onClick={() => decide("callback")}
           className="w-14 h-14 rounded-full bg-success text-white grid place-items-center shadow-xl active:scale-95 transition"
-          aria-label="Callback"
+          aria-label={t("tri.callback")}
         >
           <Check className="w-7 h-7" strokeWidth={2.5} />
         </button>

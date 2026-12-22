@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { History, ChevronDown, ChevronRight, Award, Ban, Sparkles, FileVideo } from "lucide-react";
+import { History, ChevronDown, ChevronRight, FileVideo } from "lucide-react";
 import {
   loadSubmissions, loadRoles, loadProjects,
   STAGE_META,
@@ -10,6 +10,7 @@ import {
 } from "@/lib/projects-store";
 import { cn } from "@/lib/utils";
 import { useT } from "@/lib/i18n";
+import { dateLocale } from "@/lib/time";
 
 type Entry = {
   sub: Submission;
@@ -30,6 +31,7 @@ type Props = {
 // interaction the pro has had with this talent — projects, stages, outcomes.
 // All-localStorage today; will migrate to Supabase later.
 export function TalentHistory({ talentId, talentName }: Props) {
+  const he = useT().lang === "he";
   const [open, setOpen] = useState(false);
   const [entries, setEntries] = useState<Entry[]>([]);
 
@@ -67,12 +69,12 @@ export function TalentHistory({ talentId, talentName }: Props) {
           <History className="w-4 h-4" />
         </div>
         <div className="flex-1 min-w-0">
-          <div className="text-sm font-semibold">Your history with {talentName.split(" ")[0]}</div>
+          <div className="text-sm font-semibold">{he ? "ההיסטוריה שלך עם" : "Your history with"} <bdi>{talentName.split(" ")[0]}</bdi></div>
           <div className="text-[0.6875rem] text-text-muted mt-0.5">
-            <span className="tnum">{stats.total}</span> audition{stats.total !== 1 ? "s" : ""}
-            {stats.booked > 0 && <span className="text-success font-semibold"> · {stats.booked} booked</span>}
-            {stats.callback > 0 && <span className="text-gold font-semibold"> · {stats.callback} in pipeline</span>}
-            {stats.passed > 0 && <span className="text-text-subtle"> · {stats.passed} passed</span>}
+            {he ? (stats.total === 1 ? "אודישן אחד" : `${stats.total} אודישנים`) : `${stats.total} audition${stats.total !== 1 ? "s" : ""}`}
+            {stats.booked > 0 && <span className="text-success font-semibold"> · {stats.booked} {he ? "נבחרו" : "booked"}</span>}
+            {stats.callback > 0 && <span className="text-gold font-semibold"> · {stats.callback} {he ? "בתהליך" : "in progress"}</span>}
+            {stats.passed > 0 && <span className="text-text-subtle"> · {stats.passed} {he ? "לא נבחרו" : "passed"}</span>}
           </div>
         </div>
         {open ? <ChevronDown className="w-4 h-4 text-text-muted" /> : <ChevronRight className="w-4 h-4 text-text-muted" />}
@@ -113,7 +115,7 @@ function HistoryRow({ entry, i }: { entry: Entry; i: number }) {
     : meta.tone === "danger" ? "text-danger bg-danger/15 border-danger/30"
     : "text-text-muted bg-bg border-border";
 
-  const date = new Date(sub.createdAt).toLocaleDateString(undefined, { month: "short", year: "numeric" });
+  const date = new Date(sub.createdAt).toLocaleDateString(dateLocale(he), { month: "short", year: "numeric" });
   const tapeCount = sub.tapes.length;
   const stageIdx = STAGE_ORDER.indexOf(sub.stage);
 
@@ -169,22 +171,7 @@ function HistoryRow({ entry, i }: { entry: Entry; i: number }) {
           <div className="flex items-center gap-2 mt-2 text-[0.6875rem] text-text-muted">
             {tapeCount > 0 && (
               <span className="inline-flex items-center gap-1">
-                <FileVideo className="w-3 h-3" /> {tapeCount} tape{tapeCount > 1 ? "s" : ""}
-              </span>
-            )}
-            {sub.stage === "booked" && (
-              <span className="inline-flex items-center gap-1 text-success font-semibold">
-                <Award className="w-3 h-3" /> Booked
-              </span>
-            )}
-            {sub.stage === "rejected" && (
-              <span className="inline-flex items-center gap-1 text-text-subtle">
-                <Ban className="w-3 h-3" /> Passed
-              </span>
-            )}
-            {sub.stage === "callback" && (
-              <span className="inline-flex items-center gap-1 text-gold">
-                <Sparkles className="w-3 h-3" /> Currently in callback
+                <FileVideo className="w-3 h-3" /> {he ? (tapeCount === 1 ? "טייפ אחד" : `${tapeCount} טייפים`) : `${tapeCount} tape${tapeCount > 1 ? "s" : ""}`}
               </span>
             )}
             {project && role && (
@@ -192,7 +179,7 @@ function HistoryRow({ entry, i }: { entry: Entry; i: number }) {
                 href={`/pro/projects/${project.id}/role/${role.id}/submission/${sub.id}`}
                 className="ms-auto text-[0.6875rem] text-gold font-semibold"
               >
-                Open →
+                {he ? "פתיחה" : "Open"} <ChevronRight className="w-3 h-3 inline" aria-hidden />
               </Link>
             )}
           </div>

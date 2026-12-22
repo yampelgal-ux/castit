@@ -61,13 +61,15 @@ html, body {
 .lucide-arrow-left:dir(rtl), .lucide-arrow-right:dir(rtl),
 .lucide-corner-up-left:dir(rtl), .lucide-undo-2:dir(rtl) { scale: -1 1; }
 /* An empty email or password box shows its Hebrew hint on the right. */
-html[dir="rtl"] input[dir="ltr"]:placeholder-shown { direction: rtl; }
+html[dir="rtl"] :is(input, textarea):is([dir="ltr"], [dir="auto"]):placeholder-shown { direction: rtl; }
+/* Text people wrote themselves: its own direction, the page's alignment.
+   Keeps the full stop of an English sentence at its end on a Hebrew screen. */
+.utext { unicode-bidi: plaintext; text-align: -webkit-match-parent; text-align: match-parent; }
 /* Letter-spacing and capitals are Latin styling; they pull Hebrew words apart. */
 html[lang="he"] :is(.tracking-wide, .tracking-wider, .tracking-widest) { letter-spacing: 0; }
 
 /* Clear keyboard focus everywhere, and a small press response on touch */
-:focus-visible { outline: 2px solid rgb(var(--text)); outline-offset: 2px; }
-:is(input, textarea, select):focus-visible { outline: none; }
+:is(input, textarea, select):focus-visible { outline: none; box-shadow: none; }
 label:focus-within:has(input:focus-visible) { border-color: rgb(var(--text)); }
 :is(input, textarea, select).border:focus-visible { border-color: rgb(var(--text)); box-shadow: 0 0 0 1px rgb(var(--text)); }
 button:not(:disabled):active { filter: brightness(0.94); }

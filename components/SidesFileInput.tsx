@@ -101,7 +101,7 @@ export function SidesFileInput({ roleId, value, onChange }: Props) {
         {uploading ? (
           <><Loader2 className="w-4 h-4 animate-spin" /> מעלה...</>
         ) : (
-          <><Upload className="w-4 h-4 text-gold" /> העלה PDF / DOC / TXT</>
+          <><Upload className="w-4 h-4 text-gold" /> העלאת קובץ (PDF, DOC, TXT)</>
         )}
       </button>
       <input
@@ -136,7 +136,7 @@ export function SidesFileViewer({ file }: { file: RoleSidesFile }) {
       <div className="flex-1 min-w-0">
         <div className="text-[0.6875rem] uppercase tracking-widest text-gold font-semibold">סיידס מצורף</div>
         <div className="text-xs font-semibold truncate">{file.name}</div>
-        <div className="text-[0.6875rem] text-text-muted tnum">{fmtSize(file.size)} · לחץ להורדה</div>
+        <div className="text-[0.6875rem] text-text-muted tnum">{fmtSize(file.size)} · לחיצה להורדה</div>
       </div>
       <Download className="w-4 h-4 text-gold shrink-0" />
     </button>

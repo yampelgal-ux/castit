@@ -14,6 +14,7 @@ import {
 } from "@/lib/notifications-store";
 import { useStore } from "@/lib/store";
 import { useT } from "@/lib/i18n";
+import { ago } from "@/lib/time";
 import { cn } from "@/lib/utils";
 
 const ICON: Record<NotifKind, typeof Bell> = {
@@ -52,23 +53,11 @@ const COLOR: Record<NotifKind, string> = {
   reminder:     "bg-hi text-on-hi",
 };
 
-function timeAgo(iso: string): string {
-  const diff = Date.now() - +new Date(iso);
-  const m = Math.floor(diff / 60000);
-  if (m < 1) return "just now";
-  if (m < 60) return `${m}m`;
-  const h = Math.floor(m / 60);
-  if (h < 24) return `${h}h`;
-  const d = Math.floor(h / 24);
-  if (d < 7) return `${d}d`;
-  return new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" });
-}
-
 export default function NotificationsPage() {
   const role = useStore((s) => s.profile.role);
   const audience = role === "Casting Pro" ? "pro" : "talent";
   const [notifs, setNotifs] = useState<AppNotification[]>([]);
-  const { t } = useT();
+  const { t, lang } = useT();
 
   function reload() { setNotifs(loadNotifications(audience)); }
 
@@ -94,7 +83,7 @@ export default function NotificationsPage() {
             <Bell className="w-4 h-4 text-gold" />
             <span className="font-display text-lg">{t("notif.title")}</span>
             {unread > 0 && (
-              <span className="text-[0.6875rem] tnum bg-danger text-white rounded-full px-1.5 h-4 grid place-items-center">
+              <span className="text-[0.6875rem] font-sans leading-none tnum bg-danger text-white rounded-full min-w-[1.25rem] px-1.5 h-5 grid place-items-center">
                 {unread}
               </span>
             )}
@@ -104,7 +93,7 @@ export default function NotificationsPage() {
           unread > 0 ? (
             <button
               onClick={() => { markAllRead(audience); reload(); }}
-              className="text-[0.6875rem] text-gold font-semibold"
+              className="h-10 px-2 -me-2 text-xs text-gold font-semibold"
             >
               {t("common.markAllRead")}
             </button>
@@ -134,7 +123,7 @@ export default function NotificationsPage() {
                     <div className="flex-1 min-w-0">
                       <div className="text-sm font-semibold leading-snug">{n.title}</div>
                       <div className="text-[0.6875rem] text-text-muted mt-0.5 leading-relaxed line-clamp-2">{n.body}</div>
-                      <div className="text-[0.6875rem] text-text-subtle mt-1 tnum">{timeAgo(n.createdAt)}</div>
+                      <div className="text-[0.6875rem] text-text-subtle mt-1 tnum">{ago(n.createdAt, lang === "he")}</div>
                     </div>
                     {!n.read && (
                       <span className="w-2 h-2 rounded-full bg-gold shrink-0 mt-2" />

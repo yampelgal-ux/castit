@@ -135,7 +135,7 @@ export function notifyTalentInvited(talentName: string, projectTitle: string, ro
     audience: "talent",
     kind: "invite",
     title: `הזמנה לקרוא: ${roleName}`,
-    body: `${projectTitle} — לחץ לפתוח את הסיידס ולהקליט`,
+    body: `${projectTitle} · הסיידס מחכים לך`,
     href: subId ? `/inbox/${subId}/record` : "/inbox",
     meta: { talentName, projectTitle, roleName },
   });
@@ -146,7 +146,7 @@ export function notifyProTapeIn(talentName: string, roleName: string, submission
     audience: "pro",
     kind: "tape_in",
     title: `טייפ חדש מ-${talentName}`,
-    body: `עבור ${roleName} — לחץ לסקירה`,
+    body: `עבור ${roleName} · לחיצה לצפייה`,
     href: `/pro/projects/${projectId}/role/${roleId}/submission/${submissionId}`,
   });
 }
@@ -170,15 +170,15 @@ export function notifyTalentStageChange(
 ) {
   const titleMap: Record<string, string> = {
     callback:    `🎉 Callback ל-${roleName}!`,
-    hold:        `מוחזק בHold: ${roleName}`,
+    hold:        `שמרו לך מקום: ${roleName}`,
     avail_check: `בדיקת זמינות: ${roleName}`,
     offered:     `🎬 הצעה רשמית: ${roleName}`,
     booked:      `✨ אושר! ${roleName}`,
-    rejected:    `${roleName} — לא נבחר הפעם`,
+    rejected:    `${roleName} · הפעם זה לא הסתדר`,
   };
   const bodyMap: Record<string, string> = {
     callback:    `המלהק/ת רוצה אותך לסיבוב הבא של ${projectTitle}`,
-    hold:        `${projectTitle} מחזיק/ה אותך — שמור זמינות`,
+    hold:        `${projectTitle} שומרים לך מקום. כדאי לא לקבוע דברים אחרים`,
     avail_check: `${projectTitle} בודק/ת זמינות לצילומים`,
     offered:     `${projectTitle} שולח/ת הצעה רשמית`,
     booked:      `${projectTitle} — אושרת לתפקיד 🎉`,
@@ -230,7 +230,7 @@ export function notifyProDirectorVote(directorName: string, talentName: string, 
     audience: "pro",
     kind: "vote",
     title: `${directorName} הצביע ${voteLabel}`,
-    body: `על ${talentName} — לחץ לסקירה`,
+    body: `על ${talentName} · לחיצה לצפייה`,
     href: `/pro/approvals`,
   });
 }

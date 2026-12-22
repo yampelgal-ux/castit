@@ -1,11 +1,12 @@
 "use client";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Users2, Plus, X, Mail, Check } from "lucide-react";
+import { Users2, Plus, X, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n";
 
-// Optional team-members panel. Pro can invite collaborators (director, producer, agent)
-// to a project. Persisted locally — in production this would be a real share link / DB.
+// Contact list for a project's crew (director, producer, agent). It stays on this
+// device and grants nobody access; sharing tapes goes through /pro/approvals.
 
 type Member = {
   id: string;
@@ -29,8 +30,11 @@ function saveMembers(projectId: string, list: Member[]) {
 }
 
 const ROLES: Member["role"][] = ["Director", "Producer", "Agent", "Assistant", "Other"];
+const ROLE_HE: Record<Member["role"], string> = { Director: "במאי/ת", Producer: "מפיק/ה", Agent: "סוכן/ת", Assistant: "עוזר/ת ליהוק", Other: "אחר" };
 
 export function ProjectTeam({ projectId }: { projectId: string }) {
+  const he = useT().lang === "he";
+  const L = (h: string, e: string) => (he ? h : e);
   const [open, setOpen] = useState(false);
   const [members, setMembers] = useState<Member[]>([]);
   const [showInvite, setShowInvite] = useState(false);
@@ -63,16 +67,16 @@ export function ProjectTeam({ projectId }: { projectId: string }) {
 
   return (
     <div className="rounded-2xl border border-border bg-bg-elevated overflow-hidden">
-      <button onClick={() => setOpen(!open)} className="w-full flex items-center gap-2 p-3">
+      <button onClick={() => setOpen(!open)} aria-expanded={open} className="w-full flex items-center gap-2 p-3">
         <div className="w-8 h-8 rounded-lg bg-bg grid place-items-center shrink-0">
           <Users2 className="w-4 h-4 text-text-muted" />
         </div>
         <div className="flex-1 text-start">
-          <div className="text-sm font-semibold">Team</div>
+          <div className="text-sm font-semibold">{L("אנשי הצוות", "Crew")}</div>
           <div className="text-[0.6875rem] text-text-muted">
             {members.length === 0
-              ? "Optional — invite directors, producers, agents to collaborate"
-              : `${members.length} member${members.length === 1 ? "" : "s"}`}
+              ? L("במאי, מפיקה, סוכנת: מי עובד איתך על הפרויקט", "Director, producer, agent: who you work with here")
+              : L(members.length === 1 ? "איש צוות אחד" : `${members.length} אנשי צוות`, `${members.length} ${members.length === 1 ? "person" : "people"}`)}
           </div>
         </div>
         {members.length > 0 && !open && (
@@ -84,7 +88,7 @@ export function ProjectTeam({ projectId }: { projectId: string }) {
             ))}
           </div>
         )}
-        <span className={cn("text-text-muted text-xs transition-transform", open ? "rotate-180" : "")}>▾</span>
+        <ChevronDown className={cn("w-4 h-4 text-text-muted transition-transform", open && "rotate-180")} aria-hidden />
       </button>
 
       <AnimatePresence initial={false}>
@@ -93,8 +97,7 @@ export function ProjectTeam({ projectId }: { projectId: string }) {
             <div className="px-3 pb-3 border-t border-border pt-3 space-y-2">
               {members.length === 0 ? (
                 <p className="text-xs text-text-muted px-1">
-                  No team members yet. You don't need any — but adding a director or producer
-                  gives them visibility into the casting funnel.
+                  {L("רשימת קשר לשימושך, שמורה במכשיר הזה. כדי להראות טייפים לבמאי או למפיקה, שולחים קישור מ״אישורי במאי״.", "A contact list for you, kept on this device. To show tapes to a director or producer, send a link from Director Reviews.")}
                 </p>
               ) : (
                 members.map((m) => (
@@ -105,10 +108,10 @@ export function ProjectTeam({ projectId }: { projectId: string }) {
                     <div className="flex-1 min-w-0">
                       <div className="text-sm font-semibold truncate">{m.name}</div>
                       <div className="text-[0.6875rem] text-text-muted truncate">
-                        {m.role} · {m.email}
+                        {he ? ROLE_HE[m.role] : m.role} · <bdi>{m.email}</bdi>
                       </div>
                     </div>
-                    <button onClick={() => remove(m.id)} className="p-1 text-text-muted hover:text-danger">
+                    <button onClick={() => remove(m.id)} aria-label={L(`הסרת ${m.name}`, `Remove ${m.name}`)} className="w-9 h-9 grid place-items-center text-text-muted hover:text-danger">
                       <X className="w-3.5 h-3.5" />
                     </button>
                   </div>
@@ -120,34 +123,34 @@ export function ProjectTeam({ projectId }: { projectId: string }) {
                   onClick={() => setShowInvite(true)}
                   className="w-full h-10 rounded-2xl border border-dashed border-border text-xs text-text-muted hover:text-gold hover:border-gold/40 inline-flex items-center justify-center gap-1.5"
                 >
-                  <Plus className="w-3.5 h-3.5" /> Invite a collaborator
+                  <Plus className="w-3.5 h-3.5" /> {L("הוספת איש צוות", "Add a person")}
                 </button>
               ) : (
                 <div className="p-3 rounded-xl bg-bg border border-border space-y-2">
-                  <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Name"
-                    className="w-full h-9 px-3 rounded-xl bg-bg-elevated border border-border text-xs outline-none focus:border-gold/60" />
-                  <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" type="email"
-                    className="w-full h-9 px-3 rounded-xl bg-bg-elevated border border-border text-xs outline-none focus:border-gold/60" />
+                  <input value={name} onChange={(e) => setName(e.target.value)} placeholder={L("שם", "Name")} aria-label={L("שם", "Name")} dir="auto"
+                    className="w-full h-11 px-3 rounded-xl bg-bg-elevated border border-border text-xs outline-none focus:border-gold/60" />
+                  <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder={L("מייל", "Email")} aria-label={L("מייל", "Email")} type="email" dir="ltr"
+                    className="w-full h-11 px-3 rounded-xl bg-bg-elevated border border-border text-xs outline-none focus:border-gold/60" />
                   <div className="flex flex-wrap gap-1">
                     {ROLES.map((r) => (
                       <button key={r} onClick={() => setRole(r)}
                         className={cn(
-                          "h-7 px-2.5 rounded-full text-[0.6875rem] font-semibold border",
+                          "h-9 px-3 rounded-full text-xs font-semibold border",
                           role === r ? "bg-gold text-on-accent border-gold" : "bg-bg-elevated text-text border-border"
                         )}
-                      >{r}</button>
+                      >{he ? ROLE_HE[r] : r}</button>
                     ))}
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <button onClick={() => { setShowInvite(false); setName(""); setEmail(""); }}
-                      className="h-9 rounded-xl border border-border text-xs font-semibold">Cancel</button>
+                      className="h-10 rounded-xl border border-border text-xs font-semibold">{L("ביטול", "Cancel")}</button>
                     <button onClick={addMember} disabled={!name.trim() || !email.trim()}
                       className={cn(
-                        "h-9 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1",
+                        "h-10 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1",
                         name.trim() && email.trim() ? "bg-gold text-on-accent" : "bg-bg text-text-subtle"
                       )}
                     >
-                      <Mail className="w-3 h-3" /> Add
+                      <Plus className="w-3.5 h-3.5" /> {L("הוספה", "Add")}
                     </button>
                   </div>
                 </div>

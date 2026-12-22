@@ -259,7 +259,7 @@ export default function SubmissionPage() {
               <Send className="w-3 h-3" aria-hidden /> {tr("ההודעה האחרונה ל", "Last message to ")}{sub.talentName.split(" ")[0]}
             </div>
             <p className="text-xs leading-relaxed" dir="auto">{sub.proMessage}</p>
-            {sub.shootDates && <p className="text-[0.6875rem] text-text-muted mt-2">{tr("צילומים:", "Shoot:")} {sub.shootDates}</p>}
+            {sub.shootDates && <p className="text-[0.6875rem] text-text-muted mt-2">{tr("צילומים:", "Shoot:")} <bdi>{sub.shootDates}</bdi></p>}
             {sub.payOffered && <p className="text-[0.6875rem] text-text-muted">{tr("הצעה:", "Offer:")} {sub.payOffered}</p>}
           </div>
         )}

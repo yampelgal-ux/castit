@@ -263,7 +263,7 @@ function ReelRow({ reel, L }: { reel: MyReel; L: LFn }) {
       </div>
       <div className="flex-1 min-w-0">
         <div className="text-sm font-semibold truncate">{reel.caption || L("ללא כותרת", "Untitled")}</div>
-        <div className="text-xs text-text-muted">{new Date(reel.createdAt).toLocaleDateString()} · {(reel.sizeBytes / 1048576).toFixed(1)}MB</div>
+        <div className="text-xs text-text-muted">{new Date(reel.createdAt).toLocaleDateString(document.documentElement.lang === "he" ? "he-IL" : "en-US")} · {(reel.sizeBytes / 1048576).toFixed(1)}MB</div>
         {reel.cloud ? (
           <>
             <div className="text-xs text-sage font-semibold mt-0.5">{L("מפורסם בפרופיל ובפיד", "Live on your profile and feed")}</div>

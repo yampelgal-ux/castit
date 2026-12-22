@@ -223,7 +223,7 @@ function AuditionCard({ item, i }: { item: AuditionItem; i: number }) {
           <div className="flex-1 min-w-0">
             <div className="text-[0.6875rem] uppercase tracking-widest text-gold">{optLabel(project.type, he)}</div>
             <h3 className="font-display text-lg leading-tight truncate">{project.title}</h3>
-            <p className="text-[0.6875rem] text-text-muted truncate">{project.studio} · {role.name}</p>
+            <p className="text-[0.6875rem] text-text-muted truncate"><bdi>{project.studio}</bdi> · <bdi>{role.name}</bdi></p>
             {trust.available && (s as any)._ownerId && (
               <p className="text-[0.6875rem] text-sage font-semibold mt-0.5 inline-flex items-center gap-1">
                 <ShieldCheck className="w-3 h-3" aria-hidden /> {L("מלהק/ת מאומת/ת", "Verified casting pro")}
@@ -240,18 +240,18 @@ function AuditionCard({ item, i }: { item: AuditionItem; i: number }) {
             <span className={cn("inline-flex items-center gap-1", urgent ? "text-gold font-semibold" : "text-text-muted")}>
               <Clock className="w-3 h-3" />
               {needsTape
-                ? daysToDeadline! < 0 ? L("הדדליין עבר", "Deadline passed") : daysToDeadline === 0 ? L("להגיש היום", "Due today") : he ? `להגיש בעוד ${daysToDeadline} ימים` : `Due in ${daysToDeadline}d`
+                ? daysToDeadline! < 0 ? L("הדדליין עבר", "Deadline passed") : daysToDeadline === 0 ? L("להגיש היום", "Due today") : he ? daysToDeadline === 1 ? "להגיש עד מחר" : daysToDeadline === 2 ? "להגיש בעוד יומיים" : `להגיש בעוד ${daysToDeadline} ימים` : `Due in ${daysToDeadline}d`
                 : `${L("דדליין", "Deadline")} ${deadline.toLocaleDateString(he ? "he-IL" : undefined, { month: "short", day: "numeric" })}`}
             </span>
           )}
           {needsTape && s.remindedAt && Date.now() - new Date(s.remindedAt).getTime() < 3 * 86400000 && (
             <span className="inline-flex items-center gap-1 text-gold font-semibold"><AlertCircle className="w-3 h-3" aria-hidden /> {L("המלהק/ת מחכה לטייפ שלך", "Casting is waiting for your tape")}</span>
           )}
-          {role.shootDates && <span className="text-text-muted">{L("צילומים:", "Shoot:")} {role.shootDates}</span>}
-          {role.payRange && <span className="text-success font-semibold">{role.payRange}</span>}
+          {role.shootDates && <span className="text-text-muted">{L("צילומים:", "Shoot:")} <bdi>{role.shootDates}</bdi></span>}
+          {role.payRange && <span className="text-success font-semibold"><bdi>{role.payRange}</bdi></span>}
         </div>
 
-        {s.proMessage && <p className="text-xs text-text-muted leading-relaxed mt-3 line-clamp-2">{s.proMessage}</p>}
+        {s.proMessage && <p className="text-xs text-text-muted leading-relaxed mt-3 line-clamp-2 utext">{s.proMessage}</p>}
       </div>
 
       <div className="border-t border-border bg-bg/40 px-3 py-2.5">
@@ -264,7 +264,7 @@ function AuditionCard({ item, i }: { item: AuditionItem; i: number }) {
         ) : availPending ? (
           <div>
             <div className="text-[0.6875rem] uppercase tracking-widest text-plum-light font-semibold text-center mb-2">
-              {L("בדיקת זמינות", "Availability check")}{s.shootDates ? ` · ${s.shootDates}` : ""}
+              {L("בדיקת זמינות", "Availability check")}{s.shootDates && <> · <bdi className="normal-case">{s.shootDates}</bdi></>}
             </div>
             <div className="grid grid-cols-2 gap-2">
               <button
@@ -290,7 +290,7 @@ function AuditionCard({ item, i }: { item: AuditionItem; i: number }) {
         ) : offerPending ? (
           <div>
             <div className="text-[0.6875rem] uppercase tracking-widest text-violet font-semibold text-center mb-2">
-              {L("קיבלת הצעה", "You have an offer")}{s.payOffered ? ` · ${s.payOffered}` : ""}
+              {L("קיבלת הצעה", "You have an offer")}{s.payOffered && <> · <bdi className="normal-case">{s.payOffered}</bdi></>}
             </div>
             <div className="grid grid-cols-2 gap-2">
               <button

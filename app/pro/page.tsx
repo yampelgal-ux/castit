@@ -79,7 +79,7 @@ export default function ProLandingPage() {
             href="/welcome"
             className="block text-center text-[0.6875rem] text-text-subtle pt-3 hover:text-text-muted"
           >
-            {L("לא מלהקים? למעבר לצד השחקנים ←", "Not a casting pro? Switch to talent →")}
+            {L("לא מלהקים? למעבר לצד השחקנים", "Not a casting pro? Switch to talent")}
           </Link>
         </motion.div>
       </div>

@@ -79,7 +79,6 @@ type State = {
   unreadNotifications: number;
   onboarded: boolean;
   streak: number;
-  ariaCredits: number;
   savedSearches: SavedSearch[];
   setProfile: (p: Partial<Profile>) => void;
   setTypecast: (t: Partial<Profile["typecast"]>) => void;
@@ -92,8 +91,6 @@ type State = {
   setUnreadCount: (n: number) => void;
   completeOnboarding: () => void;
   incrementStreak: () => void;
-  useAriaCredit: () => boolean;
-  addAriaCredits: (n: number) => void;
   saveSearch: (name: string, filters: Record<string, unknown>) => void;
   deleteSavedSearch: (id: string) => void;
 };
@@ -116,7 +113,6 @@ export const useStore = create<State>()(persist((set, get) => ({
   unreadNotifications: 0,
   onboarded: false,
   streak: DEMO_MODE ? 14 : 0,
-  ariaCredits: 20,
   savedSearches: [],
   setProfile: (p) => set((s) => ({ profile: { ...s.profile, ...p } })),
   setTypecast: (t) =>
@@ -164,13 +160,6 @@ export const useStore = create<State>()(persist((set, get) => ({
   setUnreadCount: (n) => set({ unreadNotifications: n }),
   completeOnboarding: () => set({ onboarded: true }),
   incrementStreak: () => set((s) => ({ streak: s.streak + 1 })),
-  useAriaCredit: () => {
-    const { ariaCredits } = get();
-    if (ariaCredits <= 0) return false;
-    set({ ariaCredits: ariaCredits - 1 });
-    return true;
-  },
-  addAriaCredits: (n) => set((s) => ({ ariaCredits: s.ariaCredits + n })),
   saveSearch: (name, filters) =>
     set((s) => ({
       savedSearches: [
@@ -203,7 +192,6 @@ export const useStore = create<State>()(persist((set, get) => ({
     shortlist: s.shortlist,
     onboarded: s.onboarded,
     streak: s.streak,
-    ariaCredits: s.ariaCredits,
     savedSearches: s.savedSearches,
   }) as unknown as State,
 }));

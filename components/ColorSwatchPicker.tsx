@@ -1,6 +1,8 @@
 "use client";
 import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n";
+import { optLabel } from "@/lib/typecast-options";
 import type { ColorSwatch } from "@/lib/typecast-palette";
 
 // Renders a 3D sphere using radial-gradient with palette highlight/shadow when available,
@@ -27,12 +29,13 @@ export function ColorSwatchPicker({
   onChange: (v: string[]) => void;
   multi?: boolean;
 }) {
+  const he = useT().lang === "he";
   return (
     <div>
-      <div className="flex items-center justify-between mb-3">
-        <div className="text-[0.6875rem] text-text-muted">{label}</div>
-        {value.length > 0 && (
-          <span className="text-[0.6875rem] text-gold font-semibold tnum">{value.length} selected</span>
+      <div className="flex items-center justify-between mb-3 empty:hidden">
+        {label && <div className="text-[0.6875rem] text-text-muted">{label}</div>}
+        {label && value.length > 0 && (
+          <span className="text-[0.6875rem] text-gold font-semibold tnum">{he ? `נבחרו ${value.length}` : `${value.length} selected`}</span>
         )}
       </div>
       <div className="grid grid-cols-5 gap-x-2 gap-y-3">
@@ -46,8 +49,9 @@ export function ColorSwatchPicker({
                 else onChange(multi ? [...value, s.hex] : [s.hex]);
               }}
               className="flex flex-col items-center gap-1.5 group"
-              aria-label={s.name}
-              title={s.name}
+              aria-label={optLabel(s.name, he)}
+              aria-pressed={active}
+              type="button"
             >
               <span
                 className={cn(
@@ -74,7 +78,7 @@ export function ColorSwatchPicker({
                   active ? "text-gold font-semibold" : "text-text-subtle group-hover:text-text-muted"
                 )}
               >
-                {s.short ?? s.name.split(" ")[0]}
+                {he ? optLabel(s.name, true) : s.short ?? s.name}
               </span>
             </button>
           );

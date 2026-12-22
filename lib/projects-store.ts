@@ -23,7 +23,7 @@ export const STAGE_META: Record<Stage, { label: string; he: string; tone: "gold"
   invited:     { label: "Invited",          he: "הוזמן/ה",        tone: "plum" },
   submitted:   { label: "To review",        he: "לצפייה",         tone: "gold" },
   callback:    { label: "Callback",         he: "קולבק",          tone: "success" },
-  hold:        { label: "Hold",             he: "בהמתנה",         tone: "sage" },
+  hold:        { label: "Hold",             he: "בהחזקה",         tone: "sage" },
   avail_check: { label: "Avail check",      he: "בדיקת זמינות",   tone: "plum" },
   offered:     { label: "Offer out",        he: "הצעה נשלחה",     tone: "violet" },
   booked:      { label: "Booked",           he: "נבחר/ה",         tone: "success" },

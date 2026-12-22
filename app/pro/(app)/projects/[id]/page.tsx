@@ -83,7 +83,7 @@ export default function ProjectDetailPage() {
 
       <div className="px-5 pt-5 space-y-4">
         {project.description && (
-          <p className="text-sm text-text-muted leading-relaxed">{project.description}</p>
+          <p className="text-sm text-text-muted leading-relaxed utext">{project.description}</p>
         )}
 
         <ProjectAgenda projectId={project.id} />
@@ -203,7 +203,7 @@ function RoleCard({ role, i, onDelete }: { role: Role; i: number; onDelete: () =
               <h3 className="font-semibold text-sm truncate">{role.name}</h3>
               <ChevronRight className="w-4 h-4 text-text-muted shrink-0" aria-hidden />
             </div>
-            <p className="text-[0.6875rem] text-text-muted leading-relaxed line-clamp-2 mt-0.5">{role.description}</p>
+            <p className="text-[0.6875rem] text-text-muted leading-relaxed line-clamp-2 mt-0.5 utext">{role.description}</p>
             <div className="flex items-center gap-3 mt-2 text-[0.6875rem] flex-wrap">
               <span className="inline-flex items-center gap-1 text-text-muted">
                 <FileVideo className="w-3 h-3" aria-hidden /> {L(c.total === 1 ? "הגשה אחת" : `${c.total} הגשות`, `${c.total} ${c.total === 1 ? "submission" : "submissions"}`)}

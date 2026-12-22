@@ -11,6 +11,7 @@ import { ColorSwatchPicker } from "@/components/ColorSwatchPicker";
 import { VerifiedBadge } from "@/components/VerifiedBadge";
 import { useStore } from "@/lib/store";
 import { useT } from "@/lib/i18n";
+import { optLabel } from "@/lib/typecast-options";
 import { cn, formatNumber } from "@/lib/utils";
 
 const QUICK = ["All", "Drama", "Comedy", "Action", "Modeling", "Voice"];
@@ -102,6 +103,8 @@ function countActiveFilters(f: Filters): number {
 export default function DiscoverPage() {
   const { savedSearches, saveSearch, deleteSavedSearch } = useStore();
   const { t, lang } = useT();
+  const he = lang === "he";
+  const L = (h: string, e: string) => (he ? h : e);
   const TALENTS = useAllTalents();
   // Featured/sponsored slot (grid position 3) — a demo-only showcase.
   const FEATURED_TALENT = DEMO_MODE ? TALENTS[0] : undefined;
@@ -149,10 +152,10 @@ export default function DiscoverPage() {
     if (f.quick) setQuick(f.quick as string);
   }
 
-  // Insert featured card at index 3 if no active filters
+  // Insert the featured card after a full row, so the two-column grid has no hole
   function buildGrid() {
     if (filtersActive || results.length === 0 || !FEATURED_TALENT) return { items: results, featuredIdx: -1 };
-    return { items: results, featuredIdx: Math.min(3, results.length) };
+    return { items: results, featuredIdx: results.length > 4 ? 4 : results.length > 2 ? 2 : 0 };
   }
 
   const { items, featuredIdx } = buildGrid();
@@ -177,7 +180,6 @@ export default function DiscoverPage() {
             <button
               onClick={() => setShowSaveModal(true)}
               className="w-11 h-11 grid place-items-center rounded-full bg-bg-elevated border border-gold/30 text-gold"
-              title="Save this search"
               aria-label={lang === "he" ? "שמירת החיפוש" : "Save this search"}
             >
               <Bookmark className="w-4 h-4" />
@@ -207,11 +209,11 @@ export default function DiscoverPage() {
               key={q}
               onClick={() => setQuick(q)}
               className={cn(
-                "shrink-0 px-3.5 h-8 rounded-full text-xs font-medium border transition-all",
+                "shrink-0 px-4 h-9 rounded-full text-xs font-medium border transition-all",
                 quick === q ? "bg-gold text-on-accent border-gold" : "bg-transparent text-text-muted border-border"
               )}
             >
-              {q}
+              {q === "All" ? L("הכל", "All") : optLabel(q, he)}
             </button>
           ))}
         </div>
@@ -220,20 +222,19 @@ export default function DiscoverPage() {
         {savedSearches.length > 0 && (
           <div className="flex gap-2 mt-2 overflow-x-auto no-scrollbar -mx-1 px-1">
             {savedSearches.map((ss) => (
-              <button
-                key={ss.id}
-                onClick={() => loadSavedSearch(ss)}
-                className="shrink-0 h-7 px-3 rounded-full text-[0.6875rem] font-medium border border-gold/30 text-gold bg-hi/20 flex items-center gap-1.5"
-              >
-                <BookmarkCheck className="w-3 h-3" />
-                {ss.name}
-                <span
-                  onClick={(e) => { e.stopPropagation(); deleteSavedSearch(ss.id); }}
-                  className="ms-0.5 text-text-muted hover:text-text"
+              <span key={ss.id} className="shrink-0 h-9 ps-3 pe-1 rounded-full text-xs font-medium border border-gold/30 bg-hi/20 flex items-center">
+                <button onClick={() => loadSavedSearch(ss)} className="h-full flex items-center gap-1.5">
+                  <BookmarkCheck className="w-3.5 h-3.5" aria-hidden />
+                  {ss.name}
+                </button>
+                <button
+                  onClick={() => deleteSavedSearch(ss.id)}
+                  aria-label={L(`מחיקת החיפוש ${ss.name}`, `Delete search ${ss.name}`)}
+                  className="w-7 h-7 grid place-items-center rounded-full text-text-muted hover:text-text"
                 >
-                  ×
-                </span>
-              </button>
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </span>
             ))}
           </div>
         )}
@@ -257,7 +258,7 @@ export default function DiscoverPage() {
       {/* Results */}
       <div className="px-4 pt-4 pb-8">
         <div className="flex items-center justify-between mb-3">
-          <p className="text-xs text-text-muted tnum">{results.length} {t("disc.talents")}</p>
+          <p className="text-xs text-text-muted tnum">{results.length > 0 && `${results.length} ${t("disc.talents")}`}</p>
           {filtersActive && (
             <button onClick={() => setFilters(DEFAULT_FILTERS)} className="text-[0.6875rem] text-gold font-medium">
               {t("disc.clearFilters")}
@@ -300,7 +301,7 @@ export default function DiscoverPage() {
                         className="w-16 h-16 rounded-full object-cover border-2 border-gold/40"
                       />
                       <span className="absolute -top-1 -end-1 px-1.5 py-0.5 rounded-full bg-gold text-on-accent text-[0.6875rem] font-bold uppercase tracking-wide">
-                        Featured
+                        {L("מומלץ", "Featured")}
                       </span>
                     </div>
                     <div className="flex-1 min-w-0">
@@ -308,17 +309,17 @@ export default function DiscoverPage() {
                         <span className="font-semibold text-sm">{FEATURED_TALENT!.name}</span>
                         {FEATURED_TALENT!.verified && <VerifiedBadge />}
                       </div>
-                      <p className="text-[0.6875rem] text-text-muted mt-0.5 line-clamp-2">{FEATURED_TALENT!.bio}</p>
+                      <p className="text-[0.6875rem] text-text-muted mt-0.5 line-clamp-2 utext">{FEATURED_TALENT!.bio}</p>
                       <div className="flex items-center gap-1.5 mt-2">
                         <Star className="w-3 h-3 text-gold fill-gold" />
-                        <span className="text-[0.6875rem] text-gold font-semibold">Spotlight talent this week</span>
+                        <span className="text-[0.6875rem] text-gold font-semibold">{L("הכישרון של השבוע", "Spotlight talent this week")}</span>
                       </div>
                     </div>
                     <Link
                       href={`/profile/${FEATURED_TALENT!.username}`}
                       className="shrink-0 h-9 px-3 rounded-full bg-gold text-on-accent text-xs font-semibold grid place-items-center"
                     >
-                      View
+                      {L("לפרופיל", "View")}
                     </Link>
                   </div>
                 );
@@ -358,9 +359,9 @@ export default function DiscoverPage() {
                     <div className="absolute bottom-2 start-2 end-2 space-y-1">
                       <div className="text-sm font-semibold text-white truncate">{t.name}</div>
                       <div className="flex items-center gap-2 text-[0.6875rem] text-white/80">
-                        <span className="tnum">{t.typecast.heightCm}cm</span>
+                        <span className="tnum">{t.typecast.heightCm} {L("ס״מ", "cm")}</span>
                         <span>·</span>
-                        <span className="truncate">{t.typecast.gender}</span>
+                        <span className="truncate">{optLabel(t.typecast.gender, he)}</span>
                         <span>·</span>
                         <span className="tnum">{formatNumber(t.followers)}</span>
                       </div>
@@ -402,11 +403,12 @@ export default function DiscoverPage() {
               exit={{ opacity: 0, scale: 0.95 }}
               className="fixed inset-x-6 top-1/3 z-50 max-w-[380px] mx-auto bg-bg-elevated border border-border rounded-3xl p-6 space-y-4"
             >
-              <h3 className="font-display text-xl">Save this search</h3>
+              <h3 className="font-display text-xl">{L("שמירת החיפוש", "Save this search")}</h3>
               <input
                 value={searchName}
                 onChange={(e) => setSearchName(e.target.value)}
-                placeholder="e.g. 'Film noir, female, NY'"
+                placeholder={L("למשל: שחקניות דרמה, תל אביב", "e.g. Drama actresses, Tel Aviv")}
+                aria-label={L("שם החיפוש", "Search name")} dir="auto"
                 className="w-full h-12 px-4 rounded-2xl bg-bg border border-border outline-none text-sm focus:border-gold/50"
                 autoFocus
               />
@@ -415,7 +417,7 @@ export default function DiscoverPage() {
                   onClick={() => setShowSaveModal(false)}
                   className="flex-1 h-11 rounded-2xl border border-border text-sm text-text-muted"
                 >
-                  Cancel
+                  {L("ביטול", "Cancel")}
                 </button>
                 <button
                   onClick={() => {
@@ -428,7 +430,7 @@ export default function DiscoverPage() {
                   disabled={!searchName.trim()}
                   className="flex-1 h-11 rounded-2xl bg-gold text-on-accent font-semibold disabled:opacity-50"
                 >
-                  Save
+                  {L("שמירה", "Save")}
                 </button>
               </div>
             </motion.div>
@@ -447,6 +449,9 @@ function FilterSheet({
   onClose: () => void;
   resultCount: number;
 }) {
+  const { lang } = useT();
+  const he = lang === "he";
+  const L = (h: string, e: string) => (he ? h : e);
   function toggleArray(key: "languages" | "skills", value: string) {
     const arr = filters[key];
     setFilters({ ...filters, [key]: arr.includes(value) ? arr.filter((v) => v !== value) : [...arr, value] });
@@ -470,22 +475,23 @@ function FilterSheet({
           <div className="w-10 h-1 rounded-full bg-border mx-auto mb-4" />
           <div className="flex items-center justify-between mb-5">
             <div>
-              <h3 className="font-display text-xl">Typecast filters</h3>
-              <p className="text-[0.6875rem] text-text-muted mt-0.5">Match talent by physical & creative traits</p>
+              <h3 className="font-display text-xl">{L("סינון", "Filters")}</h3>
+              <p className="text-[0.6875rem] text-text-muted mt-0.5">{L("לפי מראה, שפות וכישורים", "By look, languages and skills")}</p>
             </div>
-            <button onClick={onClose} className="p-1.5 rounded-full hover:bg-bg-muted">
+            <button onClick={onClose} aria-label={L("סגירה", "Close")} className="w-10 h-10 grid place-items-center rounded-full hover:bg-bg-muted">
               <X className="w-5 h-5" />
             </button>
           </div>
 
           <div className="space-y-7 max-h-[62vh] overflow-y-auto no-scrollbar pe-1">
             {/* Height */}
-            <Section title="Height" value={`${filters.heightMin}–${filters.heightMax} cm`}>
+            <Section title={L("גובה", "Height")} value={`${filters.heightMin}–${filters.heightMax} ${L("ס״מ", "cm")}`}>
               <div className="space-y-2">
                 {["heightMin", "heightMax"].map((key) => (
                   <div key={key} className="flex items-center gap-3">
-                    <span className="text-[0.6875rem] text-text-muted w-8">{key === "heightMin" ? "Min" : "Max"}</span>
+                    <span className="text-[0.6875rem] text-text-muted w-8">{key === "heightMin" ? L("מ־", "Min") : L("עד", "Max")}</span>
                     <input
+                      aria-label={key === "heightMin" ? L("גובה מינימלי", "Minimum height") : L("גובה מקסימלי", "Maximum height")}
                       type="range" min={140} max={210}
                       value={filters[key as "heightMin" | "heightMax"]}
                       onChange={(e) => {
@@ -504,18 +510,18 @@ function FilterSheet({
             </Section>
 
             {/* Gender */}
-            <Section title="Gender">
+            <Section title={L("מגדר", "Gender")}>
               <div className="flex gap-2 flex-wrap">
                 {["Female", "Male", "Non-binary"].map((g) => (
                   <Chip key={g} active={filters.gender === g} onClick={() => setFilters({ ...filters, gender: filters.gender === g ? null : g })}>
-                    {g}
+                    {optLabel(g, he)}
                   </Chip>
                 ))}
               </div>
             </Section>
 
             {/* Skin tone */}
-            <Section title="Skin tone" hint="Fuzzy match — closest tone counts">
+            <Section title={L("גוון עור", "Skin tone")} hint={L("גם גוונים קרובים נחשבים", "Close tones count too")}>
               <ColorSwatchPicker
                 label=""
                 palette={SKIN_TONES}
@@ -526,7 +532,7 @@ function FilterSheet({
             </Section>
 
             {/* Eye color */}
-            <Section title="Eye color" hint="Fuzzy match — closest color counts">
+            <Section title={L("צבע עיניים", "Eye color")} hint={L("גם צבעים קרובים נחשבים", "Close colors count too")}>
               <ColorSwatchPicker
                 label=""
                 palette={EYE_COLORS}
@@ -537,7 +543,7 @@ function FilterSheet({
             </Section>
 
             {/* Hair color */}
-            <Section title="Hair color" hint="Fuzzy match — closest color counts">
+            <Section title={L("צבע שיער", "Hair color")} hint={L("גם צבעים קרובים נחשבים", "Close colors count too")}>
               <ColorSwatchPicker
                 label=""
                 palette={HAIR_COLORS}
@@ -548,19 +554,19 @@ function FilterSheet({
             </Section>
 
             {/* Languages */}
-            <Section title="Languages" hint="Talent must speak at least one">
+            <Section title={L("שפות", "Languages")} hint={L("ככל שיותר שפות תואמות, ההתאמה גבוהה יותר", "More shared languages, higher match")}>
               <div className="flex gap-2 flex-wrap">
                 {LANGUAGES.map((l) => (
-                  <Chip key={l} active={filters.languages.includes(l)} onClick={() => toggleArray("languages", l)}>{l}</Chip>
+                  <Chip key={l} active={filters.languages.includes(l)} onClick={() => toggleArray("languages", l)}>{optLabel(l, he)}</Chip>
                 ))}
               </div>
             </Section>
 
             {/* Skills */}
-            <Section title="Skills">
+            <Section title={L("כישורים", "Skills")}>
               <div className="flex gap-2 flex-wrap">
                 {SKILLS.map((s) => (
-                  <Chip key={s} active={filters.skills.includes(s)} onClick={() => toggleArray("skills", s)}>{s}</Chip>
+                  <Chip key={s} active={filters.skills.includes(s)} onClick={() => toggleArray("skills", s)}>{optLabel(s, he)}</Chip>
                 ))}
               </div>
             </Section>
@@ -571,13 +577,13 @@ function FilterSheet({
               onClick={() => setFilters(DEFAULT_FILTERS)}
               className="h-12 px-4 rounded-2xl bg-bg border border-border text-sm font-semibold text-text-muted"
             >
-              Reset
+              {L("איפוס", "Reset")}
             </button>
             <button
               onClick={onClose}
               className="flex-1 h-12 rounded-2xl bg-gold text-on-accent font-semibold"
             >
-              Show {resultCount} talent{resultCount === 1 ? "" : "s"}
+              {he ? (resultCount === 1 ? "הצגת תוצאה אחת" : `הצגת ${resultCount} תוצאות`) : `Show ${resultCount} result${resultCount === 1 ? "" : "s"}`}
             </button>
           </div>
         </div>
@@ -604,6 +610,8 @@ function Section({ title, hint, value, children }: { title: string; hint?: strin
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
     <button
+      type="button"
+      aria-pressed={active}
       onClick={onClick}
       className={cn(
         "px-3.5 h-9 rounded-full text-xs font-medium border transition-all",

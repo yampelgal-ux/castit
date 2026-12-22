@@ -25,19 +25,19 @@ const STEPS: Step[] = [
   {
     n: 1,
     icon: FolderOpen,
-    title: "צרי פרויקט",
-    body: "כל הפקה מתחילה בתיקיית ליהוק. פתחי פרויקט חדש ובחרי את סוג הליהוק.",
+    title: "יוצרים פרויקט",
+    body: "כל הפקה מתחילה בתיקיית ליהוק. פותחים פרויקט חדש ובוחרים את סוג הליהוק.",
     bullets: [
       "Full Casting — pipeline מלא של 8 שלבים (לידים, תפקידים מרכזיים).",
       "Quick Cast — 3 שלבים מהירים (ניצבים, דוגמנים, פרסומות).",
     ],
     href: "/pro/projects",
-    cta: "פתחי פרויקט",
+    cta: "לפתיחת פרויקט",
   },
   {
     n: 2,
     icon: Wand2,
-    title: "הוסיפי תפקידים",
+    title: "מוסיפים תפקידים",
     body: "כל פרויקט מכיל את כל התפקידים שלו. אפשר להוסיף ידנית — או להדביק breakdown והמערכת תזהה ותבנה את כל התפקידים אוטומטית.",
     bullets: [
       "לכל תפקיד: brief, סיידס (טקסט או קובץ PDF), דדליין ותעריף.",
@@ -47,26 +47,26 @@ const STEPS: Step[] = [
   {
     n: 3,
     icon: Search,
-    title: "מצאי טאלנט והזמיני",
+    title: "מוצאים שחקנים ומזמינים",
     body: "במקום טלפונים לסוכנויות — חיפוש מדויק לפי מערכת ה-Typecast (17 פרמטרים), או פשוט תיאור במילים.",
     bullets: [
-      "\"אישה ים-תיכונית, 30-40, דוברת ערבית, רקע בקרב מגע\" → רשימה מדורגת לפי התאמה.",
-      "בחירה מרובה → הזמנה קבוצתית בלחיצה אחת, כולל הסיידס.",
+      "\"אישה ים-תיכונית, 30-40, דוברת ערבית, רקע בקרב מגע\": רשימה מדורגת לפי התאמה.",
+      "בחירה מרובה: הזמנה קבוצתית בלחיצה אחת, כולל הסיידס.",
     ],
     href: "/pro/search",
-    cta: "נסי את החיפוש",
+    cta: "לחיפוש",
   },
   {
     n: 4,
     icon: Zap,
-    title: "סקרי טייפים מהר",
+    title: "סוקרים טייפים מהר",
     body: "הטייפים נכנסים אוטומטית לתפקיד. במקום לפתוח 50 קבצים — סוקרים בהחלקה.",
     bullets: [
-      "ימינה = Callback · שמאלה = Pass · מעלה = Hold.",
+      "ימינה: קולבק. שמאלה: לא מתאים. למעלה: החזקה.",
       "50 טייפים ב-5 דקות במקום שעה.",
     ],
     href: "/pro/triage",
-    cta: "נסי את ה-Triage",
+    cta: "לסקירה המהירה",
   },
   {
     n: 5,
@@ -74,15 +74,15 @@ const STEPS: Step[] = [
     title: "נהלי את ה-Pipeline",
     body: "כל טאלנט מתקדם בשלבים, ואת רואה במבט אחד איפה כל אחד. שני צמתים דו-צדדיים — השחקן באמת מגיב.",
     bullets: [
-      "Callback (פגישה פרונטלית או טייפ נוסף) → Hold עם טיימר.",
-      "בדיקת זמינות → השחקן מאשר → הצעה → השחקן מקבל → Booked.",
+      "קולבק (פגישה פרונטלית או טייפ נוסף), ואחריו החזקה עם טיימר.",
+      "בדיקת זמינות, אישור של השחקן/ית, הצעה, ותשובה. כל שלב מתועד.",
     ],
   },
   {
     n: 6,
     icon: ClipboardCheck,
     title: "שתפי עם הבמאי",
-    body: "בוחרים את הפיינליסטים → מקבלים דוח ליהוק מעוצב לשלוח לבמאי/מפיק. בלי WeTransfer, בלי קבצים כבדים.",
+    body: "בוחרים את הפיינליסטים ומקבלים דוח ליהוק מעוצב לשלוח לבמאי/מפיק. בלי WeTransfer, בלי קבצים כבדים.",
     bullets: [
       "הבמאי צופה ומצביע 👍 / 🤔 / 👎 על כל טייפ.",
       "ההצבעות מסתנכרנות אלייך בזמן אמת.",
@@ -121,14 +121,14 @@ export default function GuidePage() {
             כל תהליך הליהוק — במקום אחד
           </h1>
           <p className="text-sm text-text-muted leading-relaxed mt-2">
-            במקום וואטסאפ, מיילים, גוגל-דרייב ואקסל — מערכת אחת שבה את והטאלנטים נמצאים יחד.
+            במקום וואטסאפ, מיילים, גוגל דרייב ואקסל: מערכת אחת למלהקים ולשחקנים.
             הנה איך מנהלים פרויקט מתחילתו ועד הסוף, ב-6 שלבים.
           </p>
           <Link
             href="/pro/dashboard"
             className="inline-flex items-center gap-2 mt-5 h-12 px-6 rounded-full bg-gold text-on-accent font-semibold text-sm active:scale-95 transition-transform"
           >
-            <PlayCircle className="w-4 h-4" /> התחילי עכשיו
+            <PlayCircle className="w-4 h-4" /> מתחילים
           </Link>
         </div>
       </div>
@@ -187,7 +187,7 @@ export default function GuidePage() {
           </div>
           <h3 className="font-display text-lg">צריכה 50 ניצבים מהר?</h3>
           <p className="text-sm text-text-muted leading-relaxed mt-1">
-            פתחי פרויקט במצב <b className="text-text">Quick Cast</b> — 3 שלבים בלבד והכרעה בלחיצה אחת (Select / Pass).
+            פותחים פרויקט במצב <b className="text-text">Quick Cast</b> — 3 שלבים בלבד והכרעה בלחיצה אחת (Select / Pass).
             פרויקט של עשרות ניצבים = דקות, לא שעות.
           </p>
         </div>
@@ -195,7 +195,7 @@ export default function GuidePage() {
         {/* Final CTA */}
         <div className="text-center pt-6 pb-2">
           <div className="font-display text-2xl tracking-editorial">מוכנה להתחיל?</div>
-          <p className="text-sm text-text-muted mt-1 mb-4">צרי את הפרויקט הראשון שלך — זה לוקח דקה.</p>
+          <p className="text-sm text-text-muted mt-1 mb-4">הפרויקט הראשון לוקח דקה.</p>
           <Link
             href="/pro/dashboard"
             className="inline-flex items-center gap-2 h-13 py-4 px-7 rounded-full bg-gold text-on-accent font-semibold active:scale-95 transition-transform"

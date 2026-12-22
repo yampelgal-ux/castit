@@ -132,7 +132,7 @@ export default function RoleDetailPage() {
             </button>
           </div>
           <h1 className="font-display text-xl tracking-editorial mt-0.5">{role.name}</h1>
-          {role.description && <p className="text-sm text-text-muted leading-relaxed mt-1">{role.description}</p>}
+          {role.description && <p className="text-sm text-text-muted leading-relaxed mt-1 utext">{role.description}</p>}
 
           {(role.deadline || role.shootDates || role.payRange) && (
             <div className="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-border">
@@ -348,7 +348,7 @@ function Mini({ icon: Icon, label, value }: { icon: any; label: string; value: s
     <div className="rounded-xl bg-bg/50 border border-border p-2">
       <Icon className="w-3 h-3 text-gold mb-0.5" />
       <div className="text-[0.6875rem] uppercase tracking-wider text-text-muted">{label}</div>
-      <div className="text-[0.6875rem] font-semibold truncate">{value}</div>
+      <div className="text-[0.6875rem] font-semibold truncate"><bdi>{value}</bdi></div>
     </div>
   );
 }

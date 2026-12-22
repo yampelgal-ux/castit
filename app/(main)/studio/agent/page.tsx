@@ -79,7 +79,7 @@ export default function AgentChatPage() {
     const name = profile.name?.split(" ")[0] || "";
     if (!soon.length && !actions.length) {
       return L(
-        `היי${name ? ` ${name}` : ""}, אני Aria, המנהלת שלך. היומן שלך פנוי השבוע. ספרי לי על אודישנים, צילומים או ימים שאת לא פנויה, ואסדר הכל ביומן עם תזכורות.`,
+        `היי${name ? ` ${name}` : ""}, אני Aria, המנהלת שלך. היומן שלך פנוי השבוע. אפשר לספר לי על אודישנים, צילומים או ימים שאת לא פנויה, ואסדר הכל ביומן עם תזכורות.`,
         `Hi${name ? ` ${name}` : ""}, I'm Aria, your manager. Your week is clear. Tell me about auditions, shoots or days you're unavailable and I'll put them in your calendar with reminders.`
       );
     }
@@ -167,7 +167,7 @@ export default function AgentChatPage() {
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Aria error");
       const actions = ((data.toolCalls ?? []) as ToolCall[]).map(applyTool).filter(Boolean) as DoneAction[];
-      const reply: string = data.text || (actions.length ? L("סידרתי.", "Done.") : L("לא הצלחתי לענות הפעם. נסי שוב?", "I couldn't answer that one. Try again?"));
+      const reply: string = data.text || (actions.length ? L("סידרתי.", "Done.") : L("לא הצלחתי לענות הפעם. ננסה שוב?", "I couldn't answer that one. Try again?"));
       setMsgs((m) => [...m, { from: "agent", text: reply, time: now(), actions }]);
       if (voiceOutput) {
         setAriaSpeaking(true);
@@ -178,8 +178,8 @@ export default function AgentChatPage() {
       setMsgs((m) => [...m, {
         from: "agent", time: now(),
         text: e instanceof Error && /many requests/i.test(e.message)
-          ? L("יותר מדי הודעות ברצף. חכי דקה ונמשיך.", "Too many messages at once. Give it a minute.")
-          : L("אין לי חיבור כרגע. ההודעה לא נשלחה, נסי שוב עוד רגע.", "I can't connect right now. Your message wasn't sent; try again in a moment."),
+          ? L("יותר מדי הודעות ברצף. עוד דקה ונמשיך.", "Too many messages at once. Give it a minute.")
+          : L("אין לי חיבור כרגע. ההודעה לא נשלחה, אפשר לנסות שוב עוד רגע.", "I can't connect right now. Your message wasn't sent; try again in a moment."),
       }]);
     } finally {
       setLoading(false);
@@ -194,7 +194,7 @@ export default function AgentChatPage() {
       return;
     }
     if (!hasSpeechRecognition()) {
-      setNotice(L("הדפדפן הזה לא תומך בהקלדה קולית. נסי Chrome או Edge.", "Voice input isn't supported in this browser. Try Chrome or Edge."));
+      setNotice(L("הדפדפן הזה לא תומך בהקלדה קולית. אפשר לנסות Chrome או Edge.", "Voice input isn't supported in this browser. Try Chrome or Edge."));
       return;
     }
     stopSpeaking();
@@ -213,17 +213,17 @@ export default function AgentChatPage() {
       onEnd: () => setListening(false),
       onError: (err) => {
         setListening(false);
-        if (err !== "no-speech" && err !== "aborted") setNotice(L("המיקרופון לא זמין. בדקי הרשאות בדפדפן.", "Microphone unavailable. Check browser permissions."));
+        if (err !== "no-speech" && err !== "aborted") setNotice(L("המיקרופון לא זמין. כדאי לבדוק את ההרשאות בדפדפן.", "Microphone unavailable. Check browser permissions."));
       },
     });
   }
 
   const suggestions = he
-    ? ["מה מחכה לי השבוע?", "יש לי אודישן ביום שלישי ב-11:00 בתל אביב", "תזכירי לי מחר ב-9 ללמוד את הסיידס", "אני לא פנויה בסוף השבוע הבא"]
+    ? ["מה מחכה לי השבוע?", "יש לי אודישן ביום שלישי ב-11:00 בתל אביב", "תזכורת מחר ב-9 ללמוד את הסיידס", "לא לקבוע לי כלום בסוף השבוע הבא"]
     : ["What's on this week?", "I have an audition Tuesday at 11:00", "Remind me tomorrow at 9 to learn my sides", "I'm unavailable next weekend"];
 
   return (
-    <div className="flex flex-col min-h-dvh bg-bg" dir={dir}>
+    <div className="flex flex-col min-h-[calc(100dvh-5rem)] bg-bg" dir={dir}>
       <Header
         back
         title={

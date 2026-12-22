@@ -306,7 +306,7 @@ function VoicePickerSheet({
           <div className="flex items-center justify-between">
             <div>
               <h3 className="font-display text-xl">{L("קולות הדמויות", "Character voices")}</h3>
-              <p className="text-[0.6875rem] text-text-muted">{L("בחר קול וטון לכל דמות", "Pick the voice and tone for each character")}</p>
+              <p className="text-[0.6875rem] text-text-muted">{L("קול וטון לכל דמות", "Pick the voice and tone for each character")}</p>
             </div>
             <button onClick={onClose} className="p-1.5 rounded-full hover:bg-bg-muted">
               <X className="w-5 h-5" />

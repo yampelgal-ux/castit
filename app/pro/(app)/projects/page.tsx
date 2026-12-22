@@ -28,7 +28,7 @@ const STAGE_BAR: Record<Stage, string> = {
 };
 
 const STAGE_HE: Record<Stage, string> = {
-  invited: "הוזמנו", submitted: "לצפייה", callback: "קולבק", hold: "Hold",
+  invited: "הוזמנו", submitted: "לצפייה", callback: "קולבק", hold: "בהחזקה",
   avail_check: "בדיקת זמינות", offered: "הצעה נשלחה", booked: "לוהקו", rejected: "נדחו",
 };
 
@@ -191,10 +191,10 @@ function ProjectCard({ p, o, i, L, he, onChange }: {
 
         <div className="flex flex-wrap gap-2 text-xs font-semibold">
           {o.toReview > 0 && <span className="px-2 py-1 rounded-md bg-hi text-on-hi">{L(`${o.toReview} לצפייה`, `${o.toReview} to review`)}</span>}
-          {o.callbacksThisWeek > 0 && <span className="px-2 py-1 rounded-md bg-text text-bg">{L(`${o.callbacksThisWeek} קולבקים השבוע`, `${o.callbacksThisWeek} callbacks this week`)}</span>}
+          {o.callbacksThisWeek > 0 && <span className="px-2 py-1 rounded-md bg-text text-bg">{L(o.callbacksThisWeek === 1 ? "קולבק אחד השבוע" : `${o.callbacksThisWeek} קולבקים השבוע`, `${o.callbacksThisWeek} callbacks this week`)}</span>}
           {o.awaitingTalent > 0 && <span className="px-2 py-1 rounded-md border border-border">{L(`${o.awaitingTalent} מחכים לתשובה`, `${o.awaitingTalent} awaiting reply`)}</span>}
           {dueLabel && <span className="px-2 py-1 rounded-md border border-border inline-flex items-center gap-1"><Clock className="w-3 h-3" aria-hidden />{L(`טייפים עד ${dueLabel}`, `Tapes due ${dueLabel}`)}</span>}
-          <span className="px-2 py-1 rounded-md border border-border">{L(`${o.roles} תפקידים · ${o.openRoles} פתוחים`, `${o.roles} roles · ${o.openRoles} open`)}</span>
+          <span className="px-2 py-1 rounded-md border border-border">{L(`${o.roles === 1 ? "תפקיד אחד" : `${o.roles} תפקידים`} · ${o.openRoles === 0 ? "הכל סגור" : o.openRoles === 1 ? "אחד פתוח" : `${o.openRoles} פתוחים`}`, `${o.roles} roles · ${o.openRoles} open`)}</span>
         </div>
       </Link>
       <div className="flex border-t border-border text-sm font-semibold">

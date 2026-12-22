@@ -34,8 +34,8 @@ export default function CoachLibraryPage() {
           icon={Library}
           tone="gold"
           title="עדיין אין סצנות שמורות"
-          description="סצנות נשמרות אוטומטית כשאתה מתחיל אימון ב-Coach."
-          ctaLabel="פתח Coach"
+          description="סצנות נשמרות אוטומטית כשמתחילים אימון עם המאמן."
+          ctaLabel="למאמן"
           ctaHref="/studio/coach"
         />
       ) : (

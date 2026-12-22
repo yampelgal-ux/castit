@@ -124,8 +124,7 @@ export default function ProCalendarPage() {
 
       <div className="px-5 pt-3 space-y-4">
         <div>
-          <div className="text-[0.6875rem] uppercase tracking-widest text-gold">{L("אופציונלי", "Optional")}</div>
-          <h1 className="font-display text-3xl tracking-editorial">{L("הלו״ז שלך", "Your schedule")}</h1>
+          <h1 className="font-display text-3xl tracking-editorial">{L("לוח הזמנים שלך", "Your schedule")}</h1>
           <p className="text-text-muted text-sm mt-1">
             {L("דדליינים, צילומים, קולבקים ובחירות. נמשכים אוטומטית מהפרויקטים שלך.", "Deadlines, shoots, callbacks and bookings — auto-pulled from your projects.")}
           </p>

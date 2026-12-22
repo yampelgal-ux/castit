@@ -36,7 +36,7 @@ export function Header({
         )}
         <h1 className="font-display text-lg truncate">{title}</h1>
       </div>
-      <div className="flex items-center gap-2">{right}</div>
+      <div className="flex items-center gap-2 shrink-0 [&>:is(a,button)]:min-h-10">{right}</div>
     </header>
   );
 }

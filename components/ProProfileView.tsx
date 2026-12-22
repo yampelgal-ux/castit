@@ -16,6 +16,7 @@ import type { ProPublicCredit } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import { useT } from "@/lib/i18n";
 import { DEMO_MODE } from "@/lib/cloud/config";
+import { useTrust } from "@/lib/cloud/trust";
 
 const SPEC_HE: Record<string, string> = { Film: "קולנוע", TV: "טלוויזיה", Commercial: "פרסומות", Theater: "תיאטרון", "Music Video": "קליפים", "Short Film": "סרטים קצרים" };
 function useL() {
@@ -34,6 +35,7 @@ export function ProProfileView({ isMe, displayName, photoUrl, bio }: {
   bio?: string;
 }) {
   const { lang, L } = useL();
+  const trust = useTrust();
   const { profile, setProfile } = useStore();
   const [projects, setProjects] = useState<Project[]>([]);
   const [subs, setSubs] = useState<ReturnType<typeof loadSubmissions>>([]);
@@ -58,11 +60,11 @@ export function ProProfileView({ isMe, displayName, photoUrl, bio }: {
     <div>
       <Header
         back={!isMe}
-        title={`@${profile.username || "pro"}`}
+        title={<bdi dir="ltr">@{profile.username || "pro"}</bdi>}
         right={isMe && (
-          <button onClick={() => setShowEdit(true)} className="text-text-muted">
+          <Link href="/settings" aria-label={L("הגדרות", "Settings")} className="w-10 h-10 -me-2 grid place-items-center text-text-muted">
             <Settings className="w-5 h-5" />
-          </button>
+          </Link>
         )}
       />
 
@@ -79,7 +81,7 @@ export function ProProfileView({ isMe, displayName, photoUrl, bio }: {
           <div className="flex-1 min-w-0 pt-1">
             <div className="flex items-center gap-1.5">
               <h1 className="font-display text-2xl leading-tight truncate">{displayName}</h1>
-              <VerifiedBadge />
+              {(DEMO_MODE || trust.proStatus === "approved") && <VerifiedBadge />}
               <span className="text-[0.6875rem] px-1.5 py-0.5 rounded-full bg-plum/20 text-plum-light font-semibold tracking-wider">PRO</span>
             </div>
             {profile.studio && (
@@ -92,7 +94,7 @@ export function ProProfileView({ isMe, displayName, photoUrl, bio }: {
               <div className="flex flex-wrap gap-1 mt-1.5">
                 {profile.specialization.map((s) => (
                   <span key={s} className="text-[0.6875rem] px-1.5 py-0.5 rounded-full bg-bg-elevated border border-border text-text-muted">
-                    {s}
+                    {lang === "he" ? SPEC_HE[s] ?? s : s}
                   </span>
                 ))}
               </div>
@@ -100,7 +102,7 @@ export function ProProfileView({ isMe, displayName, photoUrl, bio }: {
           </div>
         </div>
 
-        {bio && <p className="text-sm text-text-muted mt-4 leading-relaxed">{bio}</p>}
+        {bio && <p className="text-sm text-text-muted mt-4 leading-relaxed utext">{bio}</p>}
 
         {/* Pro-relevant stats — replaces Followers/Likes/Submissions */}
         <div className="grid grid-cols-3 gap-2 mt-5">
@@ -132,7 +134,7 @@ export function ProProfileView({ isMe, displayName, photoUrl, bio }: {
               href="/opportunities"
               className="flex-1 h-11 rounded-full bg-gold text-on-accent text-sm font-semibold inline-flex items-center justify-center gap-1.5"
             >
-              View open castings ({openCastings.length})
+              {L("ליהוקים פתוחים", "Open castings")} ({openCastings.length})
             </Link>
           )}
         </div>
@@ -144,7 +146,7 @@ export function ProProfileView({ isMe, displayName, photoUrl, bio }: {
           <h2 className="text-xs uppercase tracking-widest text-text-muted">{L("פילמוגרפיה", "Filmography")}</h2>
           {isMe && (
             <button onClick={() => setShowEdit(true)} className="text-[0.6875rem] text-gold font-semibold inline-flex items-center gap-1">
-              <Plus className="w-3 h-3" /> Add
+              <Plus className="w-3 h-3" /> {L("הוספה", "Add")}
             </button>
           )}
         </div>
@@ -181,6 +183,7 @@ function Stat({ icon: Icon, label, value, hint }: { icon: any; label: string; va
 }
 
 function CreditRow({ c }: { c: ProPublicCredit }) {
+  const { lang } = useL();
   return (
     <div className="flex items-center gap-3 p-3 rounded-2xl bg-bg-elevated border border-border">
       <div className="w-10 h-10 rounded-xl bg-plum/20 text-plum-light grid place-items-center shrink-0">
@@ -188,7 +191,7 @@ function CreditRow({ c }: { c: ProPublicCredit }) {
       </div>
       <div className="flex-1 min-w-0">
         <div className="text-sm font-semibold truncate">{c.title}</div>
-        <div className="text-[0.6875rem] text-text-muted">{c.year || "—"} · {c.role || "Casting"}</div>
+        <div className="text-[0.6875rem] text-text-muted">{c.year || "—"} · {c.role || (lang === "he" ? "ליהוק" : "Casting")}</div>
       </div>
     </div>
   );

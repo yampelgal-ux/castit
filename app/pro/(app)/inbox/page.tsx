@@ -13,19 +13,21 @@ import {
 } from "@/lib/projects-store";
 import { cn } from "@/lib/utils";
 import { useT } from "@/lib/i18n";
+import { duration } from "@/lib/time";
 
 const REASON_META: Record<InboxItem["reason"], {
-  label: string;
+  he: string;
+  en: string;
   icon: typeof Inbox;
   tone: "danger" | "gold" | "plum" | "sage" | "violet";
 }> = {
-  hold_expired:    { label: "Hold פג",            icon: AlertTriangle, tone: "danger" },
-  deadline_passed: { label: "דדליין עבר",         icon: AlertTriangle, tone: "danger" },
-  hold_expiring:   { label: "Hold פג ב-24ש",      icon: Clock,         tone: "gold" },
-  deadline_today:  { label: "דדליין היום",        icon: Clock,         tone: "gold" },
-  to_review:       { label: "טייפ לסקירה",        icon: PlayCircle,    tone: "plum" },
-  avail_waiting:   { label: "מחכה ל-Avail",       icon: CalendarIcon,  tone: "violet" },
-  offer_pending:   { label: "Offer ממתין",        icon: Send,          tone: "sage" },
+  hold_expired:    { he: "ההחזקה נגמרה", en: "Hold expired",            icon: AlertTriangle, tone: "danger" },
+  deadline_passed: { he: "הדדליין עבר", en: "Deadline passed",         icon: AlertTriangle, tone: "danger" },
+  hold_expiring:   { he: "ההחזקה נגמרת היום", en: "Hold ends today",      icon: Clock,         tone: "gold" },
+  deadline_today:  { he: "דדליין היום", en: "Due today",        icon: Clock,         tone: "gold" },
+  to_review:       { he: "טייפ לצפייה", en: "Tape to review",        icon: PlayCircle,    tone: "plum" },
+  avail_waiting:   { he: "מחכה לזמינות", en: "Awaiting availability",       icon: CalendarIcon,  tone: "violet" },
+  offer_pending:   { he: "הצעה מחכה", en: "Offer pending",        icon: Send,          tone: "sage" },
 };
 
 const TONE_CLS: Record<string, string> = {
@@ -36,28 +38,24 @@ const TONE_CLS: Record<string, string> = {
   violet:  "bg-violet/15 text-violet border-violet/30",
 };
 
-function formatUrgency(reason: InboxItem["reason"], ms?: number): string {
+function formatUrgency(reason: InboxItem["reason"], ms: number | undefined, he: boolean): string {
   if (!ms) return "";
-  const abs = Math.abs(ms);
-  const h = Math.floor(abs / 3600_000);
-  const d = Math.floor(h / 24);
+  const span = duration(ms, he);
   if (reason === "hold_expired" || reason === "deadline_passed") {
-    if (d >= 1) return `לפני ${d} ימים`;
-    if (h >= 1) return `לפני ${h} שעות`;
-    return "לפני רגעים";
+    return he ? `לפני ${span || "רגע"}` : `${span || "moments"} ago`;
   }
   if (reason === "hold_expiring" || reason === "deadline_today") {
-    if (h <= 1) return "פג בשעה הקרובה";
-    return `נשאר ${h} שעות`;
+    if (Math.abs(ms) < 3600_000) return he ? "בשעה הקרובה" : "within the hour";
+    return he ? `עוד ${span}` : `${span} left`;
   }
-  // for to_review etc — "waited X time"
-  if (d >= 1) return `${d} ימים`;
-  if (h >= 1) return `${h} שעות`;
-  return "חדש";
+  if (Math.abs(ms) < 3600_000) return he ? "חדש" : "New";
+  return he ? `מחכה ${span}` : `waiting ${span}`;
 }
 
 export default function ProInboxPage() {
   const { lang } = useT();
+  const he = lang === "he";
+  const L = (h: string, e: string) => (he ? h : e);
   const [items, setItems] = useState<InboxItem[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [filter, setFilter] = useState<"all" | "urgent" | "review">("all");
@@ -103,7 +101,7 @@ export default function ProInboxPage() {
             href="/pro/triage"
             className="text-[0.6875rem] text-gold font-semibold inline-flex items-center gap-1"
           >
-            <Zap className="w-3 h-3" /> Triage
+            <Zap className="w-3 h-3" /> {L("סקירה מהירה", "Quick review")}
           </Link>
         )}
       />
@@ -111,15 +109,15 @@ export default function ProInboxPage() {
       {/* Filter pills */}
       <div className="px-4 mt-2 flex gap-1.5">
         {([
-          { k: "all" as const, label: "הכל", n: counts.all },
-          { k: "urgent" as const, label: "דחוף", n: counts.urgent },
-          { k: "review" as const, label: "לסקירה", n: counts.review },
+          { k: "all" as const, label: L("הכל", "All"), n: counts.all },
+          { k: "urgent" as const, label: L("דחוף", "Urgent"), n: counts.urgent },
+          { k: "review" as const, label: L("לצפייה", "To review"), n: counts.review },
         ]).map((f) => (
           <button
             key={f.k}
             onClick={() => setFilter(f.k)}
             className={cn(
-              "px-3 h-8 rounded-full text-xs font-semibold transition",
+              "px-3.5 h-9 rounded-full text-xs font-semibold transition",
               filter === f.k
                 ? "bg-gold text-on-accent"
                 : "bg-bg-elevated border border-border text-text-muted"
@@ -134,11 +132,11 @@ export default function ProInboxPage() {
         <EmptyState
           icon={Inbox}
           tone="gold"
-          title={items.length === 0 ? "תיבת הפעולות ריקה" : "אין פריטים בקטגוריה זו"}
+          title={items.length === 0 ? L("הכל מטופל", "All caught up") : L("אין כאן כלום כרגע", "Nothing here right now")}
           description={items.length === 0
-            ? "כשיגיעו טייפים לסקירה, יפוגו holds, או יוצעו offers — תראה אותם כאן."
-            : "נסה פילטר אחר."}
-          ctaLabel="חזור לדשבורד"
+            ? L("טייפים חדשים, החזקות שעומדות להיגמר והצעות שמחכות לתשובה יופיעו כאן.", "New tapes, holds about to end and pending offers show up here.")
+            : L("אפשר לבדוק בקטגוריה אחרת.", "Try another filter.")}
+          ctaLabel={L("חזרה לסטודיו", "Back to studio")}
           ctaHref="/pro/dashboard"
         />
       ) : (
@@ -168,10 +166,10 @@ export default function ProInboxPage() {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-1.5">
                         <span className={cn("inline-flex items-center gap-1 text-[0.6875rem] px-1.5 py-0.5 rounded-full border font-semibold whitespace-nowrap", cls)}>
-                          <Icon className="w-2.5 h-2.5" /> {meta.label}
+                          <Icon className="w-2.5 h-2.5" /> {L(meta.he, meta.en)}
                         </span>
                         <span className="text-[0.6875rem] text-text-subtle tnum">
-                          {formatUrgency(item.reason, item.urgencyMs)}
+                          {formatUrgency(item.reason, item.urgencyMs, he)}
                         </span>
                       </div>
                       <div className="text-sm font-semibold mt-1 truncate">

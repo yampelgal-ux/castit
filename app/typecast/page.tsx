@@ -115,7 +115,7 @@ export default function TypecastPage() {
       <div className="px-6 pt-3">
         <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-hi/20 border border-gold/20 text-[0.6875rem] text-gold">
           <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-          <span>{L("הטייפקאסט הוא תעודת הזהות שלך מול המלהקים. ככל שתמלאי יותר, תופיעי ביותר חיפושים.", "Your typecast is your casting ID. The more you fill in, the more searches you show up in.")}</span>
+          <span>{L("הטייפקאסט הוא תעודת הזהות שלך מול המלהקים. ככל שהוא מלא יותר, מופיעים ביותר חיפושים.", "Your typecast is your casting ID. The more you fill in, the more searches you show up in.")}</span>
         </div>
       </div>
 
@@ -175,9 +175,9 @@ export default function TypecastPage() {
         </h2>
         <p className="text-text-muted text-sm mb-7">
           {step === 0 && L("מלהקים מסננים לפי הנתונים האלה בדיוק.", "Casting pros filter by these exact stats.")}
-          {step === 1 && L("בחרי את מה שהכי קרוב אלייך.", "Pick what's closest to you.")}
+          {step === 1 && L("בוחרים את מה שהכי קרוב.", "Pick what's closest to you.")}
           {step === 2 && L("כנות משתלמת. זה מה שמביא אודישנים.", "Be honest. It's what makes you castable.")}
-          {step === 3 && L("מה את יכולה לגלם ומה את אוהבת לעשות.", "What you can play and love to do.")}
+          {step === 3 && L("מה מתאים לך לגלם ומה כיף לך לעשות.", "What you can play and love to do.")}
           {step === 4 && L("איפה את, עם מי את עובדת ומה מותר לך.", "Where you are, who reps you, where you can work.")}
         </p>
 
@@ -288,7 +288,7 @@ export default function TypecastPage() {
             {step === 3 && (
               <>
                 <div>
-                  <Label>{L("טווח גילאים שאת יכולה לגלם", "Age range you can play")}</Label>
+                  <Label>{L("טווח גילאים לגילום", "Age range you can play")}</Label>
                   <div className="flex items-center gap-4 mt-3">
                     <NumberBox label={L("מ-", "From")} value={tc.ageRangeMin} onChange={(v) => set({ ageRangeMin: v })} />
                     <div className="text-text-subtle">→</div>
@@ -296,7 +296,7 @@ export default function TypecastPage() {
                   </div>
                 </div>
                 <div>
-                  <Label>{L("ז׳אנרים שאת אוהבת", "Genres you love")}</Label>
+                  <Label>{L("ז׳אנרים אהובים", "Genres you love")}</Label>
                   <Chips options={GENRES} label={o} selected={tc.genres} multi onToggle={(v) => toggleIn("genres", v)} />
                 </div>
                 <div>

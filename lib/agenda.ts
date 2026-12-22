@@ -62,7 +62,7 @@ function auditionEvents(items: AuditionItem[], he: boolean): AgendaEvent[] {
     }
     if (s.stage === "hold" && s.holdUntil) {
       out.push({
-        id: `hold_${s.id}`, title: `${he ? "בהמתנה (Hold) עד" : "On hold until"}: ${label}`, start: s.holdUntil,
+        id: `hold_${s.id}`, title: `${he ? "החזקה עד" : "On hold until"}: ${label}`, start: s.holdUntil,
         kind: "hold", href: `/inbox`, source: "audition",
       });
     }
