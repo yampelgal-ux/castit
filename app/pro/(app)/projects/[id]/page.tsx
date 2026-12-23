@@ -83,7 +83,7 @@ export default function ProjectDetailPage() {
 
       <div className="px-5 pt-5 space-y-4">
         {project.description && (
-          <p className="text-sm text-text-muted leading-relaxed">{project.description}</p>
+          <p className="text-sm text-text-muted leading-relaxed utext">{project.description}</p>
         )}
 
         <ProjectAgenda projectId={project.id} />
@@ -134,16 +134,16 @@ export default function ProjectDetailPage() {
         {roles.length >= 2 && (
           <Link
             href={`/pro/projects/${project.id}/chemistry`}
-            className="flex items-center gap-3 p-3 rounded-2xl bg-gradient-to-br from-gold/10 via-bg-elevated to-plum/10 border border-gold/30"
+            className="flex items-center gap-3 p-3 rounded-2xl bg-gradient-to-br from-hi/40 via-bg-elevated to-plum/10 border border-gold/30"
           >
-            <div className="w-10 h-10 rounded-xl bg-gold/20 text-gold grid place-items-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-hi/45 text-gold grid place-items-center shrink-0">
               <Heart className="w-5 h-5" />
             </div>
             <div className="flex-1">
               <div className="text-sm font-semibold">{L("בדיקת כימיה", "Chemistry mode")}</div>
               <div className="text-[0.6875rem] text-text-muted">{L("טייפים משני תפקידים זה לצד זה, כדי לבדוק התאמה.", "Pair tapes from two roles side by side to test the match.")}</div>
             </div>
-            <ArrowRight className="w-4 h-4 text-gold rtl:rotate-180" aria-hidden />
+            <ArrowRight className="w-4 h-4 text-gold" aria-hidden />
           </Link>
         )}
 
@@ -201,9 +201,9 @@ function RoleCard({ role, i, onDelete }: { role: Role; i: number; onDelete: () =
           <div className="flex-1 min-w-0">
             <div className="flex items-center justify-between gap-2">
               <h3 className="font-semibold text-sm truncate">{role.name}</h3>
-              <ChevronRight className="w-4 h-4 text-text-muted shrink-0 rtl:rotate-180" aria-hidden />
+              <ChevronRight className="w-4 h-4 text-text-muted shrink-0" aria-hidden />
             </div>
-            <p className="text-[0.6875rem] text-text-muted leading-relaxed line-clamp-2 mt-0.5">{role.description}</p>
+            <p className="text-[0.6875rem] text-text-muted leading-relaxed line-clamp-2 mt-0.5 utext">{role.description}</p>
             <div className="flex items-center gap-3 mt-2 text-[0.6875rem] flex-wrap">
               <span className="inline-flex items-center gap-1 text-text-muted">
                 <FileVideo className="w-3 h-3" aria-hidden /> {L(c.total === 1 ? "הגשה אחת" : `${c.total} הגשות`, `${c.total} ${c.total === 1 ? "submission" : "submissions"}`)}
@@ -348,7 +348,7 @@ function NewRoleSheet({ projectId, onClose, onCreated }: { projectId: string; on
             name.trim() ? "bg-gold text-on-accent" : "bg-bg text-text-subtle"
           )}
         >
-          {L("הוספת התפקיד", "Add role")} <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden />
+          {L("הוספת התפקיד", "Add role")} <ArrowRight className="w-4 h-4" aria-hidden />
         </button>
       </motion.div>
     </div>

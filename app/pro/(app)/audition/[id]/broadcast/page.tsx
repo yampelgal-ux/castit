@@ -59,7 +59,7 @@ export default function BroadcastPage() {
           initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
           className="text-center max-w-sm"
         >
-          <div className="w-20 h-20 rounded-full bg-gold/20 grid place-items-center mx-auto mb-5">
+          <div className="w-20 h-20 rounded-full bg-hi/45 grid place-items-center mx-auto mb-5">
             <Megaphone className="w-10 h-10 text-gold" />
           </div>
           <h1 className="font-display text-3xl tracking-editorial">Broadcast sent</h1>
@@ -201,7 +201,7 @@ function Row({ t, score, selected, onToggle, delay }: { t: Talent; score: number
       onClick={onToggle}
       className={cn(
         "w-full flex items-center gap-3 p-3 rounded-2xl border transition-all",
-        selected ? "border-gold bg-gold/8" : "border-border bg-bg-elevated"
+        selected ? "border-gold bg-hi/20" : "border-border bg-bg-elevated"
       )}
     >
       <div className={cn(
@@ -211,7 +211,7 @@ function Row({ t, score, selected, onToggle, delay }: { t: Talent; score: number
         {selected && <Check className="w-3 h-3 text-on-accent" strokeWidth={3} />}
       </div>
       <img src={t.photo} alt="" className="w-10 h-10 rounded-xl object-cover" />
-      <div className="flex-1 min-w-0 text-left">
+      <div className="flex-1 min-w-0 text-start">
         <div className="text-sm font-semibold truncate">{t.name}</div>
         <div className="text-[0.6875rem] text-text-muted truncate">
           {t.typecast.gender} · {t.typecast.ageRange[0]}–{t.typecast.ageRange[1]} · {t.typecast.location}
@@ -219,7 +219,7 @@ function Row({ t, score, selected, onToggle, delay }: { t: Talent; score: number
       </div>
       <span className={cn(
         "text-[0.6875rem] tnum font-semibold px-2 py-0.5 rounded-full whitespace-nowrap",
-        score >= 85 ? "bg-success/15 text-success" : "bg-gold/15 text-gold"
+        score >= 85 ? "bg-success/15 text-success" : "bg-hi/45 text-gold"
       )}>
         {score}%
       </span>

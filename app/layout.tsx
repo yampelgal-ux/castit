@@ -85,8 +85,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="he" className={`${assistant.variable} ${secularOne.variable}`}>
+    <html lang="he" dir="rtl" suppressHydrationWarning className={`${assistant.variable} ${secularOne.variable}`}>
       <body className="font-sans">
+        {/* Set the saved language and direction before the first paint, so English users never see the layout flip. */}
+        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("castit_lang_v1")==="en"){var d=document.documentElement;d.lang="en";d.dir="ltr"}}catch(e){}` }} />
         <SkipLink />
         <div className="device-frame">
           <div className="device-screen">

@@ -191,7 +191,7 @@ export function ReelCard({
       </div>
 
       {/* Action rail */}
-      <div className="absolute right-3 bottom-[calc(env(safe-area-inset-bottom)+104px)] z-10 flex flex-col items-center gap-3.5">
+      <div className="absolute end-3 bottom-[calc(env(safe-area-inset-bottom)+104px)] z-10 flex flex-col items-center gap-3.5">
         <Link href={`/profile/${talent.username}`} aria-label={talent.name} className="mb-1">
           <Avatar src={talent.photo} seed={talent.name} size={48} ring />
         </Link>
@@ -223,7 +223,7 @@ export function ReelCard({
       </div>
 
       {/* Caption block */}
-      <div className="absolute left-4 right-20 bottom-[calc(env(safe-area-inset-bottom)+92px)] z-10 text-white" dir={he ? "rtl" : "ltr"}>
+      <div className="absolute start-4 end-20 bottom-[calc(env(safe-area-inset-bottom)+92px)] z-10 text-white" dir={he ? "rtl" : "ltr"}>
         <div className="flex items-center gap-2">
           <Link href={`/profile/${talent.username}`} className="font-bold text-[0.95rem]">{talent.name || `@${talent.username}`}</Link>
           {talent.verified && <VerifiedBadge />}

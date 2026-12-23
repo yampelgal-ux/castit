@@ -522,13 +522,13 @@ export default function SelfTapeStudioPage() {
                 {role.selfTapeInstructions && (
                   <div>
                     <div className="text-xs font-bold text-text-muted mb-1">{t("rec.instructions")}</div>
-                    <p className="text-sm leading-relaxed">{role.selfTapeInstructions}</p>
+                    <p className="text-sm leading-relaxed utext">{role.selfTapeInstructions}</p>
                   </div>
                 )}
                 {role.sides && (
                   <div>
                     <div className="text-xs font-bold text-text-muted mb-1">{t("rec.sides")}</div>
-                    <pre className="text-sm leading-relaxed whitespace-pre-wrap font-sans">{role.sides}</pre>
+                    <pre className="text-sm leading-relaxed whitespace-pre-wrap font-sans utext">{role.sides}</pre>
                   </div>
                 )}
               </div>

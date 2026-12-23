@@ -157,7 +157,7 @@ export default function CastingProPage() {
                     <span className="font-semibold text-sm truncate">{a.talent.name}</span>
                     <span className={cn("text-[0.6875rem] px-1.5 py-0.5 rounded-full font-semibold",
                       a.matchScore >= 85 ? "bg-success/15 text-success"
-                        : a.matchScore >= 70 ? "bg-gold/15 text-gold"
+                        : a.matchScore >= 70 ? "bg-hi/45 text-gold"
                         : "bg-bg text-text-muted"
                     )}>
                       {a.matchScore}% match
@@ -188,7 +188,7 @@ export default function CastingProPage() {
 
 function Stat({ label, value, icon: Icon, tone }: { label: string; value: number; icon: any; tone: "gold" | "plum" | "sage" }) {
   const colors = {
-    gold: "bg-gold/10 text-gold",
+    gold: "bg-hi/20 text-gold",
     plum: "bg-plum/15 text-plum-light",
     sage: "bg-sage/15 text-sage",
   }[tone];

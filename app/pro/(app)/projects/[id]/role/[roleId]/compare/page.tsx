@@ -89,7 +89,7 @@ export default function ComparePage() {
                       disabled={disabled}
                       className={cn(
                         "w-full flex items-center gap-2.5 p-2 rounded-xl border text-start transition-all",
-                        on ? "border-gold bg-gold/10" : "border-border bg-bg",
+                        on ? "border-gold bg-hi/20" : "border-border bg-bg",
                         disabled ? "opacity-40" : ""
                       )}
                     >
@@ -97,7 +97,9 @@ export default function ComparePage() {
                       <div className="flex-1 min-w-0">
                         <div className="text-sm font-semibold truncate">{s.talentName}</div>
                         <div className="text-[0.6875rem] text-text-muted truncate">
-                          {s.tapes.length > 0 ? `${s.tapes.length} tape${s.tapes.length > 1 ? "s" : ""}` : "no tape"}
+                          {lang === "en"
+                            ? s.tapes.length ? `${s.tapes.length} tape${s.tapes.length > 1 ? "s" : ""}` : "no tape"
+                            : s.tapes.length === 0 ? "אין טייפ" : s.tapes.length === 1 ? "טייפ אחד" : `${s.tapes.length} טייפים`}
                         </div>
                       </div>
                       <StageBadge stage={s.stage} />
@@ -138,6 +140,7 @@ export default function ComparePage() {
 function CompareCard({ s, i, onRemove }: { s: Submission; i: number; onRemove: () => void }) {
   const latest = s.tapes[s.tapes.length - 1];
   const src = useTapeSrc(latest);
+  const he = useT().lang === "he";
   return (
     <motion.div
       initial={{ opacity: 0, x: 12 }}
@@ -155,7 +158,8 @@ function CompareCard({ s, i, onRemove }: { s: Submission; i: number; onRemove: (
         )}
         <button
           onClick={onRemove}
-          className="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/60 grid place-items-center text-white"
+          aria-label={he ? `הסרת ${s.talentName} מההשוואה` : `Remove ${s.talentName}`}
+          className="absolute top-2 end-2 w-10 h-10 rounded-full bg-black/60 grid place-items-center text-white"
         >
           <X className="w-3.5 h-3.5" />
         </button>
@@ -167,7 +171,7 @@ function CompareCard({ s, i, onRemove }: { s: Submission; i: number; onRemove: (
         </div>
         <StageBadge stage={s.stage} />
         {s.tapes.length > 1 && (
-          <div className="text-[0.6875rem] text-text-muted">{s.tapes.length} rounds</div>
+          <div className="text-[0.6875rem] text-text-muted">{he ? `${s.tapes.length} סבבים` : `${s.tapes.length} rounds`}</div>
         )}
       </div>
     </motion.div>

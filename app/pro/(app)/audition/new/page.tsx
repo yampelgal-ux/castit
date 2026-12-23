@@ -132,7 +132,7 @@ export default function NewAuditionPage() {
                     onClick={() => setType(t)}
                     className={cn(
                       "h-9 px-3 rounded-full text-xs border transition-colors",
-                      type === t ? "border-gold bg-gold/15 text-gold" : "border-border bg-bg-elevated text-text-muted"
+                      type === t ? "border-gold bg-hi/45 text-gold" : "border-border bg-bg-elevated text-text-muted"
                     )}
                   >
                     {t}
@@ -158,7 +158,7 @@ export default function NewAuditionPage() {
                 onClick={() => setPaid(!paid)}
                 className={cn("w-11 h-6 rounded-full relative transition-colors", paid ? "bg-gold" : "bg-bg-muted")}
               >
-                <span className={cn("absolute top-0.5 w-5 h-5 rounded-full bg-bg transition-all", paid ? "left-5" : "left-0.5")} />
+                <span className={cn("absolute top-0.5 w-5 h-5 rounded-full bg-bg transition-all", paid ? "start-5" : "start-0.5")} />
               </button>
             </label>
 
@@ -252,7 +252,7 @@ export default function NewAuditionPage() {
                 onClick={() => setMustTravel(!mustTravel)}
                 className={cn("w-11 h-6 rounded-full relative transition-colors", mustTravel ? "bg-gold" : "bg-bg-muted")}
               >
-                <span className={cn("absolute top-0.5 w-5 h-5 rounded-full bg-bg transition-all", mustTravel ? "left-5" : "left-0.5")} />
+                <span className={cn("absolute top-0.5 w-5 h-5 rounded-full bg-bg transition-all", mustTravel ? "start-5" : "start-0.5")} />
               </button>
             </label>
           </motion.div>
@@ -278,7 +278,7 @@ export default function NewAuditionPage() {
               )}
             </div>
 
-            <div className="rounded-2xl bg-gold/8 border border-gold/20 p-4">
+            <div className="rounded-2xl bg-hi/20 border border-gold/20 p-4">
               <div className="flex items-center gap-2 mb-2">
                 <Users className="w-4 h-4 text-gold" />
                 <span className="text-[0.6875rem] uppercase tracking-widest text-gold font-semibold">
@@ -294,12 +294,12 @@ export default function NewAuditionPage() {
                 The post is also public — anyone can apply.
               </p>
               {preview.length > 0 && (
-                <div className="flex -space-x-2 mt-3">
+                <div className="flex -space-x-2 rtl:space-x-reverse mt-3">
                   {preview.slice(0, 5).map(({ talent }) => (
                     <img key={talent.id} src={talent.photo} alt="" className="w-8 h-8 rounded-full border-2 border-gold/20 object-cover" />
                   ))}
                   {preview.length > 5 && (
-                    <div className="w-8 h-8 rounded-full bg-gold/20 border-2 border-gold/20 grid place-items-center text-[0.6875rem] font-semibold text-gold">
+                    <div className="w-8 h-8 rounded-full bg-hi/45 border-2 border-gold/20 grid place-items-center text-[0.6875rem] font-semibold text-gold">
                       +{preview.length - 5}
                     </div>
                   )}
@@ -327,7 +327,7 @@ export default function NewAuditionPage() {
               disabled={step === 0 && !briefValid}
               className={cn(
                 "flex-1 h-12 rounded-2xl font-semibold inline-flex items-center justify-center gap-2",
-                step === 0 && !briefValid ? "bg-bg-elevated text-text-subtle" : "bg-gold text-on-accent"
+                step === 0 && !briefValid ? "bg-border/70 text-text-muted" : "bg-gold text-on-accent"
               )}
             >
               Continue <ArrowRight className="w-4 h-4" />
@@ -369,7 +369,7 @@ function Group({ label, children, toggle, onToggle }: { label: string; children:
           <button
             onClick={() => onToggle(!toggle)}
             className={cn("text-[0.6875rem] font-semibold px-2 py-0.5 rounded-full",
-              toggle ? "text-gold bg-gold/10" : "text-text-subtle")}
+              toggle ? "text-gold bg-hi/20" : "text-text-subtle")}
           >
             {toggle ? "Specified" : "Any"}
           </button>
@@ -391,7 +391,7 @@ function Tags({ options, value, onChange }: { options: readonly string[]; value:
             onClick={() => onChange(active ? value.filter((v) => v !== o) : [...value, o])}
             className={cn(
               "h-8 px-3 rounded-full text-xs border transition-colors",
-              active ? "border-gold bg-gold/15 text-gold" : "border-border bg-bg-elevated text-text-muted"
+              active ? "border-gold bg-hi/45 text-gold" : "border-border bg-bg-elevated text-text-muted"
             )}
           >
             {o}

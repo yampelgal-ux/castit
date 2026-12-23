@@ -133,7 +133,7 @@ export default function SourcingPage() {
                 <button
                   key={e}
                   onClick={() => setBrief(e)}
-                  className="w-full text-left p-3 rounded-xl bg-bg-elevated border border-border text-[0.75rem] text-text-muted hover:text-text hover:border-gold/30"
+                  className="w-full text-start p-3 rounded-xl bg-bg-elevated border border-border text-[0.75rem] text-text-muted hover:text-text hover:border-gold/30"
                 >
                   "{e}"
                 </button>
@@ -144,7 +144,7 @@ export default function SourcingPage() {
 
         {result && (
           <>
-            <div className="rounded-2xl bg-gold/10 border border-gold/30 p-3.5">
+            <div className="rounded-2xl bg-hi/20 border border-gold/30 p-3.5">
               <div className="flex items-center gap-2 mb-2">
                 <Sparkles className="w-3.5 h-3.5 text-gold" />
                 <span className="text-[0.6875rem] uppercase tracking-widest text-gold font-semibold">Aria's read</span>
@@ -188,7 +188,7 @@ export default function SourcingPage() {
                       </div>
                       <span className={cn(
                         "text-[0.6875rem] tnum font-semibold px-2 py-0.5 rounded-full whitespace-nowrap",
-                        m.score >= 85 ? "bg-success/15 text-success" : "bg-gold/15 text-gold"
+                        m.score >= 85 ? "bg-success/15 text-success" : "bg-hi/45 text-gold"
                       )}>
                         {m.score}%
                       </span>

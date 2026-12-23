@@ -254,12 +254,12 @@ export default function SubmissionPage() {
 
         {/* Most recent pro → talent message */}
         {sub.proMessage && sub.stage !== "invited" && (
-          <div className="rounded-2xl bg-gold/8 border border-gold/20 p-4">
+          <div className="rounded-2xl bg-hi/20 border border-gold/20 p-4">
             <div className="text-[0.6875rem] uppercase tracking-widest text-gold mb-1 flex items-center gap-1.5">
               <Send className="w-3 h-3" aria-hidden /> {tr("ההודעה האחרונה ל", "Last message to ")}{sub.talentName.split(" ")[0]}
             </div>
             <p className="text-xs leading-relaxed" dir="auto">{sub.proMessage}</p>
-            {sub.shootDates && <p className="text-[0.6875rem] text-text-muted mt-2">{tr("צילומים:", "Shoot:")} {sub.shootDates}</p>}
+            {sub.shootDates && <p className="text-[0.6875rem] text-text-muted mt-2">{tr("צילומים:", "Shoot:")} <bdi>{sub.shootDates}</bdi></p>}
             {sub.payOffered && <p className="text-[0.6875rem] text-text-muted">{tr("הצעה:", "Offer:")} {sub.payOffered}</p>}
           </div>
         )}
@@ -310,7 +310,7 @@ export default function SubmissionPage() {
                         className={cn(
                           "p-3 rounded-2xl border text-start transition",
                           callbackType === "in_person"
-                            ? "bg-gold/10 border-gold"
+                            ? "bg-hi/20 border-gold"
                             : "bg-bg border-border"
                         )}
                       >
@@ -328,7 +328,7 @@ export default function SubmissionPage() {
                         className={cn(
                           "p-3 rounded-2xl border text-start transition",
                           callbackType === "tape"
-                            ? "bg-gold/10 border-gold"
+                            ? "bg-hi/20 border-gold"
                             : "bg-bg border-border"
                         )}
                       >
@@ -503,7 +503,7 @@ export default function SubmissionPage() {
                   onClick={commit}
                   className={cn("h-12 rounded-2xl font-semibold flex items-center justify-center gap-2", toneClasses(action.tone))}
                 >
-                  {confirmLabel(action.kind)} <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden />
+                  {confirmLabel(action.kind)} <ArrowRight className="w-4 h-4" aria-hidden />
                 </button>
               </div>
             </motion.div>
@@ -794,10 +794,10 @@ function iconFor(kind: Action["kind"]) {
 }
 function toneClasses(tone: Action["tone"]) {
   switch (tone) {
-    case "success": return "bg-success text-on-accent";
+    case "success": return "bg-success text-white";
     case "danger":  return "bg-danger text-white";
     case "sage":    return "bg-sage/80 text-on-accent";
-    case "plum":    return "bg-plum text-text";
+    case "plum":    return "bg-plum text-white";
     case "violet":  return "bg-violet text-white";
     case "gold":    return "bg-gold text-on-accent";
     case "muted":   return "bg-bg-elevated border border-border text-text";
@@ -920,7 +920,7 @@ function CallbackStatusBanner({ sub }: { sub: Submission }) {
   // Tape callback waiting for talent
   if (sub.callbackType === "tape") {
     return (
-      <div className="rounded-2xl bg-gold/8 border border-gold/30 p-4">
+      <div className="rounded-2xl bg-hi/20 border border-gold/30 p-4">
         <div className="flex items-center gap-2 mb-1.5">
           <VideoIcon className="w-4 h-4 text-gold" />
           <div className="text-[0.6875rem] uppercase tracking-widest text-gold font-semibold">

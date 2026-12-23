@@ -36,7 +36,7 @@ export default function FeedPage() {
             <Film className="w-10 h-10 mx-auto text-hi" aria-hidden />
             <h2 className="font-display text-2xl mt-4">{he ? "עוד אין סרטונים בפיד" : "No videos in the feed yet"}</h2>
             <p className="text-sm text-white/70 mt-2">
-              {he ? "כשתעלי סרטון לפרופיל, הוא יופיע כאן וגם אצל המלהקים." : "When you upload a video to your profile it shows up here and for casting directors."}
+              {he ? "כשמעלים סרטון לפרופיל, הוא יופיע כאן וגם אצל המלהקים." : "When you upload a video to your profile it shows up here and for casting directors."}
             </p>
             <Link href="/studio/upload" className="mt-6 inline-flex items-center gap-2 h-12 px-6 rounded-full bg-hi text-on-hi font-semibold">
               <Upload className="w-4 h-4" aria-hidden /> {he ? "העלאת סרטון" : "Upload a video"}

@@ -23,20 +23,14 @@ const SLIDES: Slide[] = [
   // ─── Cover ─────────────────────────────────────────
   {
     id: "cover",
-    eyebrow: "Where talent meets opportunity",
+    eyebrow: "כישרון פוגש הזדמנות",
     title: "CastIt",
-    body: "הפלטפורמה הראשונה שמחברת שחקנים, מלהקים וסוכנויות בתהליך אחד מקצה לקצה — עם AI בלב.",
+    body: "שחקנים, מלהקים וסוכנויות בתהליך אחד, מההזמנה הראשונה ועד החתימה.",
     tone: "gold",
     visual: (
       <div className="space-y-3">
-        <div className="flex items-center justify-center gap-4">
-          <div className="font-display text-[120px] leading-none">
-            Cast<span className="text-gold">It</span>
-          </div>
-        </div>
-        <div className="text-center text-xs text-text-muted uppercase tracking-[0.3em]">
-          הדגמה · 2026
-        </div>
+        <div className="h-3 clapper rounded-full max-w-[240px] mx-auto" aria-hidden />
+        <div className="text-center text-xs text-text-muted">הדגמה · 2026</div>
       </div>
     ),
   },
@@ -45,14 +39,14 @@ const SLIDES: Slide[] = [
   {
     id: "problem",
     eyebrow: "השוק",
-    title: "$4.2B שמנוהל ב-WhatsApp",
-    body: "תעשיית הליהוק עובדת על מיילים, גיליונות ושיחות. אין פלטפורמה אחת שמנהלת את כל התהליך — מההזמנה הראשונית ועד החתימה.",
+    title: "ליהוק שמנוהל בוואטסאפ",
+    body: "הליהוק מתפזר בין מיילים, גיליונות ושיחות, וטייפים הולכים לאיבוד. ב-CastIt כל התהליך במקום אחד.",
     tone: "plum",
     visual: (
       <div className="grid grid-cols-3 gap-3 max-w-md mx-auto">
-        <Stat value="$4.2B" label="שוק גלובלי" />
-        <Stat value="85%" label="self-tape" />
-        <Stat value="0" label="פתרונות שלמים" />
+        <Stat value="1" label="מקום לכל הטייפים" />
+        <Stat value="8" label="שלבים מסודרים" />
+        <Stat value="0" label="קבצים שהלכו לאיבוד" />
       </div>
     ),
   },
@@ -83,7 +77,7 @@ const SLIDES: Slide[] = [
     id: "coach",
     eyebrow: "AI Coach",
     title: "אימון עם שותף וירטואלי",
-    body: "מעלים סצנה (תמונה, טקסט או PDF) → בוחרים את התפקיד שלך, את הקול והטונציה של השותף → מתאמנים. Aria משחקת איתך את הסצנה, מקליטה את הביצוע שלך, שומרת בספרייה.",
+    body: "מעלים סצנה (תמונה או טקסט) ובוחרים את התפקיד שלך, את הקול והטונציה של השותף, ומתאמנים. Aria משחקת איתך את הסצנה, מקליטה את הביצוע שלך, שומרת בספרייה.",
     tone: "plum",
     visual: <CoachVisual />,
     cta: { label: "AI Coach", href: "/studio/coach" },
@@ -132,7 +126,7 @@ const SLIDES: Slide[] = [
 ];
 
 const TONE_BG: Record<Slide["tone"], string> = {
-  gold:   "from-gold/20 via-bg to-bg",
+  gold:   "from-hi/40 via-bg to-bg",
   plum:   "from-plum/20 via-bg to-bg",
   sage:   "from-sage/20 via-bg to-bg",
   violet: "from-violet/20 via-bg to-bg",
@@ -166,8 +160,8 @@ export default function TourPage() {
   // Keyboard nav
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (e.key === "ArrowRight" || e.key === " ") next();
-      if (e.key === "ArrowLeft") prev();
+      if (e.key === "ArrowLeft" || e.key === " ") next(); // Hebrew reads right to left
+      if (e.key === "ArrowRight") prev();
       if (e.key === "Escape") setAutoplay(false);
     }
     window.addEventListener("keydown", onKey);
@@ -177,7 +171,7 @@ export default function TourPage() {
   return (
     <div className={`min-h-dvh bg-gradient-to-br ${TONE_BG[slide.tone]} relative overflow-hidden`}>
       {/* Decorative blurs */}
-      <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-gold/10 blur-[120px] pointer-events-none" />
+      <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-hi/20 blur-[120px] pointer-events-none" />
       <div className="absolute -bottom-32 -left-32 w-96 h-96 rounded-full bg-plum/10 blur-[120px] pointer-events-none" />
 
       {/* Exit + autoplay */}
@@ -185,7 +179,7 @@ export default function TourPage() {
         <Link
           href="/welcome"
           className="w-9 h-9 rounded-full bg-bg-elevated/80 backdrop-blur border border-border grid place-items-center text-text-muted hover:text-text"
-          aria-label="Exit tour"
+          aria-label="יציאה מההדגמה"
         >
           <X className="w-4 h-4" />
         </Link>
@@ -193,7 +187,7 @@ export default function TourPage() {
           onClick={() => setAutoplay((a) => !a)}
           className={`h-9 px-3 rounded-full backdrop-blur border text-[0.6875rem] font-semibold inline-flex items-center gap-1.5 ${
             autoplay
-              ? "bg-gold/20 border-gold/40 text-gold"
+              ? "bg-hi/45 border-gold/40 text-gold"
               : "bg-bg-elevated/80 border-border text-text-muted"
           }`}
         >
@@ -207,7 +201,8 @@ export default function TourPage() {
           <button
             key={i}
             onClick={() => setIdx(i)}
-            className={`h-1 rounded-full transition-all ${
+            aria-label={`שקף ${i + 1}`}
+            className={`h-1.5 rounded-full transition-all ${
               i === idx ? "w-8 bg-gold" : i < idx ? "w-1.5 bg-gold/40" : "w-1.5 bg-border"
             }`}
           />
@@ -215,8 +210,8 @@ export default function TourPage() {
       </div>
 
       {/* Counter */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 text-[0.6875rem] uppercase tracking-widest text-text-muted tnum">
-        {idx + 1} / {SLIDES.length}
+      <div className="absolute bottom-7 left-1/2 -translate-x-1/2 z-30 text-[0.6875rem] uppercase tracking-widest text-text-muted tnum">
+        <bdi dir="ltr">{idx + 1} / {SLIDES.length}</bdi>
       </div>
 
       {/* Slide */}
@@ -238,7 +233,7 @@ export default function TourPage() {
 
             {/* Title */}
             <h1 className={`font-display tracking-editorial leading-[1.05] ${
-              slide.id === "cover" ? "text-[88px] sm:text-[120px]" : "text-4xl sm:text-5xl"
+              slide.id === "cover" ? "text-[80px] sm:text-[120px]" : "text-4xl sm:text-5xl"
             }`}>
               {slide.title}
             </h1>
@@ -257,9 +252,9 @@ export default function TourPage() {
             {slide.cta && (
               <Link
                 href={slide.cta.href}
-                className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-bg-elevated border border-gold/30 text-gold text-sm font-semibold hover:bg-gold/10 transition-colors"
+                className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-bg-elevated border border-gold/30 text-gold text-sm font-semibold hover:bg-hi/20 transition-colors"
               >
-                {slide.cta.label} <ArrowLeft className="w-3.5 h-3.5" />
+                {slide.cta.label} <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             )}
           </motion.div>
@@ -270,16 +265,16 @@ export default function TourPage() {
       <button
         onClick={prev}
         disabled={idx === 0}
-        className="absolute left-4 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-bg-elevated/80 backdrop-blur border border-border grid place-items-center text-text disabled:opacity-30 hover:bg-bg-elevated"
-        aria-label="Previous"
+        className="absolute start-4 bottom-4 z-30 w-11 h-11 rounded-full bg-bg-elevated/80 backdrop-blur border border-border grid place-items-center text-text disabled:opacity-30 hover:bg-bg-elevated"
+        aria-label="הקודם"
       >
         <ArrowLeft className="w-4 h-4" />
       </button>
       <button
         onClick={next}
         disabled={isLast}
-        className="absolute right-4 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-gold text-on-accent grid place-items-center disabled:opacity-40"
-        aria-label="Next"
+        className="absolute end-4 bottom-4 z-30 w-11 h-11 rounded-full bg-gold text-on-accent grid place-items-center disabled:opacity-40"
+        aria-label="הבא"
       >
         <ArrowRight className="w-4 h-4" />
       </button>
@@ -319,7 +314,7 @@ function TalentVisual() {
           { p: "After the Rain", r: "Maya — Lead", urgent: true, days: "2d" },
           { p: "The Wave Below", r: "Det. Ben", urgent: false, days: "5d" },
         ].map((a, i) => (
-          <div key={i} className={`rounded-xl border p-2.5 ${a.urgent ? "bg-gold/10 border-gold/40" : "bg-bg-elevated border-border"}`}>
+          <div key={i} className={`rounded-xl border p-2.5 ${a.urgent ? "bg-hi/20 border-gold/40" : "bg-bg-elevated border-border"}`}>
             <div className="text-[0.6875rem] uppercase tracking-widest text-gold font-semibold">{a.p}</div>
             <div className="text-xs font-semibold mt-0.5">{a.r}</div>
             <div className="text-[0.6875rem] text-text-muted mt-0.5">Due in {a.days}</div>
@@ -359,18 +354,18 @@ function CoachVisual() {
           <span className="text-[0.6875rem] uppercase tracking-widest text-plum-light font-semibold">Aria · Scene Partner</span>
         </div>
         <div className="flex justify-start">
-          <div className="bg-bg-elevated border border-border rounded-2xl rounded-bl-md px-3 py-2 max-w-[80%]">
-            <div className="text-[0.6875rem] text-gold uppercase tracking-widest font-semibold">DAVID</div>
+          <div className="bg-bg-elevated border border-border rounded-2xl rounded-es-md px-3 py-2 max-w-[80%]">
+            <div className="text-[0.6875rem] text-gold uppercase tracking-widest font-semibold">דוד</div>
             <div className="text-[0.6875rem] mt-0.5">It's not about you anymore.</div>
           </div>
         </div>
         <div className="flex justify-end">
-          <div className="bg-gold text-on-accent rounded-2xl rounded-br-md px-3 py-2 max-w-[80%]">
+          <div className="bg-gold text-on-accent rounded-2xl rounded-ee-md px-3 py-2 max-w-[80%]">
             <div className="text-[0.6875rem] text-on-accent/60 uppercase tracking-widest font-semibold">MAYA · אני</div>
             <div className="text-[0.6875rem] mt-0.5">It was never about me.</div>
           </div>
         </div>
-        <div className="rounded-xl bg-gold/8 border border-gold/30 p-2 mt-2">
+        <div className="rounded-xl bg-hi/20 border border-gold/30 p-2 mt-2">
           <div className="text-[0.6875rem] uppercase tracking-widest text-gold font-semibold">Aria's direction</div>
           <div className="text-[0.6875rem] mt-1 text-text">restraint, not anger. let it land.</div>
         </div>
@@ -391,7 +386,7 @@ function ProVisual() {
           <div className="text-[0.6875rem] uppercase tracking-widest text-danger font-semibold">⚡ Hold expiring</div>
           <div className="text-[0.6875rem] font-semibold mt-0.5">Maya Levi · 12h left</div>
         </div>
-        <div className="rounded-xl bg-gold/10 border border-gold/40 p-2">
+        <div className="rounded-xl bg-hi/20 border border-gold/40 p-2">
           <div className="text-[0.6875rem] uppercase tracking-widest text-gold font-semibold">📼 To review</div>
           <div className="text-[0.6875rem] font-semibold mt-0.5">3 new tapes from today</div>
         </div>
@@ -433,7 +428,7 @@ function ModelVisual() {
         <div className="font-display text-2xl font-bold text-sage tnum">₪0</div>
         <div className="text-[0.6875rem] text-text mt-1">מלהקים · Free forever</div>
       </div>
-      <div className="rounded-2xl bg-gold/10 border border-gold/30 p-4 text-center">
+      <div className="rounded-2xl bg-hi/20 border border-gold/30 p-4 text-center">
         <Sparkles className="w-5 h-5 text-gold mx-auto mb-2" />
         <div className="font-display text-2xl font-bold text-gold tnum">₪29-99</div>
         <div className="text-[0.6875rem] text-text mt-1">שחקנים · חודש</div>

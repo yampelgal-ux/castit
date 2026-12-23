@@ -112,7 +112,7 @@ export default function ProSignupPage() {
                   className={cn(
                     "h-11 px-3 rounded-xl text-xs font-medium transition-all border",
                     proRole === r
-                      ? "border-gold bg-gold/10 text-gold"
+                      ? "border-gold bg-hi/20 text-gold"
                       : "border-border bg-bg-elevated text-text-muted"
                   )}
                 >
@@ -137,7 +137,7 @@ export default function ProSignupPage() {
           disabled={!valid || loading}
           className={cn(
             "flex items-center justify-center gap-2 w-full h-14 rounded-2xl font-semibold transition-all",
-            valid && !loading ? "bg-gold text-on-accent" : "bg-bg-elevated text-text-subtle"
+            valid && !loading ? "bg-gold text-on-accent" : "bg-border/70 text-text-muted"
           )}
         >
           {loading ? L("פותחים חשבון…", "Creating account…") : L("המשך", "Continue")}

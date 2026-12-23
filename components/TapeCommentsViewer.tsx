@@ -114,7 +114,7 @@ export function TapeCommentsViewer({
                       key={c.id}
                       onClick={() => seekTo(c.timeSec)}
                       title={c.text}
-                      className="pointer-events-auto absolute -top-1 -ml-1 w-3 h-3 rounded-full bg-gold border-2 border-bg shadow"
+                      className="pointer-events-auto absolute -top-1 -ms-1 w-3 h-3 rounded-full bg-gold border-2 border-bg shadow"
                       style={{ left: `${pct}%` }}
                     />
                   );
@@ -148,7 +148,7 @@ export function TapeCommentsViewer({
             >
               <button
                 onClick={() => seekTo(c.timeSec)}
-                className="shrink-0 h-7 px-2 rounded-full bg-gold/15 text-gold border border-gold/30 text-[0.6875rem] font-semibold tnum inline-flex items-center gap-1"
+                className="shrink-0 h-7 px-2 rounded-full bg-hi/45 text-gold border border-gold/30 text-[0.6875rem] font-semibold tnum inline-flex items-center gap-1"
               >
                 <Play className="w-3 h-3" />
                 {fmtSec(c.timeSec)}
@@ -173,7 +173,7 @@ export function TapeCommentsViewer({
             >
               <div className="w-12 h-1 rounded-full bg-border mx-auto mb-4" />
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-[0.6875rem] px-2 py-0.5 rounded-full bg-gold/15 text-gold border border-gold/30 font-semibold tnum">
+                <span className="text-[0.6875rem] px-2 py-0.5 rounded-full bg-hi/45 text-gold border border-gold/30 font-semibold tnum">
                   {fmtSec(composeAt)}
                 </span>
                 <span className="text-xs text-text-muted">{L("הערה לרגע הזה", "Note for this moment")}</span>

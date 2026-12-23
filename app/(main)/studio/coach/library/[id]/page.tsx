@@ -123,7 +123,7 @@ export default function ScenePage() {
               key={c}
               className={`text-[0.6875rem] px-2 py-0.5 rounded-full ${
                 c === scene.yourCharacter
-                  ? "bg-gold/15 text-gold border border-gold/30 font-semibold"
+                  ? "bg-hi/45 text-gold border border-gold/30 font-semibold"
                   : "bg-bg-elevated border border-border text-text-muted"
               }`}
             >
@@ -257,7 +257,7 @@ function TakeRow({ take, index, onDelete }: { take: Take; index: number; onDelet
           {formatDate(take.recordedAt)} · {formatDuration(take.durationMs)}
         </div>
         <div className="flex gap-1.5 mt-1.5 flex-wrap">
-          <span className="text-[0.6875rem] px-1.5 py-0.5 rounded-full bg-gold/15 text-gold font-semibold">
+          <span className="text-[0.6875rem] px-1.5 py-0.5 rounded-full bg-hi/45 text-gold font-semibold">
             {VOICE_LABELS[take.partnerVoice] ?? take.partnerVoice}
           </span>
           <span className="text-[0.6875rem] px-1.5 py-0.5 rounded-full bg-plum/15 text-plum-light font-semibold">

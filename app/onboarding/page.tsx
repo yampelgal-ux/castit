@@ -137,9 +137,9 @@ export default function OnboardingPage() {
                         key={g.id}
                         onClick={() => toggleGoal(g.id)}
                         className={cn(
-                          "w-full flex items-center gap-3 p-4 rounded-2xl border text-left transition-all",
+                          "w-full flex items-center gap-3 p-4 rounded-2xl border text-start transition-all",
                           active
-                            ? "border-gold bg-gold/10"
+                            ? "border-gold bg-hi/20"
                             : "border-border bg-bg-elevated hover:border-border-strong"
                         )}
                       >
@@ -253,13 +253,13 @@ function RoleCard({
   selected: boolean; onClick: () => void; icon: React.ReactNode;
   title: string; desc: string; tone: "gold" | "plum";
 }) {
-  const ring = tone === "gold" ? "border-gold bg-gold/8" : "border-plum-light bg-plum/15";
-  const iconBg = tone === "gold" ? "bg-gold/15 text-gold" : "bg-plum/30 text-plum-light";
+  const ring = tone === "gold" ? "border-gold bg-hi/20" : "border-plum-light bg-plum/15";
+  const iconBg = tone === "gold" ? "bg-hi/45 text-gold" : "bg-plum/30 text-plum-light";
   return (
     <button
       onClick={onClick}
       className={cn(
-        "p-5 rounded-2xl border text-left transition-all flex items-center gap-4",
+        "p-5 rounded-2xl border text-start transition-all flex items-center gap-4",
         selected ? ring + " ring-1 ring-inset ring-current" : "border-border bg-bg-elevated"
       )}
     >

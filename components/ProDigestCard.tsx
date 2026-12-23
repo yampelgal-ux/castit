@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Sun, ChevronLeft } from "lucide-react";
+import { Sun, ChevronLeft, ChevronRight } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import { buildProDigest, type DigestLine } from "@/lib/pro-digest";
 import { addNotification } from "@/lib/notifications-store";
@@ -51,7 +51,7 @@ export function ProDigestCard() {
             <Link href={l.href} className="flex items-center gap-2 py-2.5 text-sm">
               <span className={cn("w-1.5 h-1.5 rounded-full shrink-0", l.urgent ? "bg-danger" : "bg-gold")} aria-hidden />
               <span className="flex-1">{he ? l.he : l.en}</span>
-              <ChevronLeft className="w-4 h-4 text-text-muted ltr:rotate-180" aria-hidden />
+              <ChevronRight className="w-4 h-4 text-text-muted" aria-hidden />
             </Link>
           </li>
         ))}

@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { TrendingUp, ArrowRight, Users, Clock, Award } from "lucide-react";
+import { TrendingUp, ArrowRight, Users, Clock, Award, ChevronDown } from "lucide-react";
 import { loadSubmissions, getRolesByProject, projectCounts } from "@/lib/projects-store";
 import { cn } from "@/lib/utils";
 import { useT } from "@/lib/i18n";
@@ -46,7 +46,7 @@ export function ProjectInsights({ projectId }: { projectId: string }) {
             {L("כמה הגישו, כמה התקדמו, כמה מהר מחליטים", "Funnel, response time, fill rate")}
           </div>
         </div>
-        <span className={cn("text-text-muted text-xs transition-transform", open ? "rotate-180" : "")}>▾</span>
+        <ChevronDown className={cn("w-4 h-4 text-text-muted transition-transform", open && "rotate-180")} aria-hidden />
       </button>
 
       <AnimatePresence initial={false}>

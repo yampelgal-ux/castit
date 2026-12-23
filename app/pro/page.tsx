@@ -12,7 +12,7 @@ export default function ProLandingPage() {
       {/* Backdrop */}
       <div className="absolute inset-0 opacity-60">
         <div className="absolute -top-32 -left-20 w-96 h-96 rounded-full bg-plum/30 blur-3xl" />
-        <div className="absolute top-1/3 -right-20 w-80 h-80 rounded-full bg-gold/15 blur-3xl" />
+        <div className="absolute top-1/3 -right-20 w-80 h-80 rounded-full bg-hi/45 blur-3xl" />
         <div className="absolute bottom-0 left-1/3 w-72 h-72 rounded-full bg-wine/20 blur-3xl" />
       </div>
 
@@ -67,7 +67,7 @@ export default function ProLandingPage() {
             className="flex items-center justify-center gap-2 w-full h-14 rounded-2xl bg-gold text-on-accent font-semibold group"
           >
             {L("פתיחת חשבון מלהקים", "Open a Pro account")}
-            <ArrowRight className="w-4 h-4 transition-transform rtl:rotate-180" />
+            <ArrowRight className="w-4 h-4 transition-transform" />
           </Link>
           <Link
             href="/pro/login"
@@ -79,7 +79,7 @@ export default function ProLandingPage() {
             href="/welcome"
             className="block text-center text-[0.6875rem] text-text-subtle pt-3 hover:text-text-muted"
           >
-            {L("לא מלהקים? למעבר לצד השחקנים ←", "Not a casting pro? Switch to talent →")}
+            {L("לא מלהקים? למעבר לצד השחקנים", "Not a casting pro? Switch to talent")}
           </Link>
         </motion.div>
       </div>

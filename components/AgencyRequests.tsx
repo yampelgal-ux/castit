@@ -29,7 +29,7 @@ export function AgencyRequests({ compact = false }: { compact?: boolean }) {
   return (
     <div className="space-y-2" id="agency">
       {shown.map((a) => (
-        <div key={a.agent_id} className={cn("p-3 rounded-2xl border", a.status === "pending" ? "border-gold/40 bg-gold/5" : "border-border bg-bg-elevated")}>
+        <div key={a.agent_id} className={cn("p-3 rounded-2xl border", a.status === "pending" ? "border-gold/40 bg-hi/20" : "border-border bg-bg-elevated")}>
           <div className="flex items-center gap-3">
             <TalentPhoto src={a.photo_url} name={a.agent_name ?? ""} className="w-10 h-10 rounded-xl shrink-0" />
             <div className="flex-1 min-w-0">
@@ -47,7 +47,7 @@ export function AgencyRequests({ compact = false }: { compact?: boolean }) {
                 <button onClick={async () => { if (await answerAgency(a.agent_id, false)) void reload(); }}
                   className="h-10 rounded-xl border border-border text-sm font-semibold inline-flex items-center justify-center gap-1.5"><X className="w-4 h-4" aria-hidden /> {L("לא, תודה", "Decline")}</button>
                 <button onClick={async () => { if (await answerAgency(a.agent_id, true)) void reload(); }}
-                  className="h-10 rounded-xl bg-success text-on-accent text-sm font-semibold inline-flex items-center justify-center gap-1.5"><Check className="w-4 h-4" aria-hidden /> {L("אישור ייצוג", "Approve")}</button>
+                  className="h-10 rounded-xl bg-success text-white text-sm font-semibold inline-flex items-center justify-center gap-1.5"><Check className="w-4 h-4" aria-hidden /> {L("אישור ייצוג", "Approve")}</button>
               </>
             ) : (
               <button onClick={async () => { if (await answerAgency(a.agent_id, false)) void reload(); }}

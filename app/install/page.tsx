@@ -45,7 +45,7 @@ export default function InstallPage() {
       <div className="flex items-center justify-between mb-8">
         <Brand size="sm" />
         <Link href="/feed" className="text-sm text-text-muted inline-flex items-center gap-1">
-          {L("לאפליקציה", "Open app")} <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden />
+          {L("לאפליקציה", "Open app")} <ArrowRight className="w-4 h-4" aria-hidden />
         </Link>
       </div>
 

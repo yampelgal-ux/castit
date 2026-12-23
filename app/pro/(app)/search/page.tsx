@@ -174,14 +174,14 @@ export default function ProSearchPage() {
             className="flex-1 h-12 px-4 rounded-2xl bg-bg-elevated border border-border flex items-center gap-2 text-sm text-text-muted"
           >
             <Filter className="w-4 h-4 text-gold" />
-            <span className="flex-1 text-left">
+            <span className="flex-1 text-start">
               {activeCount === 0
                 ? (he ? "הוספת פילטרים לסינון מדויק" : "Add filters to narrow your search")
                 : he ? `${activeCount} פילטרים פעילים` : `${activeCount} filter${activeCount > 1 ? "s" : ""} active`}
             </span>
             <ChevronDown className="w-4 h-4" />
           </button>
-          <div className="h-12 px-4 rounded-2xl bg-gold/10 border border-gold/30 flex flex-col items-center justify-center min-w-[80px]">
+          <div className="h-12 px-4 rounded-2xl bg-hi/20 border border-gold/30 flex flex-col items-center justify-center min-w-[80px]">
             <span className="font-display text-base text-gold tnum leading-none">{ranked.length}</span>
             <span className="text-[0.6875rem] uppercase tracking-wider text-gold/80 leading-none mt-0.5">{t("srch.matches")}</span>
           </div>
@@ -191,15 +191,15 @@ export default function ProSearchPage() {
         {activeCount > 0 && (
           <div className="flex gap-1.5 mt-2.5 overflow-x-auto no-scrollbar">
             {f.gender.map((g) => (
-              <Chip key={"g-"+g} onClear={() => setF({ ...f, gender: f.gender.filter((x) => x !== g) })}>{g}</Chip>
+              <Chip key={"g-"+g} onClear={() => setF({ ...f, gender: f.gender.filter((x) => x !== g) })}>{optLabel(g, he)}</Chip>
             ))}
-            {f.ageRange && <Chip onClear={() => setF({ ...f, ageRange: undefined })}>{f.ageRange[0]}–{f.ageRange[1]} yrs</Chip>}
-            {f.heightRange && <Chip onClear={() => setF({ ...f, heightRange: undefined })}>{f.heightRange[0]}–{f.heightRange[1]} cm</Chip>}
-            {f.skills.map((s) => <Chip key={"sk-"+s} onClear={() => setF({ ...f, skills: f.skills.filter((x) => x !== s) })}>{s}</Chip>)}
-            {f.languages.map((l) => <Chip key={"l-"+l} onClear={() => setF({ ...f, languages: f.languages.filter((x) => x !== l) })}>{l}</Chip>)}
-            {f.bodyTypes.map((b) => <Chip key={"b-"+b} onClear={() => setF({ ...f, bodyTypes: f.bodyTypes.filter((x) => x !== b) })}>{b}</Chip>)}
-            {f.unionStatus.map((u) => <Chip key={"u-"+u} onClear={() => setF({ ...f, unionStatus: f.unionStatus.filter((x) => x !== u) })}>{u}</Chip>)}
-            {f.weightRange && <Chip onClear={() => setF({ ...f, weightRange: undefined })}>{f.weightRange[0]}–{f.weightRange[1]} kg</Chip>}
+            {f.ageRange && <Chip onClear={() => setF({ ...f, ageRange: undefined })}>{f.ageRange[0]}–{f.ageRange[1]} {he ? "שנים" : "yrs"}</Chip>}
+            {f.heightRange && <Chip onClear={() => setF({ ...f, heightRange: undefined })}>{f.heightRange[0]}–{f.heightRange[1]} {he ? "ס״מ" : "cm"}</Chip>}
+            {f.skills.map((s) => <Chip key={"sk-"+s} onClear={() => setF({ ...f, skills: f.skills.filter((x) => x !== s) })}>{optLabel(s, he)}</Chip>)}
+            {f.languages.map((l) => <Chip key={"l-"+l} onClear={() => setF({ ...f, languages: f.languages.filter((x) => x !== l) })}>{optLabel(l, he)}</Chip>)}
+            {f.bodyTypes.map((b) => <Chip key={"b-"+b} onClear={() => setF({ ...f, bodyTypes: f.bodyTypes.filter((x) => x !== b) })}>{optLabel(b, he)}</Chip>)}
+            {f.unionStatus.map((u) => <Chip key={"u-"+u} onClear={() => setF({ ...f, unionStatus: f.unionStatus.filter((x) => x !== u) })}>{optLabel(u, he)}</Chip>)}
+            {f.weightRange && <Chip onClear={() => setF({ ...f, weightRange: undefined })}>{f.weightRange[0]}–{f.weightRange[1]} {he ? "ק״ג" : "kg"}</Chip>}
             {f.shoeRange && <Chip onClear={() => setF({ ...f, shoeRange: undefined })}>{he ? "נעליים" : "Shoe"} {f.shoeRange[0]}–{f.shoeRange[1]}</Chip>}
             {(["ethnicities", "hairLengths", "hairTypes", "facialHair", "features", "genres", "clothingSizes", "accents", "voiceTypes", "experienceLevels", "locations", "workPermits"] as const).flatMap((k) =>
               (f[k] as string[]).map((v) => (
@@ -235,7 +235,7 @@ export default function ProSearchPage() {
               key={search.id}
               className={cn(
                 "shrink-0 h-9 ps-3 pe-1 rounded-full border flex items-center gap-1.5 text-xs",
-                activeSaved === search.id ? "border-gold bg-gold/10" : "border-border bg-bg-elevated"
+                activeSaved === search.id ? "border-gold bg-hi/20" : "border-border bg-bg-elevated"
               )}
             >
               <button
@@ -273,9 +273,11 @@ export default function ProSearchPage() {
         {ranked.length === 0 ? (
           <div className="text-center py-16 px-6">
             <Users className="w-10 h-10 text-text-subtle mx-auto opacity-50" />
-            <p className="font-display text-xl mt-4">{t("srch.noMatches")}</p>
+            <p className="font-display text-xl mt-4">{activeCount === 0 && !q.trim() ? (he ? "עוד אין שחקנים רשומים" : "No talent yet") : t("srch.noMatches")}</p>
             <p className="text-sm text-text-muted mt-1.5 max-w-xs mx-auto">
-              {he ? "הפילטרים מאוד ספציפיים. נסו להוריד אחד כדי לקבל יותר תוצאות." : "Your filters are very specific. Relax one to widen the pool."}
+              {activeCount === 0 && !q.trim()
+                ? (he ? "שחקנים שיירשמו ויפרסמו פרופיל יופיעו כאן. אפשר להזמין שחקנים בוואטסאפ מתוך התפקיד." : "People appear here once they publish a profile. You can invite actors by WhatsApp from any role.")
+                : (he ? "כדאי להוריד פילטר אחד או לקצר את החיפוש." : "Try removing a filter or shortening your search.")}
             </p>
           </div>
         ) : (
@@ -296,7 +298,7 @@ export default function ProSearchPage() {
                   isSelected ? "border-gold/60" : "border-border"
                 )}
               >
-                <RowWrap {...rowProps} className="flex gap-3 p-3 w-full text-left">
+                <RowWrap {...rowProps} className="flex gap-3 p-3 w-full text-start">
                   {selectMode && (
                     <div className="self-center shrink-0">
                       {isSelected ? <CheckSquare className="w-5 h-5 text-gold" /> : <Square className="w-5 h-5 text-text-subtle" />}
@@ -310,14 +312,14 @@ export default function ProSearchPage() {
                         {talent.verified && <VerifiedBadge />}
                         {talent.minor && <span className="text-[0.625rem] font-semibold px-1.5 py-0.5 rounded-full bg-plum/15 text-plum-light">{lang === "he" ? "קטין/ה" : "Minor"}</span>}
                       </div>
-                      <MatchBadge score={match.score} />
+                      {activeCount > 0 && <MatchBadge score={match.score} />}
                     </div>
                     <p className="text-[0.6875rem] text-text-muted truncate mt-0.5">
-                      {talent.typecast.gender} · {talent.typecast.ageRange[0]}–{talent.typecast.ageRange[1]} · {talent.typecast.heightCm}cm{talent.typecast.location ? ` · ${talent.typecast.location}` : ""}
+                      {optLabel(talent.typecast.gender, he)} · {talent.typecast.ageRange[0]}–{talent.typecast.ageRange[1]} · {talent.typecast.heightCm} {he ? "ס״מ" : "cm"}{talent.typecast.location ? ` · ${optLabel(talent.typecast.location, he)}` : ""}
                     </p>
                     <div className="flex flex-wrap gap-1 mt-1.5">
                       {talent.typecast.skills.slice(0, 3).map((s) => (
-                        <span key={s} className="text-[0.6875rem] px-1.5 py-0.5 rounded-full bg-bg border border-border text-text-muted">{s}</span>
+                        <span key={s} className="text-[0.6875rem] px-1.5 py-0.5 rounded-full bg-bg border border-border text-text-muted">{optLabel(s, he)}</span>
                       ))}
                     </div>
                   </div>
@@ -330,16 +332,16 @@ export default function ProSearchPage() {
                     <div className="flex items-center gap-1.5 shrink-0">
                       <Link
                         href={`/messages?with=${talent.id}&name=${encodeURIComponent(talent.name)}`}
-                        className="h-7 w-7 rounded-full bg-bg border border-border text-text grid place-items-center"
-                        aria-label="Message"
+                        className="h-10 w-10 rounded-full bg-bg border border-border text-text grid place-items-center"
+                        aria-label={he ? `הודעה ל${talent.name}` : `Message ${talent.name}`}
                       >
-                        <MessageCircle className="w-3 h-3" />
+                        <MessageCircle className="w-4 h-4" />
                       </Link>
                       <button
                         onClick={(e) => { e.preventDefault(); setInviteFor({ id: talent.id, name: talent.name, photo: talent.photo }); }}
-                        className="h-7 px-3 rounded-full bg-gold text-on-accent text-[0.6875rem] font-semibold inline-flex items-center gap-1"
+                        className="h-10 px-4 rounded-full bg-gold text-on-accent text-xs font-semibold inline-flex items-center gap-1"
                       >
-                        <Send className="w-3 h-3" /> Invite
+                        <Send className="w-3.5 h-3.5" /> {he ? "הזמנה" : "Invite"}
                       </button>
                     </div>
                   </div>
@@ -379,19 +381,19 @@ export default function ProSearchPage() {
             <div className="rounded-2xl bg-bg-elevated border border-gold/40 shadow-[0_12px_36px_rgba(0,0,0,0.5)] p-3 flex items-center gap-3">
               <span className="text-xs">
                 <span className="font-bold text-gold tnum">{selected.size}</span>{" "}
-                <span className="text-text-muted">selected</span>
+                <span className="text-text-muted">{he ? "נבחרו" : "selected"}</span>
               </span>
               <button
                 onClick={() => setSelected(new Set())}
                 className="text-[0.6875rem] text-text-muted underline"
               >
-                Clear
+                {he ? "ניקוי" : "Clear"}
               </button>
               <button
                 onClick={() => setBulkOpen(true)}
-                className="ml-auto h-9 px-4 rounded-full bg-gold text-on-accent text-xs font-semibold inline-flex items-center gap-1.5"
+                className="ms-auto h-9 px-4 rounded-full bg-gold text-on-accent text-xs font-semibold inline-flex items-center gap-1.5"
               >
-                <Send className="w-3.5 h-3.5" /> Invite all
+                <Send className="w-3.5 h-3.5" /> {he ? "הזמנת כולם" : "Invite all"}
               </button>
             </div>
           </motion.div>
@@ -413,22 +415,24 @@ export default function ProSearchPage() {
 }
 
 function MatchBadge({ score }: { score: number }) {
+  const he = useT().lang === "he";
   const tone =
     score >= 85 ? "bg-success/15 text-success border-success/30"
-    : score >= 65 ? "bg-gold/15 text-gold border-gold/30"
+    : score >= 65 ? "bg-hi/45 text-gold border-gold/30"
     : "bg-bg text-text-muted border-border";
   return (
     <span className={cn("text-[0.6875rem] tnum font-semibold px-2 py-0.5 rounded-full border whitespace-nowrap", tone)}>
-      {score}% match
+      {he ? `${score}% התאמה` : `${score}% match`}
     </span>
   );
 }
 
 function Chip({ children, onClear }: { children: React.ReactNode; onClear: () => void }) {
+  const he = useT().lang === "he";
   return (
-    <span className="shrink-0 inline-flex items-center gap-1 h-7 pl-2.5 pr-1 rounded-full bg-gold/10 border border-gold/30 text-gold text-[0.6875rem]">
+    <span className="shrink-0 inline-flex items-center gap-1 h-7 ps-2.5 pe-1 rounded-full bg-hi/20 border border-gold/30 text-gold text-[0.6875rem]">
       {children}
-      <button onClick={onClear} className="w-5 h-5 grid place-items-center rounded-full hover:bg-gold/20">
+      <button onClick={onClear} aria-label={he ? "הסרת הפילטר" : "Remove filter"} className="w-6 h-6 grid place-items-center rounded-full hover:bg-hi/45">
         <X className="w-3 h-3" />
       </button>
     </span>
@@ -458,7 +462,7 @@ function FilterPanel({
             <h3 className="font-display text-xl">{t("srch.refine")}</h3>
             <p className="text-[0.6875rem] text-text-muted">{t("srch.matchCount", { n: results })}</p>
           </div>
-          <button onClick={onClose} className="w-8 h-8 rounded-full hover:bg-bg-muted grid place-items-center">
+          <button onClick={onClose} aria-label={L("סגירה", "Close")} className="w-10 h-10 -me-2 rounded-full hover:bg-bg-muted grid place-items-center">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -556,8 +560,8 @@ function MultiTags({ label, options, value, onChange, o = (v) => v }: { label: s
               aria-pressed={active}
               onClick={() => onChange(active ? value.filter((v) => v !== opt) : [...value, opt])}
               className={cn(
-                "h-8 px-3 rounded-full text-xs border transition-colors",
-                active ? "border-gold bg-gold/15 text-gold" : "border-border bg-bg text-text-muted hover:border-border-strong"
+                "h-9 px-3.5 rounded-full text-xs border transition-colors",
+                active ? "border-gold bg-hi/45 text-gold" : "border-border bg-bg text-text-muted hover:border-border-strong"
               )}
             >
               {o(opt)}
@@ -591,13 +595,13 @@ function RangeRow({
         <input
           type="range" min={min} max={max} value={lo}
           onChange={(e) => onChange([Math.min(+e.target.value, hi), hi])}
-          aria-label={`${label} min`}
+          aria-label={`${label}, ${he ? "מ־" : "min"}`}
           className="w-full"
         />
         <input
           type="range" min={min} max={max} value={hi}
           onChange={(e) => onChange([lo, Math.max(+e.target.value, lo)])}
-          aria-label={`${label} max`}
+          aria-label={`${label}, ${he ? "עד" : "max"}`}
           className="w-full"
         />
       </div>

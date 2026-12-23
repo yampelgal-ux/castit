@@ -5,7 +5,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Share2, Copy, CheckCircle2, X, ExternalLink, Clock, FolderOpen } from "lucide-react";
 import { createPacket, type SharePacket } from "@/lib/share-store";
 import { loadProjects, getRolesByProject, type Project, type Role } from "@/lib/projects-store";
-import { TALENTS } from "@/lib/mock-data";
+import { useT } from "@/lib/i18n";
+import { dateLocale } from "@/lib/time";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -15,15 +16,18 @@ type Props = {
 };
 
 const EXPIRY_OPTIONS = [
-  { label: "24 hours", days: 1 },
-  { label: "7 days", days: 7 },
-  { label: "30 days", days: 30 },
-  { label: "No expiry", days: 0 },
+  { he: "24 שעות", en: "24 hours", days: 1 },
+  { he: "7 ימים", en: "7 days", days: 7 },
+  { he: "30 ימים", en: "30 days", days: 30 },
+  { he: "ללא הגבלה", en: "No expiry", days: 0 },
 ];
 
 export function CreateShareLinkSheet({ open, onClose, talentIds }: Props) {
   const allTalents = useAllTalents();
-  const [title, setTitle] = useState("Shortlist");
+  const he = useT().lang === "he";
+  const L = (h: string, e: string) => (he ? h : e);
+  const defaultTitle = L("רשימה קצרה", "Shortlist");
+  const [title, setTitle] = useState(defaultTitle);
   const [note, setNote] = useState("");
   const [expiryDays, setExpiryDays] = useState(7);
   const [packet, setPacket] = useState<SharePacket | null>(null);
@@ -38,7 +42,7 @@ export function CreateShareLinkSheet({ open, onClose, talentIds }: Props) {
   useEffect(() => {
     if (!open) return;
     setProjects(loadProjects());
-    setTitle("Shortlist");
+    setTitle(defaultTitle);
     setNote("");
     setExpiryDays(7);
     setProjectId("");
@@ -56,7 +60,7 @@ export function CreateShareLinkSheet({ open, onClose, talentIds }: Props) {
 
   function create() {
     const p = createPacket({
-      title: title.trim() || "Shortlist",
+      title: title.trim() || defaultTitle,
       note: note.trim() || undefined,
       projectTitle: proj?.title,
       roleName: role?.name,
@@ -102,16 +106,20 @@ export function CreateShareLinkSheet({ open, onClose, talentIds }: Props) {
                 >
                   <CheckCircle2 className="w-7 h-7 text-success" />
                 </motion.div>
-                <h2 className="font-display text-xl text-center">Link ready</h2>
+                <h2 className="font-display text-xl text-center">{L("הקישור מוכן", "Link ready")}</h2>
                 <p className="text-xs text-text-muted text-center mt-1">
-                  Anyone with this link can view {previews.length} talent{previews.length !== 1 ? "s" : ""} —{" "}
-                  {packet.expiresAt ? `expires ${new Date(packet.expiresAt).toLocaleDateString()}` : "no expiry"}
+                  {L(`כל מי שמקבל את הקישור רואה ${previews.length === 1 ? "שחקן/ית אחד/ת" : `${previews.length} שחקנים`}.`, `Anyone with this link can view ${previews.length} talent${previews.length !== 1 ? "s" : ""}.`)}{" "}
+                  {packet.expiresAt
+                    ? L("בתוקף עד ", "Valid until ") + new Date(packet.expiresAt).toLocaleDateString(dateLocale(he)) + "."
+                    : L("ללא תאריך תפוגה.", "It does not expire.")}
                 </p>
 
                 <div className="mt-5 flex items-center gap-2">
                   <input
                     readOnly
                     value={shareUrl}
+                    dir="ltr"
+                    aria-label={L("קישור לשיתוף", "Share link")}
                     className="flex-1 h-11 px-3 rounded-2xl bg-bg border border-border text-xs outline-none"
                   />
                   <button
@@ -121,7 +129,7 @@ export function CreateShareLinkSheet({ open, onClose, talentIds }: Props) {
                       copied ? "bg-success text-white" : "bg-gold text-on-accent"
                     )}
                   >
-                    {copied ? <><CheckCircle2 className="w-3.5 h-3.5" /> Copied</> : <><Copy className="w-3.5 h-3.5" /> Copy</>}
+                    {copied ? <><CheckCircle2 className="w-3.5 h-3.5" /> {L("הועתק", "Copied")}</> : <><Copy className="w-3.5 h-3.5" /> {L("העתקה", "Copy")}</>}
                   </button>
                 </div>
 
@@ -131,14 +139,14 @@ export function CreateShareLinkSheet({ open, onClose, talentIds }: Props) {
                   rel="noreferrer"
                   className="mt-3 w-full h-11 rounded-2xl bg-bg border border-border text-xs font-semibold inline-flex items-center justify-center gap-1.5"
                 >
-                  <ExternalLink className="w-3.5 h-3.5" /> Preview in new tab
+                  <ExternalLink className="w-3.5 h-3.5" /> {L("תצוגה מקדימה", "Preview")}
                 </a>
 
                 <button
                   onClick={onClose}
-                  className="mt-4 w-full text-[0.6875rem] text-text-muted underline"
+                  className="mt-2 w-full h-11 text-xs text-text-muted underline"
                 >
-                  Done
+                  {L("סיום", "Done")}
                 </button>
               </div>
             ) : (
@@ -146,19 +154,19 @@ export function CreateShareLinkSheet({ open, onClose, talentIds }: Props) {
                 <div className="flex items-center justify-between mb-4">
                   <div>
                     <div className="text-[0.6875rem] uppercase tracking-widest text-gold flex items-center gap-1.5">
-                      <Share2 className="w-3 h-3" /> Share shortlist
+                      <Share2 className="w-3 h-3" /> {L("שיתוף הרשימה הקצרה", "Share shortlist")}
                     </div>
                     <h2 className="font-display text-xl">
-                      {previews.length} talent{previews.length !== 1 ? "s" : ""}
+                      {L(previews.length === 1 ? "שחקן/ית אחד/ת" : `${previews.length} שחקנים`, `${previews.length} talent${previews.length !== 1 ? "s" : ""}`)}
                     </h2>
                   </div>
-                  <button onClick={onClose} className="p-2 -mr-2 text-text-muted">
+                  <button onClick={onClose} aria-label={L("סגירה", "Close")} className="p-2.5 -me-2 text-text-muted">
                     <X className="w-5 h-5" />
                   </button>
                 </div>
 
                 {/* Talent strip */}
-                <div className="flex items-center -space-x-2 mb-4">
+                <div className="flex items-center -space-x-2 rtl:space-x-reverse mb-4">
                   {previews.slice(0, 8).map((t) => (
                     <img
                       key={t.id}
@@ -175,32 +183,34 @@ export function CreateShareLinkSheet({ open, onClose, talentIds }: Props) {
                   )}
                 </div>
 
-                <Label>Title (shown to the viewer)</Label>
+                <Label>{L("כותרת (מי שמקבל את הקישור רואה אותה)", "Title (shown to the viewer)")}</Label>
                 <input
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  placeholder="Maya — final 4"
+                  placeholder={L("מאיה, ארבע אחרונות", "Maya, final 4")}
+                  dir="auto"
                   className="w-full mt-1.5 h-11 px-3 rounded-2xl bg-bg border border-border text-sm outline-none focus:border-gold/60"
                 />
 
-                <Label className="mt-4">Note (optional)</Label>
+                <Label className="mt-4">{L("הערה (לא חובה)", "Note (optional)")}</Label>
                 <textarea
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   rows={3}
-                  placeholder="Watch tape 2 first — strongest read."
+                  placeholder={L("כדאי להתחיל מהטייפ השני.", "Watch tape 2 first.")}
+                  dir="auto"
                   className="w-full mt-1.5 px-3 py-2.5 rounded-2xl bg-bg border border-border text-sm outline-none focus:border-gold/60"
                 />
 
                 {projects.length > 0 && (
                   <>
-                    <Label icon={FolderOpen} className="mt-4">Tag with project (optional)</Label>
+                    <Label icon={FolderOpen} className="mt-4">{L("שיוך לפרויקט (לא חובה)", "Tag with project (optional)")}</Label>
                     <select
                       value={projectId}
                       onChange={(e) => { setProjectId(e.target.value); setRoleId(""); }}
                       className="w-full mt-1.5 h-11 px-3 rounded-2xl bg-bg border border-border text-sm outline-none focus:border-gold/60"
                     >
-                      <option value="">— None —</option>
+                      <option value="">{L("ללא", "None")}</option>
                       {projects.map((p) => (
                         <option key={p.id} value={p.id}>{p.title}</option>
                       ))}
@@ -213,7 +223,7 @@ export function CreateShareLinkSheet({ open, onClose, talentIds }: Props) {
                             key={r.id}
                             onClick={() => setRoleId(r.id === roleId ? "" : r.id)}
                             className={cn(
-                              "h-8 px-3 rounded-full text-[0.6875rem] font-semibold border",
+                              "h-9 px-3.5 rounded-full text-xs font-semibold border",
                               roleId === r.id ? "bg-gold text-on-accent border-gold" : "bg-bg text-text border-border"
                             )}
                           >{r.name}</button>
@@ -223,17 +233,17 @@ export function CreateShareLinkSheet({ open, onClose, talentIds }: Props) {
                   </>
                 )}
 
-                <Label icon={Clock} className="mt-4">Expiry</Label>
+                <Label icon={Clock} className="mt-4">{L("תוקף הקישור", "Expiry")}</Label>
                 <div className="flex flex-wrap gap-1.5 mt-1.5">
                   {EXPIRY_OPTIONS.map((opt) => (
                     <button
-                      key={opt.label}
+                      key={opt.days}
                       onClick={() => setExpiryDays(opt.days)}
                       className={cn(
-                        "h-8 px-3 rounded-full text-[0.6875rem] font-semibold border",
+                        "h-9 px-3.5 rounded-full text-xs font-semibold border",
                         expiryDays === opt.days ? "bg-gold text-on-accent border-gold" : "bg-bg text-text border-border"
                       )}
-                    >{opt.label}</button>
+                    >{L(opt.he, opt.en)}</button>
                   ))}
                 </div>
 
@@ -245,7 +255,7 @@ export function CreateShareLinkSheet({ open, onClose, talentIds }: Props) {
                     previews.length > 0 ? "bg-gold text-on-accent" : "bg-bg text-text-subtle"
                   )}
                 >
-                  Create share link <Share2 className="w-4 h-4" />
+                  {L("יצירת קישור לשיתוף", "Create share link")} <Share2 className="w-4 h-4" />
                 </button>
               </>
             )}

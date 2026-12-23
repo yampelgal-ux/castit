@@ -113,7 +113,7 @@ export default function CalendarPage() {
             {actions.map((a) => (
               <Link key={a.id} href={a.href} className="flex items-center justify-between gap-2 rounded-lg bg-hi-soft px-3 py-2.5 min-h-[48px]">
                 <span className="min-w-0"><span className="font-semibold text-sm">{a.title}</span><span className="block text-xs text-text-muted truncate">{a.detail}</span></span>
-                <ChevronLeft className={cn("w-4 h-4 shrink-0", !he && "rotate-180")} aria-hidden />
+                <ChevronRight className="w-4 h-4 shrink-0" aria-hidden />
               </Link>
             ))}
           </section>
@@ -124,12 +124,12 @@ export default function CalendarPage() {
           <div className="flex items-center justify-between mb-3">
             <button onClick={() => setCursor(new Date(cursor.getFullYear(), cursor.getMonth() - 1, 1))} aria-label={L("החודש הקודם", "Previous month")}
               className="w-11 h-11 rounded-full border-2 border-border-strong grid place-items-center">
-              {he ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
+              <ChevronLeft className="w-4 h-4" />
             </button>
             <div className="font-display text-xl" aria-live="polite">{monthName}</div>
             <button onClick={() => setCursor(new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1))} aria-label={L("החודש הבא", "Next month")}
               className="w-11 h-11 rounded-full border-2 border-border-strong grid place-items-center">
-              {he ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+              <ChevronRight className="w-4 h-4" />
             </button>
           </div>
           <div className="grid grid-cols-7 gap-1 mb-1" aria-hidden>

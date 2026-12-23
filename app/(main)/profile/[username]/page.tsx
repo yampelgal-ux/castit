@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { AccountButton } from "@/components/AccountButton";
-import { Share2, MessageCircle, Languages, Ruler, Globe, X, Camera, Check, Flame, Eye, Lock, Send } from "lucide-react";
+import { Share2, MessageCircle, Languages, Ruler, Globe, X, Camera, Check, Eye, Lock, Send } from "lucide-react";
 import { SendAuditionSheet } from "@/components/SendAuditionSheet";
 import { TalentNotes } from "@/components/TalentNotes";
 import { TalentHistory } from "@/components/TalentHistory";
@@ -32,7 +32,6 @@ import { VerifiedBadge } from "@/components/VerifiedBadge";
 import { TypecastBadge } from "@/components/TypecastBadge";
 import { useStore } from "@/lib/store";
 import { updateProfile } from "@/lib/db";
-import { ProfileProgress } from "@/components/ProfileProgress";
 import { cn, formatNumber } from "@/lib/utils";
 import { useRouter } from "next/navigation";
 import { nameOf, SKIN_TONES, EYE_COLORS, HAIR_COLORS } from "@/lib/typecast-palette";
@@ -42,9 +41,9 @@ const TAB_HE: Record<typeof TABS[number], string> = { Reels: "סרטונים", H
 
 // Mock profile viewers for "Who viewed you" feature
 const MOCK_VIEWERS = [
-  { name: "Sarah K.", role: "Casting Director", photo: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80&auto=format&fit=crop" },
-  { name: "James M.", role: "Talent Agent", photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&q=80&auto=format&fit=crop" },
-  { name: "Noa B.", role: "Production Co.", photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&q=80&auto=format&fit=crop" },
+  { name: "Sarah K.", role: "Casting Director", roleHe: "מלהקת", photo: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80&auto=format&fit=crop" },
+  { name: "James M.", role: "Talent Agent", roleHe: "סוכן שחקנים", photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&q=80&auto=format&fit=crop" },
+  { name: "Noa B.", role: "Production Co.", roleHe: "הפקה", photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&q=80&auto=format&fit=crop" },
 ];
 
 export default function ProfilePage() {
@@ -66,7 +65,7 @@ export default function ProfilePage() {
     return (
       <ProProfileView
         isMe={true}
-        displayName={myProfile.name || "You"}
+        displayName={myProfile.name || (he ? "הפרופיל שלי" : "My profile")}
         photoUrl={myProfile.photoUrl}
         bio={myProfile.bio}
       />
@@ -76,11 +75,11 @@ export default function ProfilePage() {
     ? {
         id: "me",
         username: myProfile.username || "you",
-        name: myProfile.name || "You",
+        name: myProfile.name || (he ? "הפרופיל שלי" : "My profile"),
         verified: DEMO_MODE,
         photo: myProfile.photoUrl || "",
         cover: DEMO_MODE ? "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=1200" : "",
-        bio: myProfile.bio || "Welcome to your profile.",
+        bio: myProfile.bio || "",
         followers: 0,
         likes: 0,
         submissions: 0,
@@ -104,7 +103,7 @@ export default function ProfilePage() {
   if (!talent) {
     return (
       <div>
-        <Header back title={`@${username}`} />
+        <Header back title={<bdi dir="ltr">@{username}</bdi>} />
         <div className="px-8 py-20 text-center text-text-muted">
           <UserX className="w-10 h-10 mx-auto opacity-40" aria-hidden />
           <p className="mt-3 text-sm">{he ? "הפרופיל הזה לא נמצא." : "This profile wasn't found."}</p>
@@ -125,7 +124,7 @@ export default function ProfilePage() {
     <div>
       <Header
         back={!isMe}
-        title={`@${talent.username}`}
+        title={<bdi dir="ltr">@{talent.username}</bdi>}
         right={isMe ? <AccountButton /> : (
           <button
             onClick={() => (isRealUserId(talent.id) ? setShowActions(true) : void shareReel(talent.username, talent.name, he))}
@@ -139,7 +138,7 @@ export default function ProfilePage() {
       />
 
       {isMe && <GuardianBanner />}
-      {isMe && <div className="px-4 pt-3"><ProfileCompleteness compact /></div>}
+      {isMe && <div className="px-4 pt-3 pb-3 empty:hidden"><ProfileCompleteness compact /></div>}
 
       {/* Cover + Avatar */}
       <div className="relative">
@@ -161,14 +160,14 @@ export default function ProfilePage() {
           <div className="mt-3 flex items-center gap-1.5">
             <h1 className="font-display text-2xl">{talent.name}</h1>
             {talent.verified && <VerifiedBadge />}
-            {isMe && streak > 0 && (
-              <div className="ml-1 flex items-center gap-1 px-2 py-0.5 rounded-full bg-orange-500/15 border border-orange-500/30">
-                <Flame className="w-3 h-3 text-orange-400" />
-                <span className="text-[0.6875rem] font-bold text-orange-400 tnum">{streak}</span>
-              </div>
-            )}
           </div>
-          <p className="text-sm text-text-muted mt-1 leading-relaxed">{talent.bio}</p>
+          {talent.bio ? (
+            <p className="text-sm text-text-muted mt-1 leading-relaxed utext">{talent.bio}</p>
+          ) : isMe && (
+            <button onClick={() => setShowEdit(true)} className="mt-1 text-sm text-text-muted underline underline-offset-4">
+              {he ? "כמה מילים עליך, שמלהקים יקראו ראשונות" : "Add a few words casting directors will read first"}
+            </button>
+          )}
 
           <div className="flex items-center gap-6 mt-4">
             {DEMO_MODE ? (
@@ -180,27 +179,8 @@ export default function ProfilePage() {
             ) : (
               <Stat label={he ? "סרטונים" : "Videos"} value={String(isMe ? ownReels.filter((r) => r.cloud).length : theirReels.length)} />
             )}
-            {isMe && streak > 0 && <Stat label={he ? "ימים ברצף" : "Day Streak"} value={`${streak} 🔥`} />}
+            {isMe && streak > 0 && <Stat label={he ? "ימים ברצף" : "Day Streak"} value={String(streak)} />}
           </div>
-
-          {isMe && (
-            <div className="mt-5">
-              <ProfileProgress
-                profile={{
-                  name: talent.name,
-                  bio: talent.bio,
-                  photo: talent.photo,
-                  cover: talent.cover,
-                  typecast: talent.typecast as any,
-                }}
-                action={
-                  <button onClick={() => setShowEdit(true)} className="text-[0.6875rem] text-gold font-semibold">
-                    {he ? "להשלמה ←" : "Complete →"}
-                  </button>
-                }
-              />
-            </div>
-          )}
 
           {/* Who viewed you (demo showcase only) */}
           {isMe && DEMO_MODE && (
@@ -208,9 +188,9 @@ export default function ProfilePage() {
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
                   <Eye className="w-4 h-4 text-gold" />
-                  <span className="text-xs font-semibold text-gold">Who viewed you</span>
+                  <span className="text-xs font-semibold text-gold">{he ? "מי צפה בפרופיל" : "Who viewed you"}</span>
                 </div>
-                <span className="text-[0.6875rem] text-text-muted tnum">12 this week</span>
+                <span className="text-[0.6875rem] text-text-muted tnum">{he ? "12 השבוע" : "12 this week"}</span>
               </div>
               <div className="flex items-center gap-2">
                 {MOCK_VIEWERS.map((v, i) => (
@@ -233,7 +213,7 @@ export default function ProfilePage() {
                     {i < 2 && (
                       <>
                         <span className="text-[0.6875rem] font-medium truncate w-full text-center">{v.name}</span>
-                        <span className="text-[0.6875rem] text-text-muted truncate w-full text-center">{v.role}</span>
+                        <span className="text-[0.6875rem] text-text-muted truncate w-full text-center">{he ? v.roleHe : v.role}</span>
                       </>
                     )}
                   </div>
@@ -244,9 +224,6 @@ export default function ProfilePage() {
                   </div>
                 </div>
               </div>
-              <button className="mt-3 w-full h-9 rounded-xl border border-gold/30 text-gold text-xs font-semibold bg-gold/5">
-                Upgrade to see all viewers
-              </button>
             </div>
           )}
 
@@ -282,6 +259,7 @@ export default function ProfilePage() {
                 </button>
                 <button
                   onClick={handleMessage}
+                  aria-label={he ? "הודעה" : "Message"}
                   className="h-11 px-4 rounded-full bg-bg-elevated border border-border text-sm font-semibold inline-flex items-center gap-1.5"
                 >
                   <MessageCircle className="w-4 h-4" />
@@ -347,7 +325,7 @@ export default function ProfilePage() {
               {DEMO_MODE && !isMe && theirReels.length === 0 && REELS.filter((r) => r.talentId === talent.id).map((r) => (
                 <div key={r.id} className="aspect-[3/4] rounded-md overflow-hidden bg-bg-elevated relative">
                   <img src={r.poster} alt="" className="w-full h-full object-cover" />
-                  <div className="absolute bottom-1 left-1 text-[0.6875rem] text-white font-semibold drop-shadow tnum">▶ {formatNumber(r.likes)}</div>
+                  <div className="absolute bottom-1 start-1 text-[0.6875rem] text-white font-semibold drop-shadow tnum">▶ {formatNumber(r.likes)}</div>
                 </div>
               ))}
             </div>

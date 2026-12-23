@@ -125,8 +125,8 @@ function DailyView() {
       </AnimatePresence>
 
       {/* Today's challenge */}
-      <div className="rounded-3xl p-5 bg-gradient-to-br from-gold/15 via-bg-elevated to-bg-elevated border border-gold/20 relative overflow-hidden">
-        <div className="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-gold/10 blur-2xl" />
+      <div className="rounded-3xl p-5 bg-gradient-to-br from-hi/40 via-bg-elevated to-bg-elevated border border-gold/20 relative overflow-hidden">
+        <div className="absolute -end-8 -top-8 w-32 h-32 rounded-full bg-hi/20 blur-2xl" />
         <div className="relative">
           <div className="text-[0.6875rem] uppercase tracking-widest text-gold mb-1">Today's challenge</div>
           <h3 className="font-display text-2xl leading-tight">{DAILY_TASKS[0].title}</h3>
@@ -239,7 +239,7 @@ function SwipeCastingCard({
       {/* Apply indicator */}
       <motion.div
         style={{ opacity: applyOpacity, scale: applyScale }}
-        className="absolute left-4 top-1/2 -translate-y-1/2 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-success text-white text-xs font-bold"
+        className="absolute start-4 top-1/2 -translate-y-1/2 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-success text-white text-xs font-bold"
       >
         <Check className="w-3.5 h-3.5" /> Apply
       </motion.div>
@@ -247,7 +247,7 @@ function SwipeCastingCard({
       {/* Skip indicator */}
       <motion.div
         style={{ opacity: skipOpacity, scale: skipScale }}
-        className="absolute right-4 top-1/2 -translate-y-1/2 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-danger text-white text-xs font-bold"
+        className="absolute end-4 top-1/2 -translate-y-1/2 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-danger text-white text-xs font-bold"
       >
         Skip <X className="w-3.5 h-3.5" />
       </motion.div>
@@ -393,10 +393,10 @@ function AuditionsView() {
                 <span className={cn(
                   "text-[0.6875rem] tnum font-semibold px-2 py-0.5 rounded-full border whitespace-nowrap",
                   m.score >= 85 ? "bg-success/15 text-success border-success/30"
-                    : m.score >= 65 ? "bg-gold/15 text-gold border-gold/30"
+                    : m.score >= 65 ? "bg-hi/45 text-gold border-gold/30"
                     : "bg-bg text-text-muted border-border"
                 )}>
-                  <Sparkles className="w-2.5 h-2.5 inline mr-0.5" /> {m.score}%
+                  <Sparkles className="w-2.5 h-2.5 inline me-0.5" /> {m.score}%
                 </span>
               )}
             </div>
@@ -514,7 +514,7 @@ function StarsView() {
                     alt={talent.name}
                     className={cn("rounded-full object-cover border-2", idx === 0 ? "w-20 h-20 border-gold" : "w-14 h-14 border-border-strong")}
                   />
-                  <div className={cn("absolute -top-1 -right-1 w-6 h-6 rounded-full grid place-items-center text-[0.6875rem] font-bold", idx === 0 ? "bg-gold text-on-accent" : "bg-bg-elevated text-text border border-border")}>
+                  <div className={cn("absolute -top-1 -end-1 w-6 h-6 rounded-full grid place-items-center text-[0.6875rem] font-bold", idx === 0 ? "bg-gold text-on-accent" : "bg-bg-elevated text-text border border-border")}>
                     {star.rank}
                   </div>
                 </div>
@@ -546,7 +546,7 @@ function StarsView() {
               </div>
               <div className="text-[0.6875rem] text-text-muted">{star.category}</div>
             </div>
-            <div className="text-right">
+            <div className="text-end">
               <div className="text-sm font-semibold tnum">{formatNumber(star.weeklyLikes)}</div>
               <div className="text-[0.6875rem] text-success inline-flex items-center gap-0.5">
                 <TrendingUp className="w-2.5 h-2.5" /> +{star.growth}%

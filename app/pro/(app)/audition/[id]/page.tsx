@@ -67,9 +67,9 @@ export default function AuditionDetailPage() {
         <div className="grid grid-cols-2 gap-2.5">
           <Link
             href={`/pro/audition/${a.id}/boost`}
-            className="rounded-2xl p-3.5 bg-gradient-to-br from-gold/20 to-bg-elevated border border-gold/40 group"
+            className="rounded-2xl p-3.5 bg-gradient-to-br from-hi/40 to-bg-elevated border border-gold/40 group"
           >
-            <div className="w-9 h-9 rounded-xl bg-gold/25 grid place-items-center mb-2">
+            <div className="w-9 h-9 rounded-xl bg-hi/45 grid place-items-center mb-2">
               <Rocket className="w-4 h-4 text-gold" />
             </div>
             <div className="text-sm font-semibold">Boost</div>
@@ -133,7 +133,7 @@ export default function AuditionDetailPage() {
                       <span className={cn(
                         "text-[0.6875rem] tnum font-semibold px-2 py-0.5 rounded-full border whitespace-nowrap",
                         m.score >= 85 ? "bg-success/15 text-success border-success/30"
-                          : m.score >= 65 ? "bg-gold/15 text-gold border-gold/30"
+                          : m.score >= 65 ? "bg-hi/45 text-gold border-gold/30"
                           : "bg-bg text-text-muted border-border"
                       )}>{m.score}% match</span>
                     </div>

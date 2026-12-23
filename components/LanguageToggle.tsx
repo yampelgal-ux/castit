@@ -19,26 +19,25 @@ export function LanguageToggle({ className }: { className?: string }) {
   function pick(l: "he" | "en") {
     if (l === lang) return;
     setLang(l);
-    if (typeof document !== "undefined") document.documentElement.lang = l;
     haptic("light");
   }
 
   return (
     <div className={cn("inline-flex items-center gap-1 rounded-full bg-bg-elevated/70 backdrop-blur border border-border p-0.5", className)}>
-      <Globe className="w-3 h-3 text-text-subtle mx-1.5" />
+      <Globe className="w-3.5 h-3.5 text-text-subtle ms-2 me-1" aria-hidden />
       <button
-        onClick={() => pick("he")}
+        onClick={() => pick("he")} aria-label="עברית" aria-pressed={lang === "he"}
         className={cn(
-          "px-2.5 h-7 rounded-full text-[0.6875rem] font-semibold transition-colors",
+          "px-3 h-9 rounded-full text-xs font-semibold transition-colors",
           lang === "he" ? "bg-gold text-on-accent" : "text-text-muted"
         )}
       >
         עב
       </button>
       <button
-        onClick={() => pick("en")}
+        onClick={() => pick("en")} aria-label="English" aria-pressed={lang === "en"}
         className={cn(
-          "px-2.5 h-7 rounded-full text-[0.6875rem] font-semibold transition-colors",
+          "px-3 h-9 rounded-full text-xs font-semibold transition-colors",
           lang === "en" ? "bg-gold text-on-accent" : "text-text-muted"
         )}
       >

@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 // talent's auditions and calendar; the tools Aria calls (calendar events,
 // reminders, availability) are applied here on the device, with undo.
 
-type DoneAction = { label: string; kind: "event" | "block"; ref: string };
+type DoneAction = { label: string; kind: "event" | "block" | "edit"; ref: string };
 type Msg = { from: "user" | "agent"; text: string; time: string; actions?: DoneAction[] };
 type ToolCall = { id: string; name: string; input: Record<string, unknown> };
 
@@ -40,6 +40,8 @@ export default function AgentChatPage() {
   const { profile, userId } = useStore();
   const addEvent = useAgendaStore((s) => s.add);
   const removeEvent = useAgendaStore((s) => s.remove);
+  const updateEvent = useAgendaStore((s) => s.update);
+  const restoreEvent = useAgendaStore((s) => s.restore);
 
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [text, setText] = useState("");
@@ -77,7 +79,7 @@ export default function AgentChatPage() {
     const name = profile.name?.split(" ")[0] || "";
     if (!soon.length && !actions.length) {
       return L(
-        `היי${name ? ` ${name}` : ""}, אני Aria, המנהלת שלך. היומן שלך פנוי השבוע. ספרי לי על אודישנים, צילומים או ימים שאת לא פנויה, ואסדר הכל ביומן עם תזכורות.`,
+        `היי${name ? ` ${name}` : ""}, אני Aria, המנהלת שלך. היומן שלך פנוי השבוע. אפשר לספר לי על אודישנים, צילומים או ימים שאת לא פנויה, ואסדר הכל ביומן עם תזכורות.`,
         `Hi${name ? ` ${name}` : ""}, I'm Aria, your manager. Your week is clear. Tell me about auditions, shoots or days you're unavailable and I'll put them in your calendar with reminders.`
       );
     }
@@ -103,6 +105,26 @@ export default function AgentChatPage() {
       const when = new Date(eventTime(ev)).toLocaleString(he ? "he-IL" : "en-US", { weekday: "short", hour: "2-digit", minute: "2-digit" });
       return { kind: "event", ref: ev.id, label: `${L("תזכורת", "Reminder")}: ${i.text} · ${when}` };
     }
+    if ((call.name === "update_calendar_event" || call.name === "delete_calendar_event") && i.id) {
+      // Only the user's own and Aria's events can change; audition dates belong to the casting.
+      const before = useAgendaStore.getState().events.find((e) => e.id === i.id);
+      if (!before) return null;
+      if (call.name === "delete_calendar_event") {
+        removeEvent(before.id);
+        return { kind: "edit", ref: JSON.stringify(before), label: `${L("הוסר מהיומן", "Removed")}: ${before.title}` };
+      }
+      const kinds: AgendaKind[] = ["audition", "callback", "shoot", "self_tape", "personal", "reminder"];
+      const patch: Partial<typeof before> = {};
+      if (i.title) patch.title = i.title;
+      if (i.start) { patch.start = toIso(i.start); patch.allDay = i.start.length <= 10; }
+      if (i.kind && kinds.includes(i.kind as AgendaKind)) patch.kind = i.kind as AgendaKind;
+      if (i.location !== undefined) patch.location = i.location || undefined;
+      if (i.note !== undefined) patch.note = i.note || undefined;
+      const after = updateEvent(before.id, patch);
+      if (!after) return null;
+      const when = new Date(eventTime(after)).toLocaleString(he ? "he-IL" : "en-US", { weekday: "short", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" });
+      return { kind: "edit", ref: JSON.stringify(before), label: `${L("עודכן", "Updated")}: ${after.title} · ${when}` };
+    }
     if (call.name === "block_calendar" && i.from) {
       const status = i.status === "available" ? "available" : "busy";
       const before = JSON.stringify(loadBlocks());
@@ -114,6 +136,7 @@ export default function AgentChatPage() {
 
   function undo(a: DoneAction) {
     if (a.kind === "event") removeEvent(a.ref);
+    else if (a.kind === "edit") { try { restoreEvent(JSON.parse(a.ref)); } catch {} }
     else { try { saveBlocks(JSON.parse(a.ref)); } catch {} }
     setUndone((s) => new Set(s).add(a.ref));
   }
@@ -144,7 +167,7 @@ export default function AgentChatPage() {
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Aria error");
       const actions = ((data.toolCalls ?? []) as ToolCall[]).map(applyTool).filter(Boolean) as DoneAction[];
-      const reply: string = data.text || (actions.length ? L("סידרתי.", "Done.") : L("לא הצלחתי לענות הפעם. נסי שוב?", "I couldn't answer that one. Try again?"));
+      const reply: string = data.text || (actions.length ? L("סידרתי.", "Done.") : L("לא הצלחתי לענות הפעם. ננסה שוב?", "I couldn't answer that one. Try again?"));
       setMsgs((m) => [...m, { from: "agent", text: reply, time: now(), actions }]);
       if (voiceOutput) {
         setAriaSpeaking(true);
@@ -155,8 +178,8 @@ export default function AgentChatPage() {
       setMsgs((m) => [...m, {
         from: "agent", time: now(),
         text: e instanceof Error && /many requests/i.test(e.message)
-          ? L("יותר מדי הודעות ברצף. חכי דקה ונמשיך.", "Too many messages at once. Give it a minute.")
-          : L("אין לי חיבור כרגע. ההודעה לא נשלחה, נסי שוב עוד רגע.", "I can't connect right now. Your message wasn't sent; try again in a moment."),
+          ? L("יותר מדי הודעות ברצף. עוד דקה ונמשיך.", "Too many messages at once. Give it a minute.")
+          : L("אין לי חיבור כרגע. ההודעה לא נשלחה, אפשר לנסות שוב עוד רגע.", "I can't connect right now. Your message wasn't sent; try again in a moment."),
       }]);
     } finally {
       setLoading(false);
@@ -171,7 +194,7 @@ export default function AgentChatPage() {
       return;
     }
     if (!hasSpeechRecognition()) {
-      setNotice(L("הדפדפן הזה לא תומך בהקלדה קולית. נסי Chrome או Edge.", "Voice input isn't supported in this browser. Try Chrome or Edge."));
+      setNotice(L("הדפדפן הזה לא תומך בהקלדה קולית. אפשר לנסות Chrome או Edge.", "Voice input isn't supported in this browser. Try Chrome or Edge."));
       return;
     }
     stopSpeaking();
@@ -190,17 +213,17 @@ export default function AgentChatPage() {
       onEnd: () => setListening(false),
       onError: (err) => {
         setListening(false);
-        if (err !== "no-speech" && err !== "aborted") setNotice(L("המיקרופון לא זמין. בדקי הרשאות בדפדפן.", "Microphone unavailable. Check browser permissions."));
+        if (err !== "no-speech" && err !== "aborted") setNotice(L("המיקרופון לא זמין. כדאי לבדוק את ההרשאות בדפדפן.", "Microphone unavailable. Check browser permissions."));
       },
     });
   }
 
   const suggestions = he
-    ? ["מה מחכה לי השבוע?", "יש לי אודישן ביום שלישי ב-11:00 בתל אביב", "תזכירי לי מחר ב-9 ללמוד את הסיידס", "אני לא פנויה בסוף השבוע הבא"]
+    ? ["מה מחכה לי השבוע?", "יש לי אודישן ביום שלישי ב-11:00 בתל אביב", "תזכורת מחר ב-9 ללמוד את הסיידס", "לא לקבוע לי כלום בסוף השבוע הבא"]
     : ["What's on this week?", "I have an audition Tuesday at 11:00", "Remind me tomorrow at 9 to learn my sides", "I'm unavailable next weekend"];
 
   return (
-    <div className="flex flex-col min-h-dvh bg-bg" dir={dir}>
+    <div className="flex flex-col min-h-[calc(100dvh-5rem)] bg-bg" dir={dir}>
       <Header
         back
         title={

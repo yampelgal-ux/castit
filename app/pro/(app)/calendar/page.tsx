@@ -124,8 +124,7 @@ export default function ProCalendarPage() {
 
       <div className="px-5 pt-3 space-y-4">
         <div>
-          <div className="text-[0.6875rem] uppercase tracking-widest text-gold">{L("אופציונלי", "Optional")}</div>
-          <h1 className="font-display text-3xl tracking-editorial">{L("הלו״ז שלך", "Your schedule")}</h1>
+          <h1 className="font-display text-3xl tracking-editorial">{L("לוח הזמנים שלך", "Your schedule")}</h1>
           <p className="text-text-muted text-sm mt-1">
             {L("דדליינים, צילומים, קולבקים ובחירות. נמשכים אוטומטית מהפרויקטים שלך.", "Deadlines, shoots, callbacks and bookings — auto-pulled from your projects.")}
           </p>
@@ -139,7 +138,7 @@ export default function ProCalendarPage() {
           />
         ) : (
           <>
-            <div className="rounded-2xl bg-gold/8 border border-gold/20 p-3 text-[0.6875rem] text-gold">
+            <div className="rounded-2xl bg-hi/20 border border-gold/20 p-3 text-[0.6875rem] text-gold">
               <strong className="tnum">{upcoming}</strong> {L("קרובים", "upcoming")} · {events.length} {L("סה״כ", "total")}
             </div>
             <div className="space-y-4">
@@ -182,7 +181,7 @@ const localDay = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).pad
 function EventRow({ e, i }: { e: Event; i: number }) {
   const he = useT().lang === "he";
   const tone = {
-    deadline: { icon: Clock,         cls: "bg-gold/10 text-gold border-gold/30" },
+    deadline: { icon: Clock,         cls: "bg-hi/20 text-gold border-gold/30" },
     shoot:    { icon: Film,          cls: "bg-violet/15 text-violet border-violet/30" },
     callback: { icon: CheckCircle2,  cls: "bg-success/10 text-success border-success/30" },
     booked:   { icon: CheckCircle2,  cls: "bg-success/15 text-success border-success/40" },

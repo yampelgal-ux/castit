@@ -127,7 +127,7 @@ export default function ChemistryPage() {
           <motion.div
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            className="rounded-2xl border border-gold/30 bg-gold/8 p-4"
+            className="rounded-2xl border border-gold/30 bg-hi/20 p-4"
           >
             <div className="flex items-center gap-2 mb-2">
               <Heart className="w-4 h-4 text-gold" />
@@ -195,7 +195,7 @@ function ChemistryColumn({
 }) {
   const L = useL();
   const tapeSrc = useTapeSrc(picked?.tapes[picked.tapes.length - 1]);
-  const colorCls = color === "gold" ? "border-gold/40 bg-gold/5" : "border-plum-light/40 bg-plum/10";
+  const colorCls = color === "gold" ? "border-gold/40 bg-hi/20" : "border-plum-light/40 bg-plum/10";
   return (
     <div className="rounded-2xl border border-border bg-bg-elevated overflow-hidden">
       <div className={cn("p-2 text-center border-b border-border", colorCls)}>

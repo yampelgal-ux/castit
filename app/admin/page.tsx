@@ -86,7 +86,7 @@ export default function AdminPage() {
                   <div className="text-xs text-text-muted truncate" dir="ltr">{p.email}</div>
                 </div>
                 <span className={cn("text-[0.6875rem] font-semibold px-2 py-1 rounded-full shrink-0",
-                  p.pro_status === "approved" ? "bg-sage/15 text-sage" : p.pro_status === "rejected" ? "bg-danger/10 text-danger" : "bg-gold/15 text-gold")}>
+                  p.pro_status === "approved" ? "bg-sage/15 text-sage" : p.pro_status === "rejected" ? "bg-danger/10 text-danger" : "bg-hi/45 text-gold")}>
                   {he ? STATUS_HE[p.pro_status] : p.pro_status}{p.banned ? (he ? " · חסום" : " · banned") : ""}
                 </span>
               </div>

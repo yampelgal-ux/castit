@@ -126,9 +126,9 @@ export default function UploadReelPage() {
             {/* Option 1: Camera — opens phone camera directly */}
             <button
               onClick={() => cameraInputRef.current?.click()}
-              className="rounded-3xl bg-gradient-to-br from-gold/15 to-bg-elevated border border-gold/30 p-5 flex items-center gap-4 text-right active:scale-[0.99] transition-transform"
+              className="rounded-3xl bg-gradient-to-br from-hi/40 to-bg-elevated border border-gold/30 p-5 flex items-center gap-4 text-start active:scale-[0.99] transition-transform"
             >
-              <div className="w-14 h-14 rounded-2xl bg-gold/20 grid place-items-center shrink-0">
+              <div className="w-14 h-14 rounded-2xl bg-hi/45 grid place-items-center shrink-0">
                 <Camera className="w-7 h-7 text-gold" />
               </div>
               <div className="flex-1 min-w-0">
@@ -140,7 +140,7 @@ export default function UploadReelPage() {
             {/* Option 2: Gallery / Files — native picker */}
             <button
               onClick={() => inputRef.current?.click()}
-              className="rounded-3xl bg-bg-elevated border border-border p-5 flex items-center gap-4 text-right active:scale-[0.99] transition-transform"
+              className="rounded-3xl bg-bg-elevated border border-border p-5 flex items-center gap-4 text-start active:scale-[0.99] transition-transform"
             >
               <div className="w-14 h-14 rounded-2xl bg-plum/15 grid place-items-center shrink-0">
                 <ImageIcon className="w-7 h-7 text-plum-light" />
@@ -227,8 +227,8 @@ export default function UploadReelPage() {
               file && (state === "idle" || state === "error")
                 ? "bg-gold text-on-accent"
                 : state === "done"
-                ? "bg-success text-on-accent"
-                : "bg-bg-elevated text-text-subtle"
+                ? "bg-success text-white"
+                : "bg-border/70 text-text-muted"
             )}
           >
             {state === "compressing" && L("מכווץ…", "Shrinking…")}

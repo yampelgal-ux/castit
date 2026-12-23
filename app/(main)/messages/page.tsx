@@ -43,7 +43,7 @@ function timeShort(iso: string) {
     if (d.toDateString() === today.toDateString()) {
       return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     }
-    return d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+    return d.toLocaleDateString(document.documentElement.lang === "he" ? "he-IL" : "en-US", { month: "short", day: "numeric" });
   } catch { return ""; }
 }
 
@@ -179,7 +179,7 @@ function MessagesContent() {
         isPro ? (
           <EmptyState
             icon={MessageCircle}
-            tone="plum"
+            tone="gold"
             title={t("msg.empty")}
             description={t("msg.emptyDesc")}
             ctaLabel={t("nav.projects")}
@@ -188,7 +188,7 @@ function MessagesContent() {
         ) : (
           <EmptyState
             icon={MessageCircle}
-            tone="plum"
+            tone="gold"
             title={t("msg.empty")}
             description={t("msg.emptyDesc")}
             ctaLabel={t("disc.title")}
@@ -207,7 +207,7 @@ function MessagesContent() {
                 // In casting mode the list is keyed by talent; open (or start) the real chat with them.
                 router.push(isPro && userId && isRealUserId(c.id) ? `/messages?with=${c.id}` : `/messages/${c.id}`)
               }
-              className="w-full flex items-center gap-3 p-3 rounded-2xl bg-bg-elevated border border-border text-left"
+              className="w-full flex items-center gap-3 p-3 rounded-2xl bg-bg-elevated border border-border text-start"
             >
               {c.photo ? (
                 <img src={c.photo} alt={c.name} className="w-12 h-12 rounded-full object-cover shrink-0" />
@@ -227,7 +227,7 @@ function MessagesContent() {
                     <span className="truncate">{c.projectTitle} · {c.roleName}</span>
                   </div>
                 )}
-                <p className="text-xs text-text-muted truncate mt-0.5">{c.lastMessage}</p>
+                <p className="text-xs text-text-muted truncate mt-0.5"><bdi>{c.lastMessage}</bdi></p>
               </div>
             </motion.button>
           ))}

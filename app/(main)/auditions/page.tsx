@@ -84,7 +84,7 @@ export default function AuditionsPage() {
                   <div className="flex flex-wrap gap-3 text-[0.6875rem] text-text-muted mt-3">
                     {d.location && <span className="inline-flex items-center gap-1"><MapPin className="w-3 h-3" aria-hidden /> {d.location}</span>}
                     {d.role.deadline && <span className="inline-flex items-center gap-1"><Clock className="w-3 h-3" aria-hidden /> {L("עד", "by")} {fmt(d.role.deadline)}</span>}
-                    {d.role.payRange && <span className="inline-flex items-center gap-1 text-success font-semibold"><DollarSign className="w-3 h-3" aria-hidden /> {d.role.payRange}</span>}
+                    {d.role.payRange && <span className="inline-flex items-center gap-1 text-success font-semibold"><DollarSign className="w-3 h-3" aria-hidden /> <bdi>{d.role.payRange}</bdi></span>}
                   </div>
                   {d.role.description && <p className="text-xs text-text mt-3 leading-relaxed line-clamp-2" dir="auto">{d.role.description}</p>}
                 </Link>

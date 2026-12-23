@@ -9,7 +9,7 @@ import {
 import { Header } from "@/components/Header";
 import { EmptyState } from "@/components/EmptyState";
 import {
-  loadProjects, loadRoles, loadSubmissions,
+  loadProjects, loadRoles, loadSubmissions, stageLabel,
   type Project, type Role, type Submission,
 } from "@/lib/projects-store";
 import {
@@ -54,7 +54,7 @@ export default function ProApprovalsPage() {
       />
 
       {step === "list" ? (
-        <SessionsList sessions={sessions} onChange={reload} />
+        <SessionsList sessions={sessions} onChange={reload} onNew={() => setStep("build")} />
       ) : (
         <BuildSession onCreated={() => { reload(); setStep("list"); }} />
       )}
@@ -62,7 +62,7 @@ export default function ProApprovalsPage() {
   );
 }
 
-function SessionsList({ sessions, onChange }: { sessions: ApprovalSession[]; onChange: () => void }) {
+function SessionsList({ sessions, onChange, onNew }: { sessions: ApprovalSession[]; onChange: () => void; onNew: () => void }) {
   const { t } = useT();
   if (sessions.length === 0) {
     return (
@@ -72,7 +72,7 @@ function SessionsList({ sessions, onChange }: { sessions: ApprovalSession[]; onC
         title={t("ap.empty")}
         description={t("ap.emptyDesc")}
         ctaLabel={t("ap.createFirst")}
-        ctaOnClick={onChange}
+        ctaOnClick={onNew}
       />
     );
   }
@@ -88,6 +88,7 @@ function SessionsList({ sessions, onChange }: { sessions: ApprovalSession[]; onC
 
 function SessionRow({ session, i, onChange }: { session: ApprovalSession; i: number; onChange: () => void }) {
   const { t, lang } = useT();
+  const L = (h: string, e: string) => (lang === "he" ? h : e);
   const [copied, setCopied] = useState(false);
   const url = typeof window !== "undefined" ? `${window.location.origin}/approve/${session.slug}` : `/approve/${session.slug}`;
 
@@ -128,20 +129,20 @@ function SessionRow({ session, i, onChange }: { session: ApprovalSession; i: num
               <p className="text-[0.6875rem] text-text-muted truncate">{session.roleName}</p>
             )}
           </div>
-          <button onClick={remove} className="text-text-muted">
+          <button onClick={remove} aria-label={L("מחיקת הסבב", "Delete review")} className="w-10 h-10 -mt-2 -me-2 grid place-items-center text-text-muted hover:text-danger">
             <Trash2 className="w-4 h-4" />
           </button>
         </div>
 
         <div className="grid grid-cols-4 gap-2 mt-3">
-          <Stat label="Tapes" value={counts.total} tone="muted" />
-          <Stat label="Yes"   value={counts.yes}   tone="success" />
-          <Stat label="Maybe" value={counts.maybe} tone="gold" />
-          <Stat label="No"    value={counts.no}    tone="danger" />
+          <Stat label={L("טייפים", "Tapes")} value={counts.total} tone="muted" />
+          <Stat label={t("an.yes")} value={counts.yes}   tone="success" />
+          <Stat label={t("an.maybe")} value={counts.maybe} tone="gold" />
+          <Stat label={t("an.no")} value={counts.no}    tone="danger" />
         </div>
 
         <div className="text-[0.6875rem] text-text-subtle mt-3">
-          {session.views.length} views · {counts.yes + counts.maybe + counts.no}/{counts.total} voted
+          {L(`${session.views.length} צפיות · הצביעו על ${counts.yes + counts.maybe + counts.no} מתוך ${counts.total}`, `${session.views.length} views · ${counts.yes + counts.maybe + counts.no} of ${counts.total} voted`)}
         </div>
       </div>
 
@@ -180,7 +181,9 @@ function BuildSession({ onCreated }: { onCreated: () => void }) {
   const { profile } = useStore();
   const [project, setProject] = useState<Project | null>(null);
   const [role, setRole] = useState<Role | null>(null);
-  const [greeting, setGreeting] = useState("Hey — picked 5 tapes for your review. Tag each yes/maybe/no, I'll see the results in real time.");
+  const [greeting, setGreeting] = useState(lang === "he"
+    ? "היי, בחרתי כמה טייפים שכדאי לראות. אפשר לסמן על כל אחד כן, אולי או לא, ואני רואה את התשובות מיד."
+    : "Hi, I picked a few tapes for you. Mark each yes, maybe or no and I will see your answers right away.");
   const [selected, setSelected] = useState<Set<string>>(new Set());
 
   const projects = useMemo(() => loadProjects(), []);
@@ -266,7 +269,7 @@ function BuildSession({ onCreated }: { onCreated: () => void }) {
 
       {role && (
         <div>
-          <Label>Choose tapes ({selected.size} selected)</Label>
+          <Label>{lang === "he" ? `בחירת טייפים (נבחרו ${selected.size})` : `Choose tapes (${selected.size} selected)`}</Label>
           <div className="mt-2 space-y-2">
             {subs.length === 0 ? (
               <p className="text-xs text-text-muted">{t("ap.noTapesYet")}</p>
@@ -275,9 +278,9 @@ function BuildSession({ onCreated }: { onCreated: () => void }) {
                 key={s.id}
                 onClick={() => toggleSubmission(s.id)}
                 className={cn(
-                  "w-full flex items-center gap-3 p-3 rounded-2xl border transition text-right",
+                  "w-full flex items-center gap-3 p-3 rounded-2xl border transition text-start",
                   selected.has(s.id)
-                    ? "bg-gold/10 border-gold/40"
+                    ? "bg-hi/20 border-gold/40"
                     : "bg-bg-elevated border-border"
                 )}
               >
@@ -291,7 +294,7 @@ function BuildSession({ onCreated }: { onCreated: () => void }) {
                 <div className="flex-1 min-w-0">
                   <div className="text-sm font-semibold truncate">{s.talentName}</div>
                   <div className="text-[0.6875rem] text-text-muted">
-                    {s.tapes.length} round{s.tapes.length > 1 ? "s" : ""} · {s.stage}
+                    {lang === "he" ? (s.tapes.length === 1 ? "סבב אחד" : `${s.tapes.length} סבבים`) : `${s.tapes.length} round${s.tapes.length > 1 ? "s" : ""}`} · {stageLabel(s.stage, lang === "he")}
                   </div>
                 </div>
               </button>

@@ -162,8 +162,8 @@ export default function ConversationPage() {
                 className={cn(
                   "max-w-[78%] px-4 py-2.5 rounded-2xl text-sm leading-snug",
                   isMe
-                    ? "bg-gold text-on-accent rounded-br-md"
-                    : "bg-bg-elevated border border-border rounded-bl-md"
+                    ? "bg-gold text-on-accent rounded-ee-md"
+                    : "bg-bg-elevated border border-border rounded-es-md"
                 )}
               >
                 {m.text}

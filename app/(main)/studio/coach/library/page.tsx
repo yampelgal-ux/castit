@@ -34,8 +34,8 @@ export default function CoachLibraryPage() {
           icon={Library}
           tone="gold"
           title="עדיין אין סצנות שמורות"
-          description="סצנות נשמרות אוטומטית כשאתה מתחיל אימון ב-Coach."
-          ctaLabel="פתח Coach"
+          description="סצנות נשמרות אוטומטית כשמתחילים אימון עם המאמן."
+          ctaLabel="למאמן"
           ctaHref="/studio/coach"
         />
       ) : (
@@ -54,7 +54,7 @@ export default function CoachLibraryPage() {
                   className="block rounded-2xl bg-bg-elevated border border-border overflow-hidden"
                 >
                   <div className="flex items-center gap-3 p-4">
-                    <div className="w-11 h-11 rounded-xl bg-gold/15 grid place-items-center shrink-0">
+                    <div className="w-11 h-11 rounded-xl bg-hi/45 grid place-items-center shrink-0">
                       <Sparkles className="w-5 h-5 text-gold" />
                     </div>
                     <div className="flex-1 min-w-0">
