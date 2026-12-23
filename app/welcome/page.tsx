@@ -8,6 +8,7 @@ import { Brand } from "@/components/Brand";
 import { ArrowRight, Smartphone, Sparkles } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import { LanguageToggle } from "@/components/LanguageToggle";
+import { DEMO_MODE } from "@/lib/cloud/config";
 
 export default function WelcomePage() {
   const { t, dir, lang } = useT();
@@ -89,6 +90,15 @@ export default function WelcomePage() {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="mt-10 space-y-3"
           >
+            {DEMO_MODE && (
+              <Link
+                href="/demo"
+                className="flex items-center justify-center gap-2 w-full h-14 rounded-2xl bg-hi text-on-hi font-semibold"
+              >
+                <Sparkles className="w-4 h-4" aria-hidden />
+                {lang === "he" ? "הדגמה בלי הרשמה" : "Try the demo, no sign-up"}
+              </Link>
+            )}
             <Link
               href="/signup"
               className="flex items-center justify-center gap-2 w-full h-14 rounded-2xl bg-gold text-on-accent font-semibold hover:bg-gold-dark transition-colors group"
