@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, RefreshCw, X, Info } from "lucide-react";
 import { seedDemo, resetDemo, isDemoSeeded, clearDemoData } from "@/lib/demo-seed";
 import { CLOUD_UID_KEY, DEMO_MODE } from "@/lib/cloud/config";
+import { useStore } from "@/lib/store";
 
 const BADGE_DISMISSED = "castit_demo_badge_dismissed_v1";
 
@@ -27,9 +28,12 @@ export function DemoSeeder() {
     seedDemo();
     // Don't show the demo badge on the public guide (clean shareable page)
     if (pathname.startsWith("/guide")) return;
+    // Someone who entered the demo (from /demo) already knows it is a demo, and the
+    // floating badge would cover buttons on the screens being presented.
+    if (pathname.startsWith("/demo")) return;
     // Show badge once unless dismissed
     if (!localStorage.getItem(BADGE_DISMISSED)) {
-      const t = setTimeout(() => setShowBadge(true), 2500);
+      const t = setTimeout(() => { if (!useStore.getState().isAuthed) setShowBadge(true); }, 2500);
       return () => clearTimeout(t);
     }
   }, [pathname]);
