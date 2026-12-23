@@ -181,7 +181,7 @@ export default function ProSearchPage() {
             </span>
             <ChevronDown className="w-4 h-4" />
           </button>
-          <div className="h-12 px-4 rounded-2xl bg-hi/20 border border-gold/30 flex flex-col items-center justify-center min-w-[80px]">
+          <div className="h-12 px-4 rounded-2xl bg-hi/20 border border-transparent flex flex-col items-center justify-center min-w-[80px]">
             <span className="font-display text-base text-gold tnum leading-none">{ranked.length}</span>
             <span className="text-[0.6875rem] uppercase tracking-wider text-gold/80 leading-none mt-0.5">{t("srch.matches")}</span>
           </div>
@@ -418,7 +418,7 @@ function MatchBadge({ score }: { score: number }) {
   const he = useT().lang === "he";
   const tone =
     score >= 85 ? "bg-success/15 text-success border-success/30"
-    : score >= 65 ? "bg-hi/45 text-gold border-gold/30"
+    : score >= 65 ? "bg-hi/45 text-gold border-transparent"
     : "bg-bg text-text-muted border-border";
   return (
     <span className={cn("text-[0.6875rem] tnum font-semibold px-2 py-0.5 rounded-full border whitespace-nowrap", tone)}>
@@ -430,7 +430,7 @@ function MatchBadge({ score }: { score: number }) {
 function Chip({ children, onClear }: { children: React.ReactNode; onClear: () => void }) {
   const he = useT().lang === "he";
   return (
-    <span className="shrink-0 inline-flex items-center gap-1 h-7 ps-2.5 pe-1 rounded-full bg-hi/20 border border-gold/30 text-gold text-[0.6875rem]">
+    <span className="shrink-0 inline-flex items-center gap-1 h-7 ps-2.5 pe-1 rounded-full bg-hi/20 border border-transparent text-gold text-[0.6875rem]">
       {children}
       <button onClick={onClear} aria-label={he ? "הסרת הפילטר" : "Remove filter"} className="w-6 h-6 grid place-items-center rounded-full hover:bg-hi/45">
         <X className="w-3 h-3" />

@@ -64,7 +64,7 @@ export function ProfileCompleteness({ compact = false }: { compact?: boolean }) 
               <span className="flex items-center gap-2 text-xs text-text-muted py-1.5"><Check className="w-3.5 h-3.5 text-sage" aria-hidden /> <s>{he ? s.he : s.en}</s></span>
             ) : (
               <Link href={s.href} className="flex items-center gap-2 text-xs font-semibold py-1.5">
-                <span className="w-3.5 h-3.5 rounded-full border-2 border-border-strong" aria-hidden /> {he ? s.he : s.en}
+                <span className="w-3.5 h-3.5 rounded-full border border-border-strong" aria-hidden /> {he ? s.he : s.en}
                 <ChevronRight className="w-3.5 h-3.5 text-text-muted ms-auto" aria-hidden />
               </Link>
             )}

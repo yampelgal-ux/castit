@@ -82,7 +82,7 @@ export function ProjectTeam({ projectId }: { projectId: string }) {
         {members.length > 0 && !open && (
           <div className="flex -space-x-1.5 rtl:space-x-reverse">
             {members.slice(0, 3).map((m) => (
-              <div key={m.id} className="w-6 h-6 rounded-full bg-plum/30 border-2 border-bg-elevated text-[0.6875rem] grid place-items-center font-bold">
+              <div key={m.id} className="w-6 h-6 rounded-full bg-plum/30 border border-bg-elevated text-[0.6875rem] grid place-items-center font-bold">
                 {m.name[0]?.toUpperCase()}
               </div>
             ))}

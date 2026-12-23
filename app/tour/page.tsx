@@ -187,7 +187,7 @@ export default function TourPage() {
           onClick={() => setAutoplay((a) => !a)}
           className={`h-9 px-3 rounded-full backdrop-blur border text-[0.6875rem] font-semibold inline-flex items-center gap-1.5 ${
             autoplay
-              ? "bg-hi/45 border-gold/40 text-gold"
+              ? "bg-hi/45 border-transparent text-gold"
               : "bg-bg-elevated/80 border-border text-text-muted"
           }`}
         >
@@ -252,7 +252,7 @@ export default function TourPage() {
             {slide.cta && (
               <Link
                 href={slide.cta.href}
-                className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-bg-elevated border border-gold/30 text-gold text-sm font-semibold hover:bg-hi/20 transition-colors"
+                className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-bg-elevated border border-transparent text-gold text-sm font-semibold hover:bg-hi/20 transition-colors"
               >
                 {slide.cta.label} <ArrowRight className="w-3.5 h-3.5" />
               </Link>
@@ -294,7 +294,7 @@ function Stat({ value, label }: { value: string; label: string }) {
 
 function PhoneFrame({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mx-auto w-full max-w-[260px] rounded-[28px] bg-bg-elevated border-2 border-border/60 shadow-[0_20px_60px_rgba(0,0,0,0.5)] overflow-hidden p-2.5">
+    <div className="mx-auto w-full max-w-[260px] rounded-[28px] bg-bg-elevated border border-border/60 shadow-[0_20px_60px_rgba(0,0,0,0.5)] overflow-hidden p-2.5">
       <div className="rounded-[20px] bg-bg overflow-hidden">
         {children}
       </div>
@@ -314,7 +314,7 @@ function TalentVisual() {
           { p: "After the Rain", r: "Maya — Lead", urgent: true, days: "2d" },
           { p: "The Wave Below", r: "Det. Ben", urgent: false, days: "5d" },
         ].map((a, i) => (
-          <div key={i} className={`rounded-xl border p-2.5 ${a.urgent ? "bg-hi/20 border-gold/40" : "bg-bg-elevated border-border"}`}>
+          <div key={i} className={`rounded-xl border p-2.5 ${a.urgent ? "bg-hi/20 border-transparent" : "bg-bg-elevated border-border"}`}>
             <div className="text-[0.6875rem] uppercase tracking-widest text-gold font-semibold">{a.p}</div>
             <div className="text-xs font-semibold mt-0.5">{a.r}</div>
             <div className="text-[0.6875rem] text-text-muted mt-0.5">Due in {a.days}</div>
@@ -365,7 +365,7 @@ function CoachVisual() {
             <div className="text-[0.6875rem] mt-0.5">It was never about me.</div>
           </div>
         </div>
-        <div className="rounded-xl bg-hi/20 border border-gold/30 p-2 mt-2">
+        <div className="rounded-xl bg-hi/20 border border-transparent p-2 mt-2">
           <div className="text-[0.6875rem] uppercase tracking-widest text-gold font-semibold">Aria's direction</div>
           <div className="text-[0.6875rem] mt-1 text-text">restraint, not anger. let it land.</div>
         </div>
@@ -386,7 +386,7 @@ function ProVisual() {
           <div className="text-[0.6875rem] uppercase tracking-widest text-danger font-semibold">⚡ Hold expiring</div>
           <div className="text-[0.6875rem] font-semibold mt-0.5">Maya Levi · 12h left</div>
         </div>
-        <div className="rounded-xl bg-hi/20 border border-gold/40 p-2">
+        <div className="rounded-xl bg-hi/20 border border-transparent p-2">
           <div className="text-[0.6875rem] uppercase tracking-widest text-gold font-semibold">📼 To review</div>
           <div className="text-[0.6875rem] font-semibold mt-0.5">3 new tapes from today</div>
         </div>
@@ -428,7 +428,7 @@ function ModelVisual() {
         <div className="font-display text-2xl font-bold text-sage tnum">₪0</div>
         <div className="text-[0.6875rem] text-text mt-1">מלהקים · Free forever</div>
       </div>
-      <div className="rounded-2xl bg-hi/20 border border-gold/30 p-4 text-center">
+      <div className="rounded-2xl bg-hi/20 border border-transparent p-4 text-center">
         <Sparkles className="w-5 h-5 text-gold mx-auto mb-2" />
         <div className="font-display text-2xl font-bold text-gold tnum">₪29-99</div>
         <div className="text-[0.6875rem] text-text mt-1">שחקנים · חודש</div>

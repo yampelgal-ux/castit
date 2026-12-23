@@ -251,8 +251,7 @@ export default function ProAnalyticsPage() {
               {stats.topProjects.map((p) => (
                 <div key={p.project.id} className="flex items-center gap-3">
                   <div
-                    className="w-9 h-9 rounded-lg shrink-0"
-                    style={{ background: `linear-gradient(135deg, ${p.project.posterColor}cc, ${p.project.posterColor}55)` }}
+                    className="w-9 h-9 rounded-lg shrink-0 bg-bg-muted"
                   />
                   <div className="flex-1 min-w-0">
                     <div className="text-sm font-semibold truncate">{p.project.title}</div>

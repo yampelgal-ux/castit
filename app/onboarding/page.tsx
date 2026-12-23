@@ -182,7 +182,7 @@ export default function OnboardingPage() {
                     {photo ? (
                       <img src={photo} alt="" className="w-40 h-40 rounded-full object-cover ring-4 ring-gold/30" />
                     ) : (
-                      <div className="w-40 h-40 rounded-full bg-bg-elevated border-2 border-dashed border-border-strong grid place-items-center text-text-muted">
+                      <div className="w-40 h-40 rounded-full bg-bg-elevated border border-dashed border-border-strong grid place-items-center text-text-muted">
                         <div className="flex flex-col items-center gap-2">
                           <Camera className="w-7 h-7" />
                           <span className="text-xs">{t("ob.photo.tap")}</span>

@@ -99,7 +99,7 @@ export default function SharePage() {
           </div>
 
           {packet.note && (
-            <div className="mt-4 p-4 rounded-2xl bg-hi/20 border border-gold/25">
+            <div className="mt-4 p-4 rounded-2xl bg-hi/20 border border-transparent">
               <div className="text-[0.6875rem] uppercase tracking-[0.2em] text-gold font-semibold mb-1.5">
                 {t("report.note")}
               </div>
@@ -180,7 +180,7 @@ function ReportEntry({
               </span>
             ))}
             {talent.typecast.skills.slice(0, 4).map((s) => (
-              <span key={s} className="text-[0.6875rem] px-2 py-0.5 rounded-full bg-hi/20 border border-gold/25 text-gold">{s}</span>
+              <span key={s} className="text-[0.6875rem] px-2 py-0.5 rounded-full bg-hi/20 border border-transparent text-gold">{s}</span>
             ))}
           </div>
         </div>

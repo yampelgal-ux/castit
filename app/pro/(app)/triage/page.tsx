@@ -206,19 +206,19 @@ export default function ProTriagePage() {
             {/* Decision overlays */}
             <motion.div
               style={{ opacity: callbackOpacity }}
-              className="absolute top-6 left-6 z-20 px-3 py-1.5 rounded-xl bg-success text-white font-display text-lg font-bold border-2 border-success rotate-[-12deg]"
+              className="absolute top-6 left-6 z-20 px-3 py-1.5 rounded-xl bg-success text-white font-display text-lg font-bold border border-success rotate-[-12deg]"
             >
               {t("tri.callback")}
             </motion.div>
             <motion.div
               style={{ opacity: passOpacity }}
-              className="absolute top-6 right-6 z-20 px-3 py-1.5 rounded-xl bg-danger text-white font-display text-lg font-bold border-2 border-danger rotate-[12deg]"
+              className="absolute top-6 right-6 z-20 px-3 py-1.5 rounded-xl bg-danger text-white font-display text-lg font-bold border border-danger rotate-[12deg]"
             >
               {t("tri.pass")}
             </motion.div>
             <motion.div
               style={{ opacity: holdOpacity }}
-              className="absolute top-1/4 left-1/2 -translate-x-1/2 z-20 px-3 py-1.5 rounded-xl bg-sage text-white font-display text-lg font-bold border-2 border-sage"
+              className="absolute top-1/4 left-1/2 -translate-x-1/2 z-20 px-3 py-1.5 rounded-xl bg-sage text-white font-display text-lg font-bold border border-sage"
             >
               {t("tri.hold")}
             </motion.div>
@@ -301,14 +301,14 @@ export default function ProTriagePage() {
       <div className="mt-4 px-8 flex items-center justify-center gap-8" dir="ltr">
         <button
           onClick={() => decide("pass")}
-          className="w-14 h-14 rounded-full bg-bg-elevated border-2 border-danger/50 text-danger grid place-items-center shadow-lg active:scale-95 transition"
+          className="w-14 h-14 rounded-full bg-bg-elevated border border-danger/50 text-danger grid place-items-center shadow-lg active:scale-95 transition"
           aria-label={t("tri.pass")}
         >
           <X className="w-7 h-7" strokeWidth={2.5} />
         </button>
         <button
           onClick={() => decide("hold")}
-          className="w-12 h-12 rounded-full bg-bg-elevated border-2 border-sage/50 text-sage grid place-items-center shadow-lg active:scale-95 transition"
+          className="w-12 h-12 rounded-full bg-bg-elevated border border-sage/50 text-sage grid place-items-center shadow-lg active:scale-95 transition"
           aria-label={t("tri.hold")}
         >
           <ClockIcon className="w-5 h-5" strokeWidth={2.5} />

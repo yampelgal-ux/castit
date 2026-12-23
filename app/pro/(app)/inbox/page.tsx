@@ -32,7 +32,7 @@ const REASON_META: Record<InboxItem["reason"], {
 
 const TONE_CLS: Record<string, string> = {
   danger:  "bg-danger/15 text-danger border-danger/30",
-  gold:    "bg-hi/45 text-gold border-gold/30",
+  gold:    "bg-hi/45 text-gold border-transparent",
   plum:    "bg-plum/15 text-plum-light border-plum/30",
   sage:    "bg-sage/15 text-sage border-sage/30",
   violet:  "bg-violet/15 text-violet border-violet/30",

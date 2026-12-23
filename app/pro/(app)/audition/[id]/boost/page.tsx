@@ -134,7 +134,7 @@ export default function BoostPage() {
               key={t.id}
               onClick={() => { setSelected(t.id); haptic("light"); }}
               className={cn(
-                "w-full text-start rounded-2xl p-4 border-2 transition-all relative",
+                "w-full text-start rounded-2xl p-4 border transition-all relative",
                 selected === t.id
                   ? "border-gold bg-gradient-to-br from-hi/40 to-bg-elevated"
                   : "border-border bg-bg-elevated"

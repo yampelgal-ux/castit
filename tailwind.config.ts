@@ -32,15 +32,16 @@ export default {
         danger: v("terra"),
       },
       fontFamily: {
-        sans: ["var(--font-body)", "Assistant", "Arial Hebrew", "system-ui", "sans-serif"],
-        display: ["var(--font-display)", "Secular One", "Arial Hebrew", "system-ui", "sans-serif"],
+        sans: ["-apple-system", "BlinkMacSystemFont", "\"SF Pro Text\"", "\"Segoe UI\"", "var(--font-body)", "Assistant", "Arial Hebrew", "system-ui", "sans-serif"],
+        display: ["-apple-system", "BlinkMacSystemFont", "\"SF Pro Display\"", "\"Segoe UI\"", "var(--font-body)", "Assistant", "Arial Hebrew", "system-ui", "sans-serif"],
       },
-      // Tighter, print-like corners
+      // Soft, continuous corners
       borderRadius: {
-        lg: "0.375rem",
-        xl: "0.5rem",
-        "2xl": "0.625rem",
-        "3xl": "0.875rem",
+        md: "0.5rem",
+        lg: "0.75rem",
+        xl: "0.875rem",
+        "2xl": "1.125rem",
+        "3xl": "1.5rem",
       },
       letterSpacing: {
         "editorial": "-0.02em",

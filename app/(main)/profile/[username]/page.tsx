@@ -200,7 +200,7 @@ export default function ProfilePage() {
                         src={v.photo}
                         alt={v.name}
                         className={cn(
-                          "w-12 h-12 rounded-full object-cover border-2 border-border",
+                          "w-12 h-12 rounded-full object-cover border border-border",
                           i === 2 && "blur-sm"
                         )}
                       />
@@ -219,7 +219,7 @@ export default function ProfilePage() {
                   </div>
                 ))}
                 <div className="flex-1 flex flex-col items-center gap-1">
-                  <div className="w-12 h-12 rounded-full bg-bg border-2 border-dashed border-border grid place-items-center">
+                  <div className="w-12 h-12 rounded-full bg-bg border border-dashed border-border grid place-items-center">
                     <span className="text-xs font-bold text-text-muted">+9</span>
                   </div>
                 </div>
@@ -287,7 +287,7 @@ export default function ProfilePage() {
               key={t}
               onClick={() => setTab(t)}
               className={cn(
-                "flex-1 h-10 text-xs font-semibold uppercase tracking-wider border-b-2 -mb-px transition-colors",
+                "flex-1 h-10 text-xs font-semibold uppercase tracking-wider border-b -mb-px transition-colors",
                 tab === t ? "border-gold text-gold" : "border-transparent text-text-muted"
               )}
             >
@@ -312,7 +312,7 @@ export default function ProfilePage() {
               {isMe && (
                 <Link
                   href="/studio/upload"
-                  className="aspect-[3/4] rounded-md border-2 border-dashed border-border-strong grid place-items-center text-text-muted hover:bg-bg-muted"
+                  className="aspect-[3/4] rounded-md border border-dashed border-border-strong grid place-items-center text-text-muted hover:bg-bg-muted"
                 >
                   <span className="flex flex-col items-center gap-1 text-xs font-semibold">
                     <Plus className="w-6 h-6" aria-hidden /> {he ? "העלאת סרטון" : "Upload video"}

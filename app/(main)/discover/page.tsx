@@ -190,7 +190,7 @@ export default function DiscoverPage() {
             aria-label={lang === "he" ? "סינון" : "Filters"}
             className={cn(
               "relative w-11 h-11 grid place-items-center rounded-full border transition-colors",
-              filtersActive ? "bg-hi/20 border-gold/40 text-gold" : "bg-bg-elevated border-border"
+              filtersActive ? "bg-hi/20 border-transparent text-gold" : "bg-bg-elevated border-border"
             )}
           >
             <SlidersHorizontal className="w-4 h-4" />
@@ -222,7 +222,7 @@ export default function DiscoverPage() {
         {savedSearches.length > 0 && (
           <div className="flex gap-2 mt-2 overflow-x-auto no-scrollbar -mx-1 px-1">
             {savedSearches.map((ss) => (
-              <span key={ss.id} className="shrink-0 h-9 ps-3 pe-1 rounded-full text-xs font-medium border border-gold/30 bg-hi/20 flex items-center">
+              <span key={ss.id} className="shrink-0 h-9 ps-3 pe-1 rounded-full text-xs font-medium border border-transparent bg-hi/20 flex items-center">
                 <button onClick={() => loadSavedSearch(ss)} className="h-full flex items-center gap-1.5">
                   <BookmarkCheck className="w-3.5 h-3.5" aria-hidden />
                   {ss.name}
@@ -298,7 +298,7 @@ export default function DiscoverPage() {
                       <img
                         src={FEATURED_TALENT!.photo}
                         alt={FEATURED_TALENT!.name}
-                        className="w-16 h-16 rounded-full object-cover border-2 border-gold/40"
+                        className="w-16 h-16 rounded-full object-cover border border-gold/40"
                       />
                       <span className="absolute -top-1 -end-1 px-1.5 py-0.5 rounded-full bg-gold text-on-accent text-[0.6875rem] font-bold uppercase tracking-wide">
                         {L("מומלץ", "Featured")}

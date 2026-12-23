@@ -112,7 +112,7 @@ export function OnboardingTour() {
   const isLast = step === steps.length - 1;
 
   const toneCls =
-    current.tone === "gold" ? "bg-hi/45 text-gold border-gold/30"
+    current.tone === "gold" ? "bg-hi/45 text-gold border-transparent"
     : current.tone === "plum" ? "bg-plum/15 text-plum-light border-plum/30"
     : "bg-sage/15 text-sage border-sage/30";
 

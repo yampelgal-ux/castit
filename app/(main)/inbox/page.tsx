@@ -129,7 +129,7 @@ export default function InboxPage() {
         </Link>
 
         {counts.needTape > 0 && tab === "active" && (
-          <div className="flex items-center gap-2.5 p-3 rounded-2xl bg-hi/20 border border-gold/30">
+          <div className="flex items-center gap-2.5 p-3 rounded-2xl bg-hi/20 border border-transparent">
             <div className="w-8 h-8 rounded-lg bg-hi/45 text-gold grid place-items-center">
               <Video className="w-4 h-4" />
             </div>
@@ -149,7 +149,7 @@ export default function InboxPage() {
               key={t.id}
               onClick={() => setTab(t.id)}
               className={cn(
-                "flex-1 h-10 text-xs font-semibold uppercase tracking-wider border-b-2 -mb-px transition-colors inline-flex items-center justify-center gap-2",
+                "flex-1 h-10 text-xs font-semibold uppercase tracking-wider border-b -mb-px transition-colors inline-flex items-center justify-center gap-2",
                 tab === t.id ? "border-gold text-gold" : "border-transparent text-text-muted"
               )}
             >
@@ -215,7 +215,7 @@ function AuditionCard({ item, i }: { item: AuditionItem; i: number }) {
       transition={{ delay: i * 0.04 }}
       className={cn(
         "rounded-2xl border overflow-hidden",
-        urgent ? "border-gold/50 bg-hi/20" : "border-border bg-bg-elevated"
+        urgent ? "border-transparent bg-hi/20" : "border-border bg-bg-elevated"
       )}
     >
       <div className="p-4">

@@ -140,7 +140,7 @@ export default function NotificationsPage() {
                     transition={{ delay: i * 0.02 }}
                     className={cn(
                       "rounded-2xl border overflow-hidden",
-                      n.read ? "bg-bg-elevated border-border" : "bg-hi/20 border-gold/30"
+                      n.read ? "bg-bg-elevated border-border" : "bg-hi/20 border-transparent"
                     )}
                   >
                     {n.href ? (

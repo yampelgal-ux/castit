@@ -128,7 +128,7 @@ export function SidesFileViewer({ file }: { file: RoleSidesFile }) {
     <button
       type="button"
       onClick={() => downloadSidesFile(file.blobKey, file.name)}
-      className="w-full rounded-2xl bg-hi/20 border border-gold/30 p-3 flex items-center gap-3 text-start active:scale-[0.99] transition-transform"
+      className="w-full rounded-2xl bg-hi/20 border border-transparent p-3 flex items-center gap-3 text-start active:scale-[0.99] transition-transform"
     >
       <div className="w-10 h-10 rounded-xl bg-hi/45 text-gold grid place-items-center shrink-0">
         <FileText className="w-5 h-5" />

@@ -47,7 +47,7 @@ export function TapeReminderCard({ role, project, subs, onChanged }: { role: Rol
   }
 
   return (
-    <div className="rounded-2xl border border-gold/40 bg-hi/20 p-3.5 space-y-2.5">
+    <div className="rounded-2xl border border-transparent bg-hi/20 p-3.5 space-y-2.5">
       <div className="flex items-start gap-2.5">
         <BellRing className="w-5 h-5 text-gold shrink-0 mt-0.5" aria-hidden />
         <div className="flex-1 min-w-0">

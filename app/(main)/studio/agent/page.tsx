@@ -299,7 +299,7 @@ export default function AgentChatPage() {
       <div className="p-3 border-t border-border bg-bg-elevated pb-[calc(env(safe-area-inset-bottom)+12px)]">
         <form onSubmit={(e) => { e.preventDefault(); send(text); }} className="flex items-center gap-2">
           <button type="button" onClick={toggleListening}
-            className={cn("w-11 h-11 rounded-full grid place-items-center shrink-0 border-2 border-border-strong", listening && "bg-terra text-white recording-pulse")}
+            className={cn("w-11 h-11 rounded-full grid place-items-center shrink-0 border border-border-strong", listening && "bg-terra text-white recording-pulse")}
             aria-label={listening ? L("עצירת הקלטה", "Stop listening") : L("דיבור במקום הקלדה", "Speak instead of typing")}>
             {listening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
           </button>

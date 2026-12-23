@@ -93,7 +93,7 @@ export default function AvatarPage() {
               key={v.seed}
               onClick={() => setSelected(i)}
               className={cn(
-                "aspect-square rounded-2xl p-2 border-2 transition-all",
+                "aspect-square rounded-2xl p-2 border transition-all",
                 selected === i ? "border-gold bg-hi/20" : "border-border bg-bg-elevated"
               )}
             >

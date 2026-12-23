@@ -324,7 +324,7 @@ export default function PracticePage() {
       />
 
       {/* Context strip */}
-      <div className="mx-4 mt-2 px-3 py-2 rounded-xl bg-hi/20 border border-gold/20">
+      <div className="mx-4 mt-2 px-3 py-2 rounded-xl bg-hi/20 border border-transparent">
         <p className="text-[0.6875rem] text-gold leading-snug italic">"{scene.context}"</p>
       </div>
 
@@ -384,7 +384,7 @@ export default function PracticePage() {
 
         {listening && interim && (
           <div className="flex justify-end">
-            <div className="max-w-[82%] px-4 py-2.5 rounded-2xl text-sm bg-hi/45 text-gold border border-gold/40 italic">
+            <div className="max-w-[82%] px-4 py-2.5 rounded-2xl text-sm bg-hi/45 text-gold border border-transparent italic">
               {interim}…
             </div>
           </div>

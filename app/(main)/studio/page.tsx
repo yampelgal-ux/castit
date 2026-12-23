@@ -147,7 +147,7 @@ function Agent() {
         <div className="flex items-center gap-4">
           <div className="relative">
             <Avatar seed={seed} size={64} />
-            <span className="absolute -bottom-1 -end-1 w-5 h-5 rounded-full bg-success border-2 border-bg-elevated" />
+            <span className="absolute -bottom-1 -end-1 w-5 h-5 rounded-full bg-success border border-bg-elevated" />
           </div>
           <div className="flex-1">
             <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-violet/15 text-violet text-[0.6875rem] font-semibold">

@@ -108,7 +108,7 @@ function HistoryRow({ entry, i }: { entry: Entry; i: number }) {
   const he = lang === "he";
   const toneCls =
     meta.tone === "success" ? "text-success bg-success/15 border-success/30"
-    : meta.tone === "gold" ? "text-gold bg-hi/45 border-gold/30"
+    : meta.tone === "gold" ? "text-gold bg-hi/45 border-transparent"
     : meta.tone === "plum" ? "text-plum-light bg-plum/15 border-plum/30"
     : meta.tone === "sage" ? "text-sage bg-sage/15 border-sage/30"
     : meta.tone === "violet" ? "text-violet bg-violet/15 border-violet/30"
@@ -129,8 +129,7 @@ function HistoryRow({ entry, i }: { entry: Entry; i: number }) {
       <div className="flex items-start gap-3">
         {project && (
           <div
-            className="w-9 h-9 rounded-lg shrink-0"
-            style={{ background: `linear-gradient(135deg, ${project.posterColor}, ${project.posterColor}66)` }}
+            className="w-9 h-9 rounded-lg shrink-0 bg-bg-muted"
           />
         )}
         <div className="flex-1 min-w-0">

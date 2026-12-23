@@ -280,7 +280,7 @@ function BuildSession({ onCreated }: { onCreated: () => void }) {
                 className={cn(
                   "w-full flex items-center gap-3 p-3 rounded-2xl border transition text-start",
                   selected.has(s.id)
-                    ? "bg-hi/20 border-gold/40"
+                    ? "bg-hi/20 border-transparent"
                     : "bg-bg-elevated border-border"
                 )}
               >

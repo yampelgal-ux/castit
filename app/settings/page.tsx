@@ -110,7 +110,7 @@ function Switch({ checked, onChange, label }: { checked: boolean; onChange: (v: 
       aria-label={label}
       onClick={() => { haptic("light"); onChange(!checked); }}
       className={cn(
-        "relative w-12 h-7 rounded-full border-2 border-border-strong transition-colors",
+        "relative w-12 h-7 rounded-full border border-border-strong transition-colors",
         checked ? "bg-hi" : "bg-bg-muted"
       )}
     >
@@ -148,11 +148,11 @@ function ProfileSection({ L }: { L: LFn }) {
         <PhotoPicker onPick={onPhoto} title={L("תמונת פרופיל", "Profile photo")} className="relative shrink-0 rounded-full" >
           {profile.photoUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={profile.photoUrl} alt={L("תמונת הפרופיל שלך", "Your profile photo")} className="w-20 h-20 rounded-full object-cover border-2 border-border-strong" />
+            <img src={profile.photoUrl} alt={L("תמונת הפרופיל שלך", "Your profile photo")} className="w-20 h-20 rounded-full object-cover border border-border-strong" />
           ) : (
-            <span className="w-20 h-20 rounded-full bg-hi text-on-hi grid place-items-center font-display text-2xl border-2 border-border-strong">{initials}</span>
+            <span className="w-20 h-20 rounded-full bg-hi text-on-hi grid place-items-center font-display text-2xl border border-border-strong">{initials}</span>
           )}
-          <span className="absolute -bottom-1 -end-1 w-8 h-8 rounded-full bg-gold text-on-accent grid place-items-center border-2 border-bg">
+          <span className="absolute -bottom-1 -end-1 w-8 h-8 rounded-full bg-gold text-on-accent grid place-items-center border border-bg">
             <Camera className="w-4 h-4" aria-hidden />
           </span>
           <span className="sr-only">{L("החלפת תמונת פרופיל", "Change profile photo")}</span>
@@ -384,7 +384,7 @@ function AccessibilitySection({ L }: { L: LFn }) {
         <div role="radiogroup" aria-labelledby="ts-label" className="mt-2 grid grid-cols-3 gap-2">
           {sizes.map((o) => (
             <button key={o.id} role="radio" aria-checked={s.textSize === o.id} onClick={() => s.set({ textSize: o.id })}
-              className={cn("h-11 rounded-lg border-2 text-sm font-semibold",
+              className={cn("h-11 rounded-lg border text-sm font-semibold",
                 s.textSize === o.id ? "bg-hi border-border-strong text-on-hi" : "border-border")}>
               {o.label}
             </button>
@@ -420,11 +420,11 @@ function AccountSection({ L }: { L: LFn }) {
       </Row>
       <div className="p-4">
         {install.canInstall ? (
-          <button onClick={install.prompt} className="w-full h-12 rounded-lg border-2 border-border-strong font-semibold flex items-center justify-center gap-2">
+          <button onClick={install.prompt} className="w-full h-12 rounded-lg border border-border-strong font-semibold flex items-center justify-center gap-2">
             <Smartphone className="w-4 h-4" aria-hidden /> {L("התקנת CastIt כאפליקציה", "Install CastIt as an app")}
           </button>
         ) : (
-          <Link href="/install" className="w-full h-12 rounded-lg border-2 border-border-strong font-semibold flex items-center justify-center gap-2">
+          <Link href="/install" className="w-full h-12 rounded-lg border border-border-strong font-semibold flex items-center justify-center gap-2">
             <Smartphone className="w-4 h-4" aria-hidden /> {L("הורדת האפליקציה לטלפון", "Get the app on your phone")}
           </Link>
         )}

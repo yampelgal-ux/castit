@@ -33,7 +33,7 @@ export function GuardianBanner() {
   }
 
   return (
-    <div className="mx-4 mt-3 p-4 rounded-2xl border border-gold/40 bg-hi/20" role="status">
+    <div className="mx-4 mt-3 p-4 rounded-2xl border border-transparent bg-hi/20" role="status">
       <p className="font-semibold text-sm flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-gold" aria-hidden /> {L("מחכים לאישור של הורה", "Waiting for a parent's approval")}</p>
       <p className="text-xs text-text-muted mt-1 leading-relaxed">
         {L(`${name ? name + ", " : ""}כי את/ה מתחת לגיל 18, מלהקים יראו את הפרופיל שלך רק אחרי שהורה או אפוטרופוס יאשרו. שלחו להם את הקישור.`,
@@ -75,7 +75,7 @@ export function ProApprovalBanner() {
   }
 
   return (
-    <div className={`mx-4 mt-3 p-4 rounded-2xl border ${rejected ? "border-danger/40 bg-danger/5" : "border-gold/40 bg-hi/20"}`} role="status">
+    <div className={`mx-4 mt-3 p-4 rounded-2xl border ${rejected ? "border-danger/40 bg-danger/5" : "border-transparent bg-hi/20"}`} role="status">
       <p className="font-semibold text-sm flex items-center gap-2">
         {rejected ? <XCircle className="w-4 h-4 text-danger" aria-hidden /> : <Clock className="w-4 h-4 text-gold" aria-hidden />}
         {rejected ? L("החשבון לא אושר", "Account not approved") : L("החשבון שלך בבדיקה", "Your account is being reviewed")}
@@ -119,7 +119,7 @@ export function NotApprovedNotice() {
   const { lang } = useT();
   const he = lang === "he";
   return (
-    <div className="p-4 rounded-2xl border border-gold/40 bg-hi/20 text-sm" role="alert">
+    <div className="p-4 rounded-2xl border border-transparent bg-hi/20 text-sm" role="alert">
       <p className="font-semibold flex items-center gap-2"><Clock className="w-4 h-4 text-gold" aria-hidden /> {he ? "החשבון עוד בבדיקה" : "Account still under review"}</p>
       <p className="text-xs text-text-muted mt-1 leading-relaxed">
         {he ? "שליחת הזמנות והודעות לשחקנים נפתחת אחרי שנאשר את החשבון. אפשר להשלים פרטים בלוח הבקרה." : "Inviting and messaging talent opens once we approve your account. You can add details on the dashboard."}

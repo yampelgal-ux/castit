@@ -29,7 +29,7 @@ export function AgencyRequests({ compact = false }: { compact?: boolean }) {
   return (
     <div className="space-y-2" id="agency">
       {shown.map((a) => (
-        <div key={a.agent_id} className={cn("p-3 rounded-2xl border", a.status === "pending" ? "border-gold/40 bg-hi/20" : "border-border bg-bg-elevated")}>
+        <div key={a.agent_id} className={cn("p-3 rounded-2xl border", a.status === "pending" ? "border-transparent bg-hi/20" : "border-border bg-bg-elevated")}>
           <div className="flex items-center gap-3">
             <TalentPhoto src={a.photo_url} name={a.agent_name ?? ""} className="w-10 h-10 rounded-xl shrink-0" />
             <div className="flex-1 min-w-0">

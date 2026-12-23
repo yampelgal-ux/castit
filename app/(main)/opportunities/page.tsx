@@ -393,7 +393,7 @@ function AuditionsView() {
                 <span className={cn(
                   "text-[0.6875rem] tnum font-semibold px-2 py-0.5 rounded-full border whitespace-nowrap",
                   m.score >= 85 ? "bg-success/15 text-success border-success/30"
-                    : m.score >= 65 ? "bg-hi/45 text-gold border-gold/30"
+                    : m.score >= 65 ? "bg-hi/45 text-gold border-transparent"
                     : "bg-bg text-text-muted border-border"
                 )}>
                   <Sparkles className="w-2.5 h-2.5 inline me-0.5" /> {m.score}%
@@ -512,7 +512,7 @@ function StarsView() {
                   <img
                     src={talent.photo}
                     alt={talent.name}
-                    className={cn("rounded-full object-cover border-2", idx === 0 ? "w-20 h-20 border-gold" : "w-14 h-14 border-border-strong")}
+                    className={cn("rounded-full object-cover border", idx === 0 ? "w-20 h-20 border-gold" : "w-14 h-14 border-border-strong")}
                   />
                   <div className={cn("absolute -top-1 -end-1 w-6 h-6 rounded-full grid place-items-center text-[0.6875rem] font-bold", idx === 0 ? "bg-gold text-on-accent" : "bg-bg-elevated text-text border border-border")}>
                     {star.rank}

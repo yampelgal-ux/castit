@@ -146,7 +146,7 @@ export function AriaBriefBuilder({ onApply, onOpenManual }: Props) {
               ) : (
                 <div className="flex flex-wrap gap-1.5">
                   {chips.map((c) => (
-                    <span key={c} className="h-7 px-2.5 rounded-full bg-hi/20 border border-gold/30 text-gold text-[0.6875rem] inline-flex items-center">
+                    <span key={c} className="h-7 px-2.5 rounded-full bg-hi/20 border border-transparent text-gold text-[0.6875rem] inline-flex items-center">
                       {c}
                     </span>
                   ))}

@@ -423,7 +423,7 @@ function SubmissionRow({
       transition={{ delay: i * 0.04 }}
       className={cn(
         "rounded-2xl bg-bg-elevated border overflow-hidden transition-colors",
-        selectMode && selected ? "border-gold/50 bg-hi/20" : "border-border"
+        selectMode && selected ? "border-transparent bg-hi/20" : "border-border"
       )}
     >
       {selectMode ? (

@@ -254,7 +254,7 @@ export default function SubmissionPage() {
 
         {/* Most recent pro → talent message */}
         {sub.proMessage && sub.stage !== "invited" && (
-          <div className="rounded-2xl bg-hi/20 border border-gold/20 p-4">
+          <div className="rounded-2xl bg-hi/20 border border-transparent p-4">
             <div className="text-[0.6875rem] uppercase tracking-widest text-gold mb-1 flex items-center gap-1.5">
               <Send className="w-3 h-3" aria-hidden /> {tr("ההודעה האחרונה ל", "Last message to ")}{sub.talentName.split(" ")[0]}
             </div>
@@ -920,7 +920,7 @@ function CallbackStatusBanner({ sub }: { sub: Submission }) {
   // Tape callback waiting for talent
   if (sub.callbackType === "tape") {
     return (
-      <div className="rounded-2xl bg-hi/20 border border-gold/30 p-4">
+      <div className="rounded-2xl bg-hi/20 border border-transparent p-4">
         <div className="flex items-center gap-2 mb-1.5">
           <VideoIcon className="w-4 h-4 text-gold" />
           <div className="text-[0.6875rem] uppercase tracking-widest text-gold font-semibold">
