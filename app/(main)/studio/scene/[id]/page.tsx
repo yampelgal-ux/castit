@@ -146,7 +146,7 @@ export default function ScenePage() {
                 "shrink-0 flex items-center gap-2 ps-2 pe-3 py-1.5 rounded-full border transition-colors",
                 i === 0
                   ? "bg-plum/15 border-plum/40 text-plum-light"
-                  : "bg-hi/20 border-gold/30 text-gold"
+                  : "bg-hi/20 border-transparent text-gold"
               )}
             >
               <span className="text-base leading-none">{voiceLabel.emoji}</span>
@@ -172,7 +172,7 @@ export default function ScenePage() {
               className={cn(
                 "px-4 py-3 rounded-2xl border transition-all",
                 activeLine === i
-                  ? "border-gold/60 bg-hi/20 ring-1 ring-gold/20"
+                  ? "border-transparent bg-hi/20 ring-1 ring-gold/20"
                   : line.isYou
                   ? "border-plum/30 bg-plum/5"
                   : "border-border bg-bg-elevated"

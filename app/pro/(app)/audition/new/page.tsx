@@ -278,7 +278,7 @@ export default function NewAuditionPage() {
               )}
             </div>
 
-            <div className="rounded-2xl bg-hi/20 border border-gold/20 p-4">
+            <div className="rounded-2xl bg-hi/20 border border-transparent p-4">
               <div className="flex items-center gap-2 mb-2">
                 <Users className="w-4 h-4 text-gold" />
                 <span className="text-[0.6875rem] uppercase tracking-widest text-gold font-semibold">
@@ -296,10 +296,10 @@ export default function NewAuditionPage() {
               {preview.length > 0 && (
                 <div className="flex -space-x-2 rtl:space-x-reverse mt-3">
                   {preview.slice(0, 5).map(({ talent }) => (
-                    <img key={talent.id} src={talent.photo} alt="" className="w-8 h-8 rounded-full border-2 border-gold/20 object-cover" />
+                    <img key={talent.id} src={talent.photo} alt="" className="w-8 h-8 rounded-full border border-gold/20 object-cover" />
                   ))}
                   {preview.length > 5 && (
-                    <div className="w-8 h-8 rounded-full bg-hi/45 border-2 border-gold/20 grid place-items-center text-[0.6875rem] font-semibold text-gold">
+                    <div className="w-8 h-8 rounded-full bg-hi/45 border border-transparent grid place-items-center text-[0.6875rem] font-semibold text-gold">
                       +{preview.length - 5}
                     </div>
                   )}

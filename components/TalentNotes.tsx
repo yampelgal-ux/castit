@@ -74,7 +74,7 @@ export function TalentNotes({ talentId, talentName }: { talentId: string; talent
         {tags.length > 0 && !open && (
           <div className="flex gap-1 max-w-[120px] overflow-hidden">
             {tags.slice(0, 2).map((t) => (
-              <span key={t} className="text-[0.6875rem] px-1.5 py-0.5 rounded-full bg-hi/20 text-gold border border-gold/30 truncate">
+              <span key={t} className="text-[0.6875rem] px-1.5 py-0.5 rounded-full bg-hi/20 text-gold border border-transparent truncate">
                 {t}
               </span>
             ))}
@@ -100,7 +100,7 @@ export function TalentNotes({ talentId, talentName }: { talentId: string; talent
                 {tags.length > 0 && (
                   <div className="flex flex-wrap gap-1.5 mb-2">
                     {tags.map((t) => (
-                      <span key={t} className="inline-flex items-center gap-1 h-7 ps-2.5 pe-1 rounded-full bg-hi/20 border border-gold/30 text-gold text-[0.6875rem]">
+                      <span key={t} className="inline-flex items-center gap-1 h-7 ps-2.5 pe-1 rounded-full bg-hi/20 border border-transparent text-gold text-[0.6875rem]">
                         {t}
                         <button onClick={() => removeTag(t)} className="w-5 h-5 grid place-items-center rounded-full hover:bg-hi/45">
                           <X className="w-3 h-3" />
@@ -179,7 +179,7 @@ export function TalentNotes({ talentId, talentName }: { talentId: string; talent
                     <div className="flex gap-1.5 mt-1">
                       {agent.email && (
                         <a href={`mailto:${agent.email}`}
-                          className="flex-1 h-8 rounded-full bg-hi/20 text-gold border border-gold/30 text-[0.6875rem] font-semibold inline-flex items-center justify-center gap-1">
+                          className="flex-1 h-8 rounded-full bg-hi/20 text-gold border border-transparent text-[0.6875rem] font-semibold inline-flex items-center justify-center gap-1">
                           <Mail className="w-3 h-3" aria-hidden /> {L("מייל", "Email")}
                         </a>
                       )}

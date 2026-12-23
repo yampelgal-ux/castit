@@ -123,12 +123,12 @@ export default function CalendarPage() {
         <section aria-label={monthName}>
           <div className="flex items-center justify-between mb-3">
             <button onClick={() => setCursor(new Date(cursor.getFullYear(), cursor.getMonth() - 1, 1))} aria-label={L("החודש הקודם", "Previous month")}
-              className="w-11 h-11 rounded-full border-2 border-border-strong grid place-items-center">
+              className="w-11 h-11 rounded-full border border-border-strong grid place-items-center">
               <ChevronLeft className="w-4 h-4" />
             </button>
             <div className="font-display text-xl" aria-live="polite">{monthName}</div>
             <button onClick={() => setCursor(new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1))} aria-label={L("החודש הבא", "Next month")}
-              className="w-11 h-11 rounded-full border-2 border-border-strong grid place-items-center">
+              className="w-11 h-11 rounded-full border border-border-strong grid place-items-center">
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
@@ -148,7 +148,7 @@ export default function CalendarPage() {
                   aria-pressed={isSel}
                   aria-label={`${fmtDay(k)}${evs.length ? `, ${evs.length} ${L("אירועים", "events")}` : ""}${b ? `, ${b.status === "busy" ? L("תפוס/ה", "busy") : L("פנוי/ה", "available")}` : ""}`}
                   className={cn(
-                    "aspect-square rounded-lg flex flex-col items-center justify-center text-sm font-semibold border-2 relative",
+                    "aspect-square rounded-lg flex flex-col items-center justify-center text-sm font-semibold border relative",
                     isSel ? "border-border-strong bg-hi text-on-hi" : isToday ? "border-border-strong" : "border-transparent",
                     !isSel && b?.status === "busy" && "bg-terra/10 line-through decoration-terra",
                     !isSel && b?.status === "available" && "bg-sage/10",
@@ -172,11 +172,11 @@ export default function CalendarPage() {
           {dayEvents.map((e) => <EventRow key={e.id} e={e} time={fmtTime(e)} onRemove={e.source !== "audition" ? () => removeEvent(e.id) : undefined} L={L} />)}
           <div className="grid grid-cols-3 gap-2 pt-1">
             <button onClick={() => setDay("busy")} aria-pressed={dayBlock?.status === "busy"}
-              className={cn("h-11 rounded-lg border-2 text-xs font-semibold flex items-center justify-center gap-1", dayBlock?.status === "busy" ? "border-terra bg-terra/10 text-terra" : "border-border")}>
+              className={cn("h-11 rounded-lg border text-xs font-semibold flex items-center justify-center gap-1", dayBlock?.status === "busy" ? "border-terra bg-terra/10 text-terra" : "border-border")}>
               <Ban className="w-3.5 h-3.5" aria-hidden /> {L("תפוס/ה", "Busy")}
             </button>
             <button onClick={() => setDay("available")} aria-pressed={dayBlock?.status === "available"}
-              className={cn("h-11 rounded-lg border-2 text-xs font-semibold flex items-center justify-center gap-1", dayBlock?.status === "available" ? "border-sage bg-sage/10 text-sage" : "border-border")}>
+              className={cn("h-11 rounded-lg border text-xs font-semibold flex items-center justify-center gap-1", dayBlock?.status === "available" ? "border-sage bg-sage/10 text-sage" : "border-border")}>
               <Check className="w-3.5 h-3.5" aria-hidden /> {L("פנוי/ה", "Available")}
             </button>
             <button onClick={() => setAdding(true)} className="h-11 rounded-lg bg-gold text-on-accent text-xs font-semibold flex items-center justify-center gap-1">
@@ -194,7 +194,7 @@ export default function CalendarPage() {
             : upcoming.map((e) => <EventRow key={e.id} e={e} time={`${fmtDay(localIso(new Date(eventTime(e))))} · ${fmtTime(e)}`} L={L} />)}
           {upcoming.length > 1 && (
             <button onClick={() => addToCalendar(upcoming.map(toIcs), L("האודישנים שלי", "My auditions"))}
-              className="w-full h-11 rounded-lg border-2 border-border-strong text-sm font-semibold flex items-center justify-center gap-2">
+              className="w-full h-11 rounded-lg border border-border-strong text-sm font-semibold flex items-center justify-center gap-2">
               <CalendarPlus className="w-4 h-4" aria-hidden /> {L(`הוספת כל ${upcoming.length} האירועים ליומן של הטלפון`, `Add all ${upcoming.length} to my phone's calendar`)}
             </button>
           )}
@@ -272,7 +272,7 @@ function AddEventSheet({ L, defaultDate, onClose, onSave }: {
             location: location.trim() || undefined, note: note.trim() || undefined,
           });
         }}
-        className="w-full max-w-[440px] bg-bg-elevated rounded-t-2xl border-t-2 border-border-strong p-5 pb-[calc(env(safe-area-inset-bottom)+20px)] space-y-3 max-h-[90dvh] overflow-y-auto">
+        className="w-full max-w-[440px] bg-bg-elevated rounded-t-2xl border-t border-border-strong p-5 pb-[calc(env(safe-area-inset-bottom)+20px)] space-y-3 max-h-[90dvh] overflow-y-auto">
         <h2 id="add-h" className="font-display text-xl">{L("אירוע חדש", "New event")}</h2>
         <label className="block text-sm font-semibold">{L("מה", "What")}
           <input autoFocus required value={title} onChange={(e) => setTitle(e.target.value)} className={input} placeholder={L("למשל: אודישן לסדרה בכאן 11", "e.g. Audition for a TV series")} />
@@ -280,7 +280,7 @@ function AddEventSheet({ L, defaultDate, onClose, onSave }: {
         <div role="radiogroup" aria-label={L("סוג", "Type")} className="flex flex-wrap gap-2">
           {kinds.map((k) => (
             <button type="button" key={k.id} role="radio" aria-checked={kind === k.id} onClick={() => setKind(k.id)}
-              className={cn("h-9 px-3 rounded-full border-2 text-xs font-semibold", kind === k.id ? "bg-hi border-border-strong text-on-hi" : "border-border")}>
+              className={cn("h-9 px-3 rounded-full border text-xs font-semibold", kind === k.id ? "bg-hi border-border-strong text-on-hi" : "border-border")}>
               {k.label}
             </button>
           ))}
@@ -301,7 +301,7 @@ function AddEventSheet({ L, defaultDate, onClose, onSave }: {
           <input value={note} onChange={(e) => setNote(e.target.value)} className={input} />
         </label>
         <div className="grid grid-cols-2 gap-2 pt-1">
-          <button type="button" onClick={onClose} className="h-12 rounded-lg border-2 border-border-strong font-semibold">{L("ביטול", "Cancel")}</button>
+          <button type="button" onClick={onClose} className="h-12 rounded-lg border border-border-strong font-semibold">{L("ביטול", "Cancel")}</button>
           <button type="submit" className="h-12 rounded-lg bg-gold text-on-accent font-semibold">{L("שמירה", "Save")}</button>
         </div>
       </form>

@@ -115,8 +115,7 @@ export function SendAuditionSheet({ open, onClose, talent }: Props) {
                           )}
                         >
                           <div
-                            className="w-10 h-10 rounded-xl shrink-0"
-                            style={{ background: `linear-gradient(135deg, ${p.posterColor}, ${p.posterColor}66)` }}
+                            className="w-10 h-10 rounded-xl shrink-0 bg-bg-muted"
                           />
                           <div className="flex-1 min-w-0">
                             <div className="text-sm font-semibold truncate">{p.title}</div>

@@ -123,7 +123,7 @@ export default function ScenePage() {
               key={c}
               className={`text-[0.6875rem] px-2 py-0.5 rounded-full ${
                 c === scene.yourCharacter
-                  ? "bg-hi/45 text-gold border border-gold/30 font-semibold"
+                  ? "bg-hi/45 text-gold border border-transparent font-semibold"
                   : "bg-bg-elevated border border-border text-text-muted"
               }`}
             >
@@ -244,7 +244,7 @@ function TakeRow({ take, index, onDelete }: { take: Take; index: number; onDelet
         aria-label={playing ? "השהה" : "נגן"}
       >
         {loading ? (
-          <div className="w-3 h-3 border-2 border-bg border-r-transparent rounded-full animate-spin" />
+          <div className="w-3 h-3 border border-bg border-r-transparent rounded-full animate-spin" />
         ) : playing ? (
           <Pause className="w-4 h-4 fill-on-accent" />
         ) : (

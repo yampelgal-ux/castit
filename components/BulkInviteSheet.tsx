@@ -133,11 +133,11 @@ export function BulkInviteSheet({ open, onClose, talents, onSent }: Props) {
                       src={t.photo}
                       alt={t.name}
                       title={t.name}
-                      className="w-9 h-9 rounded-full border-2 border-bg-elevated object-cover"
+                      className="w-9 h-9 rounded-full border border-bg-elevated object-cover"
                     />
                   ))}
                   {talents.length > 8 && (
-                    <span className="w-9 h-9 rounded-full bg-bg border-2 border-bg-elevated grid place-items-center text-[0.6875rem] font-semibold text-text-muted">
+                    <span className="w-9 h-9 rounded-full bg-bg border border-bg-elevated grid place-items-center text-[0.6875rem] font-semibold text-text-muted">
                       +{talents.length - 8}
                     </span>
                   )}
@@ -161,8 +161,7 @@ export function BulkInviteSheet({ open, onClose, talents, onSent }: Props) {
                           )}
                         >
                           <div
-                            className="w-10 h-10 rounded-xl shrink-0"
-                            style={{ background: `linear-gradient(135deg, ${p.posterColor}, ${p.posterColor}66)` }}
+                            className="w-10 h-10 rounded-xl shrink-0 bg-bg-muted"
                           />
                           <div className="flex-1 min-w-0">
                             <div className="text-sm font-semibold truncate">{p.title}</div>
@@ -196,7 +195,7 @@ export function BulkInviteSheet({ open, onClose, talents, onSent }: Props) {
                         )}
 
                         {alreadyOnRole.size > 0 && (
-                          <div className="mt-3 p-2.5 rounded-xl bg-hi/20 border border-gold/30 flex items-start gap-2">
+                          <div className="mt-3 p-2.5 rounded-xl bg-hi/20 border border-transparent flex items-start gap-2">
                             <AlertCircle className="w-3.5 h-3.5 text-gold shrink-0 mt-0.5" />
                             <div className="text-[0.6875rem] text-text leading-relaxed flex-1">
                               {he

@@ -348,11 +348,11 @@ export default function SelfTapeStudioPage() {
               onDragLeave={() => setDragOver(false)}
               onDrop={(e) => { e.preventDefault(); setDragOver(false); const f = e.dataTransfer.files?.[0]; if (f) handleFile(f); }}
               className={cn(
-                "block rounded-xl border-2 border-dashed p-5 text-center cursor-pointer transition-colors",
+                "block rounded-xl border border-dashed p-5 text-center cursor-pointer transition-colors",
                 dragOver ? "border-border-strong bg-hi-soft" : "border-border-strong/40 bg-bg-elevated"
               )}
             >
-              <div className="w-14 h-14 mx-auto rounded-full bg-hi grid place-items-center border-2 border-border-strong">
+              <div className="w-14 h-14 mx-auto rounded-full bg-hi grid place-items-center border border-border-strong">
                 {reading ? <Loader2 className="w-6 h-6 animate-spin" /> : <Upload className="w-6 h-6" />}
               </div>
               <div className="font-display text-lg mt-3">{L("העלאת קובץ וידאו", "Upload a video file")}</div>
@@ -363,10 +363,10 @@ export default function SelfTapeStudioPage() {
               onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFile(f); e.target.value = ""; }} />
 
             <div className="grid grid-cols-2 gap-3">
-              <button onClick={() => openCamera()} className="h-24 rounded-xl border-2 border-border-strong bg-bg-elevated flex flex-col items-center justify-center gap-1.5 font-semibold">
+              <button onClick={() => openCamera()} className="h-24 rounded-xl border border-border-strong bg-bg-elevated flex flex-col items-center justify-center gap-1.5 font-semibold">
                 <Video className="w-6 h-6" aria-hidden /> {L("הקלטה כאן", "Record here")}
               </button>
-              <button onClick={() => phoneCamInputRef.current?.click()} className="h-24 rounded-xl border-2 border-border-strong bg-bg-elevated flex flex-col items-center justify-center gap-1.5 font-semibold">
+              <button onClick={() => phoneCamInputRef.current?.click()} className="h-24 rounded-xl border border-border-strong bg-bg-elevated flex flex-col items-center justify-center gap-1.5 font-semibold">
                 <Camera className="w-6 h-6" aria-hidden /> {t("rec.phoneCamShort")}
               </button>
             </div>
@@ -389,7 +389,7 @@ export default function SelfTapeStudioPage() {
         {/* ── Camera / recording ── */}
         {live && (
           <div className="space-y-3">
-            <div className="relative mx-auto w-full max-w-[360px] aspect-[3/4] max-h-[52dvh] rounded-xl overflow-hidden bg-black border-2 border-border-strong">
+            <div className="relative mx-auto w-full max-w-[360px] aspect-[3/4] max-h-[52dvh] rounded-xl overflow-hidden bg-black border border-border-strong">
               <video ref={videoRef} autoPlay muted playsInline className="w-full h-full object-cover"
                 style={{ transform: facing === "user" ? "scaleX(-1)" : undefined }} />
               {/* Framing guide */}
@@ -419,7 +419,7 @@ export default function SelfTapeStudioPage() {
 
             <div className="flex items-center justify-center gap-8">
               <button onClick={() => { stopStream(); setMode(takes.length ? "review" : "choose"); }} disabled={mode !== "camera"}
-                aria-label={L("סגירת המצלמה", "Close camera")} className="w-12 h-12 rounded-full border-2 border-border-strong grid place-items-center disabled:opacity-30">
+                aria-label={L("סגירת המצלמה", "Close camera")} className="w-12 h-12 rounded-full border border-border-strong grid place-items-center disabled:opacity-30">
                 <X className="w-5 h-5" />
               </button>
               {mode === "recording" ? (
@@ -434,7 +434,7 @@ export default function SelfTapeStudioPage() {
                 </button>
               )}
               <button onClick={flipCamera} disabled={mode !== "camera"} aria-label={L("החלפת מצלמה", "Switch camera")}
-                className="w-12 h-12 rounded-full border-2 border-border-strong grid place-items-center disabled:opacity-30">
+                className="w-12 h-12 rounded-full border border-border-strong grid place-items-center disabled:opacity-30">
                 <SwitchCamera className="w-5 h-5" />
               </button>
             </div>
@@ -447,7 +447,7 @@ export default function SelfTapeStudioPage() {
             <video key={take.url} ref={reviewRef} src={take.url} controls playsInline
               onTimeUpdate={(e) => { const v = e.currentTarget; if (trim && v.currentTime >= trim[1]) { v.pause(); v.currentTime = trim[0]; } }}
               onPlay={(e) => { const v = e.currentTarget; if (trim && (v.currentTime < trim[0] || v.currentTime >= trim[1])) v.currentTime = trim[0]; }}
-              className="mx-auto w-full max-w-[360px] max-h-[52dvh] rounded-xl bg-black border-2 border-border-strong" />
+              className="mx-auto w-full max-w-[360px] max-h-[52dvh] rounded-xl bg-black border border-border-strong" />
             {take.duration >= 3 && mode === "review" && (
               <TrimControls
                 duration={take.duration}
@@ -464,7 +464,7 @@ export default function SelfTapeStudioPage() {
               <div role="radiogroup" aria-label={L("בחירת טייק", "Choose a take")} className="flex gap-2 flex-wrap justify-center">
                 {takes.map((tk, i) => (
                   <button key={i} role="radio" aria-checked={selected === i} onClick={() => setSelected(i)}
-                    className={cn("h-10 px-3 rounded-full text-sm font-semibold border-2 inline-flex items-center gap-1.5",
+                    className={cn("h-10 px-3 rounded-full text-sm font-semibold border inline-flex items-center gap-1.5",
                       selected === i ? "bg-hi text-on-hi border-border-strong" : "border-border")}>
                     {tk.uploaded && <FileVideo className="w-3.5 h-3.5" aria-hidden />}
                     {tk.uploaded ? L("קובץ", "File") : L(`טייק ${i + 1}`, `Take ${i + 1}`)} · {formatTime(tk.duration)}
@@ -479,7 +479,7 @@ export default function SelfTapeStudioPage() {
             )}
             <div className="grid grid-cols-2 gap-3">
               <button onClick={() => setMode("choose")} disabled={mode === "sending"}
-                className="h-12 rounded-lg border-2 border-border-strong font-semibold flex items-center justify-center gap-2 disabled:opacity-50">
+                className="h-12 rounded-lg border border-border-strong font-semibold flex items-center justify-center gap-2 disabled:opacity-50">
                 <RotateCcw className="w-4 h-4" aria-hidden /> {t("rec.anotherTake")}
               </button>
               <button onClick={send} disabled={mode === "sending"}

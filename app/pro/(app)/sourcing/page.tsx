@@ -144,7 +144,7 @@ export default function SourcingPage() {
 
         {result && (
           <>
-            <div className="rounded-2xl bg-hi/20 border border-gold/30 p-3.5">
+            <div className="rounded-2xl bg-hi/20 border border-transparent p-3.5">
               <div className="flex items-center gap-2 mb-2">
                 <Sparkles className="w-3.5 h-3.5 text-gold" />
                 <span className="text-[0.6875rem] uppercase tracking-widest text-gold font-semibold">Aria's read</span>

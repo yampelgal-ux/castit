@@ -113,7 +113,7 @@ export default function TypecastPage() {
 
       {/* Mandatory ID notice */}
       <div className="px-6 pt-3">
-        <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-hi/20 border border-gold/20 text-[0.6875rem] text-gold">
+        <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-hi/20 border border-transparent text-[0.6875rem] text-gold">
           <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
           <span>{L("הטייפקאסט הוא תעודת הזהות שלך מול המלהקים. ככל שהוא מלא יותר, מופיעים ביותר חיפושים.", "Your typecast is your casting ID. The more you fill in, the more searches you show up in.")}</span>
         </div>
@@ -142,7 +142,7 @@ export default function TypecastPage() {
                     className="w-20 h-20 rounded-2xl object-cover border border-gold/30"
                   />
                 ) : (
-                  <div className="w-20 h-20 rounded-2xl bg-bg border-2 border-dashed border-border-strong grid place-items-center font-display text-2xl text-gold">
+                  <div className="w-20 h-20 rounded-2xl bg-bg border border-dashed border-border-strong grid place-items-center font-display text-2xl text-gold">
                     {initials}
                   </div>
                 )}

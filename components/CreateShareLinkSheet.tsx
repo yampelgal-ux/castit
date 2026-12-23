@@ -173,11 +173,11 @@ export function CreateShareLinkSheet({ open, onClose, talentIds }: Props) {
                       src={t.photo}
                       alt={t.name}
                       title={t.name}
-                      className="w-9 h-9 rounded-full border-2 border-bg-elevated object-cover"
+                      className="w-9 h-9 rounded-full border border-bg-elevated object-cover"
                     />
                   ))}
                   {previews.length > 8 && (
-                    <span className="w-9 h-9 rounded-full bg-bg border-2 border-bg-elevated grid place-items-center text-[0.6875rem] font-semibold text-text-muted">
+                    <span className="w-9 h-9 rounded-full bg-bg border border-bg-elevated grid place-items-center text-[0.6875rem] font-semibold text-text-muted">
                       +{previews.length - 8}
                     </span>
                   )}

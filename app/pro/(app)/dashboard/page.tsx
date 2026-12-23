@@ -122,23 +122,20 @@ export default function ProDashboardPage() {
           <Link
             href="/pro/inbox"
             className={cn(
-              "block rounded-2xl p-4 border relative overflow-hidden",
-              inboxCounts.urgent > 0
-                ? "bg-gradient-to-br from-danger/10 via-bg-elevated to-bg-elevated border-danger/40"
-                : "bg-gradient-to-br from-hi/40 via-bg-elevated to-bg-elevated border-gold/30"
+              "block rounded-2xl p-4 relative overflow-hidden sheet"
             )}
           >
             <div className="flex items-center gap-3">
               <div className={cn(
                 "w-11 h-11 rounded-xl grid place-items-center shrink-0",
-                inboxCounts.urgent > 0 ? "bg-danger/20 text-danger" : "bg-hi/45 text-gold"
+                inboxCounts.urgent > 0 ? "bg-danger/10 text-danger" : "bg-hi-soft text-text"
               )}>
                 {inboxCounts.urgent > 0 ? <AlertTriangle className="w-5 h-5" /> : <Inbox className="w-5 h-5" />}
               </div>
               <div className="flex-1 min-w-0">
                 <div className={cn(
-                  "text-[0.6875rem] uppercase tracking-widest font-semibold",
-                  inboxCounts.urgent > 0 ? "text-danger" : "text-gold"
+                  "text-xs font-medium",
+                  inboxCounts.urgent > 0 ? "text-danger" : "text-text-muted"
                 )}>
                   {t("pd.actionInbox")}
                 </div>
@@ -203,8 +200,8 @@ export default function ProDashboardPage() {
 
         {/* Your week */}
         {(week.tapes + week.decided + week.booked + week.invited) > 0 && (
-          <div className="rounded-2xl p-4 bg-gold text-on-accent">
-            <div className="text-[0.6875rem] uppercase tracking-widest font-semibold opacity-80">
+          <div className="rounded-2xl p-4 sheet">
+            <div className="text-xs font-medium text-text-muted">
               {dir === "rtl" ? "השבוע שלך" : "Your week"}
             </div>
             <div className="grid grid-cols-4 gap-2 mt-2 text-center">
@@ -323,7 +320,7 @@ function KPI({
 function QuickAction({ icon: Icon, label, tone, href }: { icon: any; label: string; tone: "gold" | "violet" | "plum" | "sage"; href: string }) {
   const color = {
     sage:   "bg-sage/15 text-sage border-sage/30",
-    gold:   "bg-hi/20 text-gold border-gold/30",
+    gold:   "bg-hi/20 text-gold border-transparent",
     violet: "bg-violet/15 text-violet border-violet/30",
     plum:   "bg-plum/15 text-plum-light border-plum-light/30",
   }[tone];
@@ -355,7 +352,7 @@ function PendingRow({ s, i, href }: { s: Submission; i: number; href: string }) 
           <div className="text-sm font-semibold truncate">{s.talentName}</div>
           <div className="text-[0.6875rem] text-text-muted">{ago(s.createdAt, lang === "he")}</div>
         </div>
-        <span className="text-[0.6875rem] px-2 py-0.5 rounded-full bg-hi/45 text-gold border border-gold/30 font-semibold uppercase tracking-wider">
+        <span className="text-[0.6875rem] px-2 py-0.5 rounded-full bg-hi/45 text-gold border border-transparent font-semibold uppercase tracking-wider">
           {t("pd.review")}
         </span>
       </Link>

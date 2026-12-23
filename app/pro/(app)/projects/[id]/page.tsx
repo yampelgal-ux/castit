@@ -62,23 +62,18 @@ export default function ProjectDetailPage() {
     <div className="min-h-dvh bg-bg pb-24" dir={dir}>
       <Header back title={project.title} />
 
-      <div
-        className="h-32 relative"
-        style={{ background: `linear-gradient(135deg, ${project.posterColor}cc, ${project.posterColor}33)` }}
-      >
-        <div className="absolute inset-0 flex flex-col justify-end p-5">
-          <div className="flex items-center gap-2">
-            <span className="text-[0.6875rem] uppercase tracking-widest text-white/80 font-semibold">
-              {[projectTypeLabel(project.type, lang), project.studio].filter(Boolean).join(" · ")}
+      <div className="px-5 pt-6 pb-1">
+        <div className="flex items-center gap-2">
+          <span className="text-[0.8125rem] text-text-muted font-medium">
+            {[projectTypeLabel(project.type, lang), project.studio].filter(Boolean).join(" · ")}
+          </span>
+          {project.mode === "quick" && (
+            <span className="inline-flex items-center gap-1 text-[0.6875rem] px-2 py-0.5 rounded-full bg-bg-muted text-text-muted font-semibold">
+              <Zap className="w-2.5 h-2.5" aria-hidden /> {L("ליהוק מהיר", "Quick Cast")}
             </span>
-            {project.mode === "quick" && (
-              <span className="inline-flex items-center gap-1 text-[0.6875rem] px-2 py-0.5 rounded-full bg-plum/40 text-white font-bold uppercase tracking-wider">
-                <Zap className="w-2.5 h-2.5" aria-hidden /> {L("ליהוק מהיר", "Quick Cast")}
-              </span>
-            )}
-          </div>
-          <h1 className="font-display text-3xl tracking-editorial text-white">{project.title}</h1>
+          )}
         </div>
+        <h1 className="font-display text-3xl tracking-editorial mt-0.5">{project.title}</h1>
       </div>
 
       <div className="px-5 pt-5 space-y-4">

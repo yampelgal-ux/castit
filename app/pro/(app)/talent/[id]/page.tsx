@@ -212,8 +212,7 @@ function HistoryRow({ entry, i }: { entry: Entry; i: number }) {
       >
         <div className="flex items-start gap-3">
           <div
-            className="w-9 h-9 rounded-lg shrink-0"
-            style={{ background: `linear-gradient(135deg, ${project.posterColor}, ${project.posterColor}66)` }}
+            className="w-9 h-9 rounded-lg shrink-0 bg-bg-muted"
           />
           <div className="flex-1 min-w-0">
             <div className="flex items-center justify-between gap-2">

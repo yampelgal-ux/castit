@@ -138,7 +138,7 @@ export default function ProCalendarPage() {
           />
         ) : (
           <>
-            <div className="rounded-2xl bg-hi/20 border border-gold/20 p-3 text-[0.6875rem] text-gold">
+            <div className="rounded-2xl bg-bg-elevated p-3 text-xs text-text-muted">
               <strong className="tnum">{upcoming}</strong> {L("קרובים", "upcoming")} · {events.length} {L("סה״כ", "total")}
             </div>
             <div className="space-y-4">
@@ -181,22 +181,25 @@ const localDay = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).pad
 function EventRow({ e, i }: { e: Event; i: number }) {
   const he = useT().lang === "he";
   const tone = {
-    deadline: { icon: Clock,         cls: "bg-hi/20 text-gold border-gold/30" },
-    shoot:    { icon: Film,          cls: "bg-violet/15 text-violet border-violet/30" },
-    callback: { icon: CheckCircle2,  cls: "bg-success/10 text-success border-success/30" },
-    booked:   { icon: CheckCircle2,  cls: "bg-success/15 text-success border-success/40" },
+    deadline: { icon: Clock,         dot: "bg-hi" },
+    shoot:    { icon: Film,          dot: "bg-text" },
+    callback: { icon: CheckCircle2,  dot: "bg-text" },
+    booked:   { icon: CheckCircle2,  dot: "bg-success" },
   }[e.kind];
   const Icon = tone.icon;
   return (
     <motion.div initial={{ opacity: 0, x: 6 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.03 }}>
-      <div className={cn("flex items-center rounded-xl border", tone.cls)}>
+      <div className="flex items-center rounded-xl sheet">
         <Link href={e.href} className="flex items-center gap-2.5 p-2.5 flex-1 min-w-0">
-          <Icon className="w-4 h-4 shrink-0" />
+          <span className="relative w-8 h-8 rounded-lg bg-bg-muted grid place-items-center shrink-0">
+            <Icon className="w-4 h-4 text-text-muted" strokeWidth={1.75} />
+            <span className={cn("absolute -top-0.5 -end-0.5 w-2 h-2 rounded-full ring-2 ring-bg-elevated", tone.dot)} aria-hidden />
+          </span>
           <div className="flex-1 min-w-0">
             <div className="text-sm font-semibold truncate">{e.title}</div>
-            <div className="text-[0.6875rem] opacity-80 truncate">{e.subtitle}</div>
+            <div className="text-xs text-text-muted truncate">{e.subtitle}</div>
           </div>
-          {e.urgent && <AlertTriangle className="w-3.5 h-3.5 shrink-0" />}
+          {e.urgent && <AlertTriangle className="w-3.5 h-3.5 shrink-0 text-danger" />}
         </Link>
         <button
           onClick={() => addToCalendar([{
@@ -204,7 +207,7 @@ function EventRow({ e, i }: { e: Event; i: number }) {
             start: e.kind === "callback" ? e.date.toISOString() : localDay(e.date),
           }], e.title)}
           aria-label={he ? "הוספה ליומן של הטלפון" : "Add to my phone's calendar"}
-          className="w-11 h-11 grid place-items-center shrink-0 opacity-80"
+          className="w-11 h-11 grid place-items-center shrink-0 text-text-muted"
         >
           <CalendarPlus className="w-4 h-4" />
         </button>

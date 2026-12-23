@@ -133,7 +133,7 @@ export default function AuditionDetailPage() {
                       <span className={cn(
                         "text-[0.6875rem] tnum font-semibold px-2 py-0.5 rounded-full border whitespace-nowrap",
                         m.score >= 85 ? "bg-success/15 text-success border-success/30"
-                          : m.score >= 65 ? "bg-hi/45 text-gold border-gold/30"
+                          : m.score >= 65 ? "bg-hi/45 text-gold border-transparent"
                           : "bg-bg text-text-muted border-border"
                       )}>{m.score}% match</span>
                     </div>

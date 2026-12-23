@@ -53,13 +53,13 @@ export function BottomNav() {
                 onClick={() => haptic("light")}
                 className={cn(
                   "flex flex-col items-center gap-0.5 flex-1 min-w-0 min-h-[48px] justify-center rounded-xl transition-colors relative",
-                  active ? "text-text" : "text-text-muted hover:text-text"
+                  active ? "text-text" : "text-text-subtle hover:text-text"
                 )}
               >
-                <div className={cn("relative grid place-items-center h-7 w-12 rounded-full transition-colors", active && "bg-hi text-on-hi")}>
+                <div className="relative grid place-items-center h-7 w-12">
                   <Icon
                     className={"w-5 h-5"}
-                    strokeWidth={active ? 2.4 : 2}
+                    strokeWidth={active ? 2.2 : 1.75}
                   />
                   {showBadge && unread > 0 && (
                     <span className="absolute -top-1 end-1.5 min-w-[1.125rem] h-[1.125rem] rounded-full bg-danger text-white text-[0.625rem] leading-none font-bold grid place-items-center px-0.5">
@@ -67,7 +67,7 @@ export function BottomNav() {
                     </span>
                   )}
                 </div>
-                <span className={cn("text-[0.6875rem] font-medium", active && "font-bold")}>
+                <span className={cn("text-[0.6875rem] font-medium", active && "font-semibold")}>
                   {label}
                 </span>
               </Link>

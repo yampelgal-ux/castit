@@ -76,7 +76,7 @@ export default function AgencyPage() {
 
 function Notice({ text }: { text: string }) {
   return (
-    <div role="status" className="flex gap-2 p-3 rounded-xl bg-hi/20 border border-gold/30 text-sm">
+    <div role="status" className="flex gap-2 p-3 rounded-xl bg-hi/20 border border-transparent text-sm">
       <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-gold" aria-hidden /> {text}
     </div>
   );
@@ -205,7 +205,7 @@ function SubmitTab({ actors, onDone, L }: { actors: RosterEntry[]; onDone: () =>
             <div className="flex gap-2">
               <input value={link} onChange={(e) => setLink(e.target.value)} dir="ltr" placeholder="castit.vercel.app/join/…"
                 className="flex-1 h-11 px-3 rounded-xl bg-bg border border-border text-sm outline-none focus:border-gold/60" />
-              <button onClick={openLink} className="h-11 px-4 rounded-xl border-2 border-border-strong text-sm font-semibold">{L("פתיחה", "Open")}</button>
+              <button onClick={openLink} className="h-11 px-4 rounded-xl border border-border-strong text-sm font-semibold">{L("פתיחה", "Open")}</button>
             </div>
             {linkErr && <p role="alert" className="text-xs text-terra">{linkErr}</p>}
           </div>

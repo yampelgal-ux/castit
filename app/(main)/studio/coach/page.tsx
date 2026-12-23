@@ -989,7 +989,7 @@ export default function CoachPage() {
                   className={cn(
                     "h-16 rounded-xl flex flex-col items-center justify-center gap-0.5 transition",
                     voiceProfile === v.key
-                      ? "bg-hi/45 border-2 border-gold"
+                      ? "bg-hi/45 border border-gold"
                       : "bg-bg-elevated border border-border"
                   )}
                 >
@@ -1158,7 +1158,7 @@ export default function CoachPage() {
                   ease: "easeInOut",
                 }}
                 className={cn(
-                  "relative w-[88px] h-[88px] rounded-full grid place-items-center border-2 transition-colors",
+                  "relative w-[88px] h-[88px] rounded-full grid place-items-center border transition-colors",
                   "bg-gradient-to-br from-hi/40 via-plum/15 to-gold/5",
                   speaking ? "border-gold" : listening ? "border-terra" : "border-border-strong"
                 )}

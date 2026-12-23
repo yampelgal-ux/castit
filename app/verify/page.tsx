@@ -65,7 +65,7 @@ export default function VerifyPage() {
             <motion.div
               animate={{ rotate: 360 }}
               transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
-              className="w-14 h-14 rounded-full border-2 border-gold border-t-transparent"
+              className="w-14 h-14 rounded-full border border-gold border-t-transparent"
             />
             <p className="mt-6 font-display text-xl">Reviewing your details</p>
             <p className="text-text-muted text-sm mt-1">Usually takes under a minute.</p>

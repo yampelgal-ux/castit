@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Assistant, Secular_One } from "next/font/google";
+import { Assistant } from "next/font/google";
 import "./globals.css";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { OnboardingTour } from "@/components/OnboardingTour";
@@ -22,12 +22,6 @@ const assistant = Assistant({
   display: "swap",
 });
 
-const secularOne = Secular_One({
-  subsets: ["hebrew", "latin"],
-  weight: "400",
-  variable: "--font-display",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "CastIt — Where talent meets opportunity",
@@ -77,7 +71,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FAF9F5",
+  themeColor: "#F5F5F7",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -85,7 +79,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="he" dir="rtl" suppressHydrationWarning className={`${assistant.variable} ${secularOne.variable}`}>
+    <html lang="he" dir="rtl" suppressHydrationWarning className={`${assistant.variable}`}>
       <body className="font-sans">
         {/* Set the saved language and direction before the first paint, so English users never see the layout flip. */}
         <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("castit_lang_v1")==="en"){var d=document.documentElement;d.lang="en";d.dir="ltr"}}catch(e){}` }} />

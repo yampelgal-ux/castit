@@ -17,7 +17,7 @@ type Sort = "attention" | "recent" | "az";
 
 const STAGE_ORDER: Stage[] = ["invited", "submitted", "callback", "hold", "avail_check", "offered", "booked"];
 const STAGE_BAR: Record<Stage, string> = {
-  invited: "bg-border-strong/25",
+  invited: "bg-border-strong",
   submitted: "bg-hi",
   callback: "bg-text",
   hold: "bg-plum",
@@ -99,10 +99,10 @@ export default function ProjectsPage() {
           <div className="flex-1 relative">
             <Search className="w-4 h-4 absolute top-1/2 -translate-y-1/2 start-3 text-text-muted" aria-hidden />
             <input id="proj-q" value={q} onChange={(e) => setQ(e.target.value)} placeholder={L("חיפוש לפי שם או הפקה", "Search by title or production")}
-              className="w-full h-11 ps-9 pe-3 rounded-lg bg-bg-elevated border border-border text-base" />
+              className="w-full h-11 ps-9 pe-3 rounded-xl bg-bg-muted text-base" />
           </div>
           <label htmlFor="proj-sort" className="sr-only">{L("מיון", "Sort")}</label>
-          <select id="proj-sort" value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="h-11 rounded-lg bg-bg-elevated border border-border px-2 text-sm">
+          <select id="proj-sort" value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="h-11 rounded-xl bg-bg-muted px-3 text-sm">
             <option value="attention">{L("דחוף קודם", "Urgent first")}</option>
             <option value="recent">{L("חדש קודם", "Newest")}</option>
             <option value="az">{L("א-ב", "A–Z")}</option>
@@ -112,7 +112,7 @@ export default function ProjectsPage() {
         <div role="radiogroup" aria-label={L("סינון", "Filter")} className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4">
           {filters.map((f) => (
             <button key={f.id} role="radio" aria-checked={filter === f.id} onClick={() => setFilter(f.id)}
-              className={cn("shrink-0 h-9 px-3 rounded-full border-2 text-sm font-semibold", filter === f.id ? "bg-hi text-on-hi border-border-strong" : "border-border")}>
+              className={cn("shrink-0 h-9 px-4 rounded-full text-sm font-medium transition-colors", filter === f.id ? "bg-text text-bg" : "bg-bg-elevated text-text")}>
               {f.label}
             </button>
           ))}
@@ -140,11 +140,14 @@ export default function ProjectsPage() {
 function SummaryTile({ value, label, href, hot }: { value: number; label: string; href?: string; hot?: boolean }) {
   const body = (
     <>
-      <div className="font-display text-3xl tnum leading-none">{value}</div>
-      <div className="text-xs font-semibold mt-1">{label}</div>
+      <div className="flex items-center gap-2">
+        <span className="font-display text-[1.75rem] tnum leading-none">{value}</span>
+        {hot && <span className="w-2 h-2 rounded-full bg-hi" aria-hidden />}
+      </div>
+      <div className="text-[0.8125rem] text-text-muted mt-1.5">{label}</div>
     </>
   );
-  const cls = cn("sheet rounded-xl p-3 block", hot && "bg-hi");
+  const cls = "sheet rounded-2xl p-4 block";
   return href ? <Link href={href} className={cls}>{body}</Link> : <div className={cls}>{body}</div>;
 }
 
@@ -158,16 +161,22 @@ function ProjectCard({ p, o, i, L, he, onChange }: {
   const due = o.nextDeadline ? new Date(o.nextDeadline) : null;
   const dueLabel = due ? due.toLocaleDateString(he ? "he-IL" : "en-US", { weekday: "short", day: "numeric", month: "short" }) : null;
 
+  const meta = [
+    o.callbacksThisWeek > 0 ? L(o.callbacksThisWeek === 1 ? "קולבק אחד השבוע" : `${o.callbacksThisWeek} קולבקים השבוע`, `${o.callbacksThisWeek} callbacks this week`) : "",
+    o.awaitingTalent > 0 ? L(`${o.awaitingTalent} מחכים לתשובה`, `${o.awaitingTalent} awaiting reply`) : "",
+    dueLabel ? L(`טייפים עד ${dueLabel}`, `Tapes due ${dueLabel}`) : "",
+  ].filter(Boolean);
+
   return (
-    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.03 }} className="sheet rounded-xl overflow-hidden">
-      <Link href={`/pro/projects/${p.id}`} className="block p-4 space-y-3">
-        <div className="flex items-start gap-3">
-          <span className="w-11 h-11 rounded-lg grid place-items-center shrink-0 text-white" style={{ background: p.posterColor }} aria-hidden>
-            <Icon className="w-5 h-5" />
+    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.03 }} className="sheet rounded-2xl overflow-hidden">
+      <Link href={`/pro/projects/${p.id}`} className="block p-4 space-y-3.5">
+        <div className="flex items-center gap-3">
+          <span className="w-11 h-11 rounded-xl grid place-items-center shrink-0 bg-bg-muted text-text-muted" aria-hidden>
+            <Icon className="w-5 h-5" strokeWidth={1.75} />
           </span>
           <div className="flex-1 min-w-0">
-            <h3 className="font-display text-lg leading-tight truncate">{p.title}</h3>
-            <p className="text-xs text-text-muted truncate">{[p.studio, projectTypeLabel(p.type, he ? "he" : "en"), p.mode === "quick" ? L("ליהוק מהיר", "Quick Cast") : ""].filter(Boolean).join(" · ")}</p>
+            <h3 className="font-display text-[1.0625rem] leading-tight truncate">{p.title}</h3>
+            <p className="text-[0.8125rem] text-text-muted truncate mt-0.5">{[p.studio, projectTypeLabel(p.type, he ? "he" : "en"), p.mode === "quick" ? L("ליהוק מהיר", "Quick Cast") : ""].filter(Boolean).join(" · ")}</p>
           </div>
           <StatusBadge status={p.status} L={L} />
         </div>
@@ -175,13 +184,13 @@ function ProjectCard({ p, o, i, L, he, onChange }: {
         {/* Pipeline bar: where every talent in this project currently stands */}
         {totalActive > 0 ? (
           <div>
-            <div className="flex h-2.5 rounded-full overflow-hidden border border-border-strong" role="img"
+            <div className="flex h-1.5 gap-0.5 rounded-full overflow-hidden" role="img"
               aria-label={active.map((st) => `${he ? STAGE_HE[st] : STAGE_META[st].label}: ${o.byStage[st]}`).join(", ")}>
-              {active.map((st) => <span key={st} className={STAGE_BAR[st]} style={{ width: `${(o.byStage[st] / totalActive) * 100}%` }} />)}
+              {active.map((st) => <span key={st} className={cn("rounded-full", STAGE_BAR[st])} style={{ width: `${(o.byStage[st] / totalActive) * 100}%` }} />)}
             </div>
-            <div className="flex flex-wrap gap-x-3 gap-y-1 mt-1.5 text-xs text-text-muted">
+            <div className="flex flex-wrap gap-x-3 gap-y-1 mt-2 text-xs text-text-muted">
               {active.map((st) => (
-                <span key={st} className="inline-flex items-center gap-1"><span className={cn("w-2 h-2 rounded-full border border-border-strong/40", STAGE_BAR[st])} />{he ? STAGE_HE[st] : STAGE_META[st].label} {o.byStage[st]}</span>
+                <span key={st} className="inline-flex items-center gap-1.5"><span className={cn("w-1.5 h-1.5 rounded-full", STAGE_BAR[st])} />{he ? STAGE_HE[st] : STAGE_META[st].label} {o.byStage[st]}</span>
               ))}
             </div>
           </div>
@@ -189,19 +198,18 @@ function ProjectCard({ p, o, i, L, he, onChange }: {
           <p className="text-xs text-text-muted">{L("עוד לא הוזמנו שחקנים.", "No talent invited yet.")}</p>
         )}
 
-        <div className="flex flex-wrap gap-2 text-xs font-semibold">
-          {o.toReview > 0 && <span className="px-2 py-1 rounded-md bg-hi text-on-hi">{L(`${o.toReview} לצפייה`, `${o.toReview} to review`)}</span>}
-          {o.callbacksThisWeek > 0 && <span className="px-2 py-1 rounded-md bg-text text-bg">{L(o.callbacksThisWeek === 1 ? "קולבק אחד השבוע" : `${o.callbacksThisWeek} קולבקים השבוע`, `${o.callbacksThisWeek} callbacks this week`)}</span>}
-          {o.awaitingTalent > 0 && <span className="px-2 py-1 rounded-md border border-border">{L(`${o.awaitingTalent} מחכים לתשובה`, `${o.awaitingTalent} awaiting reply`)}</span>}
-          {dueLabel && <span className="px-2 py-1 rounded-md border border-border inline-flex items-center gap-1"><Clock className="w-3 h-3" aria-hidden />{L(`טייפים עד ${dueLabel}`, `Tapes due ${dueLabel}`)}</span>}
-          <span className="px-2 py-1 rounded-md border border-border">{L(`${o.roles === 1 ? "תפקיד אחד" : `${o.roles} תפקידים`} · ${o.openRoles === 0 ? "הכל סגור" : o.openRoles === 1 ? "אחד פתוח" : `${o.openRoles} פתוחים`}`, `${o.roles} roles · ${o.openRoles} open`)}</span>
-        </div>
+        {(o.toReview > 0 || meta.length > 0) && (
+          <div className="flex items-center gap-2 text-[0.8125rem]">
+            {o.toReview > 0 && <span className="shrink-0 px-2 py-0.5 rounded-full bg-hi text-on-hi font-semibold">{L(`${o.toReview} לצפייה`, `${o.toReview} to review`)}</span>}
+            {meta.length > 0 && <span className="text-text-muted truncate inline-flex items-center gap-1">{dueLabel && meta.length === 1 && <Clock className="w-3 h-3 shrink-0" aria-hidden />}{meta.join(" · ")}</span>}
+          </div>
+        )}
       </Link>
-      <div className="flex border-t border-border text-sm font-semibold">
-        <Link href={`/pro/projects/${p.id}`} className="flex-1 h-11 grid place-items-center">{L("פתיחה", "Open")}</Link>
+      <div className="flex items-center justify-between border-t border-border mx-4 py-2.5 text-[0.8125rem]">
+        <span className="text-text-muted">{L(`${o.roles === 1 ? "תפקיד אחד" : `${o.roles} תפקידים`} · ${o.openRoles === 0 ? "הכל סגור" : o.openRoles === 1 ? "אחד פתוח" : `${o.openRoles} פתוחים`}`, `${o.roles} roles · ${o.openRoles} open`)}</span>
         <button
           onClick={() => { updateProject(p.id, { status: p.status === "closed" ? "casting" : "closed" }); onChange(); }}
-          className="flex-1 h-11 grid place-items-center border-s border-border text-text-muted">
+          className="min-h-9 px-1 text-text-muted font-medium hover:text-text">
           {p.status === "closed" ? L("פתיחה מחדש", "Reopen") : L("סגירת פרויקט", "Close project")}
         </button>
       </div>
@@ -211,12 +219,12 @@ function ProjectCard({ p, o, i, L, he, onChange }: {
 
 function StatusBadge({ status, L }: { status: Project["status"]; L: (h: string, e: string) => string }) {
   const map = {
-    casting:   { label: L("בליהוק", "Casting"),   cls: "bg-hi text-on-hi border-border-strong" },
-    callbacks: { label: L("קולבקים", "Callbacks"), cls: "bg-text text-bg border-border-strong" },
-    closed:    { label: L("סגור", "Closed"),     cls: "bg-bg-muted text-text-muted border-border" },
+    casting:   { label: L("בליהוק", "Casting"),   cls: "bg-bg-muted text-text" },
+    callbacks: { label: L("קולבקים", "Callbacks"), cls: "bg-text text-bg" },
+    closed:    { label: L("סגור", "Closed"),     cls: "bg-bg-muted text-text-muted" },
   };
   const s = map[status];
-  return <span className={cn("text-xs px-2 py-0.5 rounded-md border font-bold whitespace-nowrap", s.cls)}>{s.label}</span>;
+  return <span className={cn("text-xs px-2.5 py-1 rounded-full font-medium whitespace-nowrap", s.cls)}>{s.label}</span>;
 }
 
 function NewProjectSheet({ onClose, onCreated }: { onClose: () => void; onCreated: () => void }) {
@@ -327,7 +335,7 @@ function NewProjectSheet({ onClose, onCreated }: { onClose: () => void; onCreate
                   aria-label={`${L("צבע", "Color")} ${c}`}
                   aria-pressed={color === c}
                   className={cn(
-                    "w-9 h-9 rounded-full border-2 transition-transform",
+                    "w-9 h-9 rounded-full border transition-transform",
                     color === c ? "border-gold scale-110" : "border-transparent"
                   )}
                   style={{ background: c }}

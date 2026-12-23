@@ -73,7 +73,7 @@ export function MyHeadshots() {
         ))}
         {photos.length < MAX_HEADSHOTS && (
           <PhotoPicker onPick={add} cameraFacing="environment" title={L("הוספת תמונה", "Add a photo")}
-            className="aspect-[3/4] rounded-xl border-2 border-dashed border-border-strong grid place-items-center text-text-muted">
+            className="aspect-[3/4] rounded-xl border border-dashed border-border-strong grid place-items-center text-text-muted">
             <span className="flex flex-col items-center gap-1 text-xs font-semibold">
               <Plus className="w-6 h-6" aria-hidden /> {busy ? L("מעלה…", "Uploading…") : L("הוספת תמונה", "Add photo")}
             </span>

@@ -205,7 +205,7 @@ function Row({ t, score, selected, onToggle, delay }: { t: Talent; score: number
       )}
     >
       <div className={cn(
-        "w-5 h-5 rounded-md border-2 grid place-items-center shrink-0",
+        "w-5 h-5 rounded-md border grid place-items-center shrink-0",
         selected ? "bg-gold border-gold" : "border-border-strong"
       )}>
         {selected && <Check className="w-3 h-3 text-on-accent" strokeWidth={3} />}

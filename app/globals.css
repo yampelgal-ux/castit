@@ -7,40 +7,42 @@
    Every color in the app comes from here (see tailwind.config.ts).
    "gold" = primary accent, "wine" = secondary accent. */
 :root {
-  /* "Call Sheet": paper, ink and clapperboard yellow. */
-  --bg:            250 249 245;  /* paper */
+  /* "Clean": Apple-like neutral greys, white cards, black ink, and
+     clapperboard yellow kept for a few highlights only. */
+  --bg:            245 245 247;  /* grouped background */
   --bg-elevated:   255 255 255;  /* card */
-  --bg-muted:      239 237 230;  /* input / chip */
-  --bg-frame:      226 222 211;  /* desktop backdrop around the phone */
-  --border:        214 209 196;
-  --border-strong: 17 17 17;
-  --text:          17 17 17;     /* ink */
-  --text-muted:    82 79 72;
-  --text-subtle:   107 103 94;
-  /* Primary accent = ink. Solid fills are black with yellow text. */
-  --gold:          17 17 17;
+  --bg-muted:      237 237 240;  /* input / chip fill */
+  --bg-frame:      232 232 237;  /* desktop backdrop around the phone */
+  --border:        226 226 231;  /* hairline */
+  --border-strong: 199 199 204;  /* control outline */
+  --text:          29 29 31;     /* ink */
+  --text-muted:    99 99 104;
+  --text-subtle:   110 110 115;
+  /* Primary accent = ink. Solid fills are black with white text. */
+  --gold:          29 29 31;
   --gold-dark:     0 0 0;
-  --gold-light:    255 212 59;
+  --gold-light:    255 204 0;
   /* Highlight = clapperboard yellow */
-  --hi:            255 212 59;
-  --hi-soft:       255 243 196;
-  --wine:          196 43 28;
-  --wine-dark:     150 30 20;
-  --wine-light:    224 76 58;
-  --terra:         196 43 28;    /* danger / recording */
-  --terra-dark:    150 30 20;
-  --terra-light:   224 76 58;
-  --sage:          11 110 79;    /* success */
-  --sage-dark:     7 80 57;
-  --sage-light:    20 135 98;
-  --plum:          88 60 140;
-  --plum-dark:     62 40 104;
-  --plum-light:    98 68 156;
-  --violet:        42 82 230;
-  --violet-dark:   30 60 180;
-  --on-accent:     255 212 59;   /* yellow on black buttons */
-  --on-hi:         17 17 17;
-  --shadow:        17 17 17;
+  --hi:            255 204 0;
+  --hi-soft:       255 246 204;
+  --wine:          215 0 21;
+  --wine-dark:     170 0 16;
+  --wine-light:    255 69 58;
+  --terra:         215 0 21;     /* danger / recording */
+  --terra-dark:    170 0 16;
+  --terra-light:   255 69 58;
+  --sage:          36 138 61;    /* success */
+  --sage-dark:     25 110 48;
+  --sage-light:    52 199 89;
+  /* Former decorative hues, now greys so screens stay calm */
+  --plum:          99 99 104;
+  --plum-dark:     72 72 74;
+  --plum-light:    142 142 147;
+  --violet:        72 72 74;
+  --violet-dark:   44 44 46;
+  --on-accent:     255 255 255;  /* white on black buttons */
+  --on-hi:         29 29 31;
+  --shadow:        0 0 0;
   color-scheme: light;
 }
 
@@ -94,11 +96,7 @@ p, h1, h2, h3 { text-wrap: pretty; }
 }
 @media (min-width: 600px) {
   .device-frame {
-    background:
-      radial-gradient(ellipse 80% 60% at 30% 20%, rgb(var(--gold) / 0.07), transparent 60%),
-      radial-gradient(ellipse 60% 50% at 80% 80%, rgb(var(--wine) / 0.08), transparent 60%),
-      radial-gradient(ellipse 50% 40% at 50% 100%, rgb(var(--plum) / 0.06), transparent 60%),
-      rgb(var(--bg-frame));
+    background: rgb(var(--bg-frame));
     padding: 24px;
   }
   .device-screen {
@@ -107,11 +105,8 @@ p, h1, h2, h3 { text-wrap: pretty; }
     min-height: 720px;
     border-radius: 44px;
     overflow: hidden;
-    border: 8px solid rgb(var(--text));
-    box-shadow:
-      0 30px 80px -20px rgb(var(--shadow) / 0.7),
-      0 0 0 1px rgb(var(--gold) / 0.08),
-      inset 0 0 0 1px rgb(var(--text) / 0.03);
+    border: 10px solid #1d1d1f;
+    box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.35), 0 0 0 1px rgb(0 0 0 / 0.08);
   }
   .device-screen > * {
     height: 100%;
@@ -150,18 +145,14 @@ p, h1, h2, h3 { text-wrap: pretty; }
 
 /* Editorial display text */
 .font-display {
-  letter-spacing: -0.025em;
-  font-feature-settings: "ss01", "kern";
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  font-feature-settings: "kern";
 }
+html[lang="he"] .font-display { letter-spacing: -0.005em; }
 
-/* Accent text: ink with a yellow marker stroke behind it (Call Sheet) */
-.text-gold-gradient {
-  color: rgb(var(--text));
-  background: linear-gradient(transparent 58%, rgb(var(--hi)) 58%, rgb(var(--hi)) 92%, transparent 92%);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  padding-inline: 0.08em;
-}
+/* Accent text: plain ink (the yellow marker stroke was too loud) */
+.text-gold-gradient { color: rgb(var(--text)); }
 
 /* Wine drama gradient for emphasis */
 .text-wine-gradient {
@@ -378,11 +369,11 @@ html.native-app .device-screen nav.fixed { position: fixed !important; }
 html, body { overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; }
 
 /* ─── Call Sheet treatments ─── */
-/* Hard offset shadow for the cards that should feel like printed sheets */
+/* Card: white on the grey page, soft shadow, no outline */
 .sheet {
   background: rgb(var(--bg-elevated));
-  border: 2px solid rgb(var(--border-strong));
-  box-shadow: 4px 4px 0 rgb(var(--shadow));
+  border: 0;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 14px rgb(0 0 0 / 0.04);
 }
 /* Yellow/black clapper stripes */
 .clapper {
@@ -403,7 +394,8 @@ html[data-text-size="xlarge"] { font-size: 125%; }
 html.high-contrast {
   --text-muted:    34 34 34;
   --text-subtle:   52 52 52;
-  --border:        110 106 96;
+  --border:        110 110 115;
+  --border-strong: 29 29 31;
 }
 html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after {
   animation-duration: 0.01ms !important;

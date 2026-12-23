@@ -128,7 +128,7 @@ export default function ApprovePage() {
             <p className="text-sm text-text-muted mt-1">{session.roleName}</p>
           )}
           {session.greeting && (
-            <div className="mt-3 p-3 rounded-2xl bg-hi/20 border border-gold/30 text-xs leading-relaxed" dir="auto">
+            <div className="mt-3 p-3 rounded-2xl bg-hi/20 border border-transparent text-xs leading-relaxed" dir="auto">
               {session.greeting}
             </div>
           )}

@@ -50,7 +50,7 @@ export function ProjectAgenda({ projectId }: { projectId: string }) {
     <section aria-labelledby="pa-h" className="sheet rounded-xl p-3 space-y-2">
       <h2 id="pa-h" className="text-sm font-bold">{L("מה הלאה בפרויקט", "What's next in this project")}</h2>
       {items.slice(0, 6).map((it) => (
-        <Link key={it.id} href={it.href} className={`flex items-center gap-3 rounded-lg px-3 py-2 min-h-[48px] ${it.hot ? "bg-hi" : "bg-bg-muted"}`}>
+        <Link key={it.id} href={it.href} className={`flex items-center gap-3 rounded-lg px-3 py-2 min-h-[48px] ${it.hot ? "bg-hi-soft" : "bg-bg-muted"}`}>
           <it.icon className="w-4 h-4 shrink-0" aria-hidden />
           <span className="min-w-0">
             <span className="block text-sm font-semibold">{it.title}</span>
