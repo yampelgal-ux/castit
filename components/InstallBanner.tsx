@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Download, X } from "lucide-react";
 import { isStandalone, useInstallPrompt } from "@/components/InstallPrompt";
 import { useT } from "@/lib/i18n";
+import { DEMO_MODE } from "@/lib/cloud/config";
 
 const KEY = "castit_install_banner_dismissed";
 
@@ -18,7 +19,8 @@ export function InstallBanner() {
     let dismissed = false;
     try { dismissed = Date.now() - Number(localStorage.getItem(KEY) || 0) < 7 * 864e5; } catch {}
     const phone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-    setShow(phone && !isStandalone() && !dismissed);
+    // Not on the demo site: it is for presenting the app, not installing it.
+    setShow(phone && !isStandalone() && !dismissed && !DEMO_MODE);
   }, []);
 
   if (!show) return null;

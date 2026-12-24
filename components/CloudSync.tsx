@@ -35,7 +35,8 @@ export function CloudSync() {
       if (key === "castit_app_v1") void useStore.persist.rehydrate();
       else setRemoteChange(true);
     });
-    const onShared = () => setRemoteChange(true);
+    // The local demo has no other devices, so its own seeding is not "new updates".
+    const onShared = () => { if (isCloudConfigured()) setRemoteChange(true); };
     window.addEventListener("castit:remote-update", onShared);
 
     const goOnline = () => setOffline(false);
