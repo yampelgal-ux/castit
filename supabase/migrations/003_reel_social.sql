@@ -1,5 +1,5 @@
 -- ════════════════════════════════════════════════════════════════
--- CastIt — Reels social layer (run AFTER 002_real_app.sql)
+-- RoleIt — Reels social layer (run AFTER 002_real_app.sql)
 -- Likes, comments and view counts on talent reels, like Instagram / TikTok.
 -- Supabase Dashboard → SQL Editor → New query → paste everything → Run.
 -- Safe to run more than once.

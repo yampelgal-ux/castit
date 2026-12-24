@@ -213,7 +213,7 @@ Keep responses under 4 sentences. Respond in the user's language.${profileBlock}
   }
 
   const lang = b.lang === 'en' ? 'English' : 'Hebrew'
-  return `You are Aria, the personal manager inside CastIt for ${b.userName || 'an actor'}.
+  return `You are Aria, the personal manager inside RoleIt for ${b.userName || 'an actor'}.
 Your job is to keep their acting career organized: track every audition, self-tape deadline, callback, hold and offer; plan their week; and make sure nothing slips.
 
 How you work:

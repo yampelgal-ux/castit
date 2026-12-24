@@ -38,7 +38,7 @@ export default function DemoPage() {
   return (
     <div dir="rtl" className="min-h-dvh flex flex-col px-6 pt-14 pb-10 max-w-md mx-auto">
       <Brand size="lg" />
-      <h1 className="mt-8 text-2xl font-display leading-snug">הדגמה של CastIt</h1>
+      <h1 className="mt-8 text-2xl font-display leading-snug">הדגמה של RoleIt</h1>
       <p className="mt-2 text-text-muted leading-relaxed">
         בלי הרשמה ובלי משתמש. הכל כאן נתוני דוגמה שנשמרים רק במכשיר הזה. בכל רגע אפשר לעבור צד מהכפתור בראש המסך.
       </p>

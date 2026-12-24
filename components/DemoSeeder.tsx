@@ -94,7 +94,7 @@ export function DemoSeeder() {
                 <div className="w-9 h-9 rounded-xl bg-hi/45 grid place-items-center">
                   <Sparkles className="w-5 h-5 text-gold" />
                 </div>
-                <h2 className="font-display text-2xl">דמו חי של CastIt</h2>
+                <h2 className="font-display text-2xl">דמו חי של RoleIt</h2>
               </div>
               <p className="text-sm text-text-muted mb-4 leading-relaxed">
                 הפלטפורמה מאוכלסת בנתוני דמו ריאליסטיים כדי שתראה את כל הזרימות עובדות.

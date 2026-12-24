@@ -108,7 +108,7 @@ export default function SharePage() {
           )}
 
           <div className="flex items-center gap-2 mt-4 text-[0.6875rem] text-text-subtle">
-            <span className="font-display text-gold text-sm">Cast<span className="text-text">It</span></span>
+            <span className="font-display text-gold text-sm">Role<span className="text-text">It</span></span>
             <span>·</span>
             <span>{talents.length === 1 ? t("report.talent1") : t("report.talents", { n: talents.length })}</span>
             {createdDate && (<><span>·</span><span>{createdDate}</span></>)}
@@ -129,7 +129,7 @@ export default function SharePage() {
 
       {/* ── Footer ── */}
       <div className="max-w-[680px] mx-auto px-6 mt-12 pt-6 border-t border-border text-center">
-        <div className="font-display text-lg">Cast<span className="text-gold">It</span></div>
+        <div className="font-display text-lg">Role<span className="text-gold">It</span></div>
         <div className="text-[0.6875rem] text-text-subtle mt-1 uppercase tracking-[0.2em]">
           {t("report.curated")}
         </div>

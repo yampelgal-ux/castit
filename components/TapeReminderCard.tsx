@@ -30,8 +30,8 @@ export function TapeReminderCard({ role, project, subs, onChanged }: { role: Rol
     ? daysLeft! <= 0 ? L("היום", "today") : daysLeft === 1 ? L("מחר", "tomorrow") : deadline.toLocaleDateString(he ? "he-IL" : "en-US", { weekday: "long", day: "numeric", month: "long" })
     : null;
   const text = L(
-    `היי! תזכורת לגבי האודישן ל${role.name}${project?.title ? ` ב${project.title}` : ""}. ${when ? `הטייפ צריך להגיע עד ${when}. ` : ""}את ההוראות והסצנה אפשר למצוא באפליקציה CastIt, ושם גם מצלמים ושולחים: ${typeof window !== "undefined" ? window.location.origin : ""}/inbox`,
-    `Hi! A reminder about the audition for ${role.name}${project?.title ? ` in ${project.title}` : ""}. ${when ? `The tape is due ${when}. ` : ""}Sides and instructions are in CastIt, where you can record and send it: ${typeof window !== "undefined" ? window.location.origin : ""}/inbox`,
+    `היי! תזכורת לגבי האודישן ל${role.name}${project?.title ? ` ב${project.title}` : ""}. ${when ? `הטייפ צריך להגיע עד ${when}. ` : ""}את ההוראות והסצנה אפשר למצוא באפליקציה RoleIt, ושם גם מצלמים ושולחים: ${typeof window !== "undefined" ? window.location.origin : ""}/inbox`,
+    `Hi! A reminder about the audition for ${role.name}${project?.title ? ` in ${project.title}` : ""}. ${when ? `The tape is due ${when}. ` : ""}Sides and instructions are in RoleIt, where you can record and send it: ${typeof window !== "undefined" ? window.location.origin : ""}/inbox`,
   );
 
   function remindAll() {

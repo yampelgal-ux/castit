@@ -1,5 +1,5 @@
 -- ════════════════════════════════════════════════════════════════
--- CastIt — Supabase Database Schema
+-- RoleIt — Supabase Database Schema
 -- הרץ את כל הקוד הזה ב-Supabase SQL Editor (New Query → Paste → Run)
 -- ════════════════════════════════════════════════════════════════
 

@@ -1,6 +1,6 @@
 import type { CapacitorConfig } from "@capacitor/cli";
 
-// Native iOS / Android shell for CastIt.
+// Native iOS / Android shell for RoleIt.
 // The app is a full Next.js server app (API routes for Aria AI, dynamic pages),
 // so the native shell loads the live deployment instead of a static bundle.
 // Change CASTIT_APP_URL to point a build at staging or your own domain:
@@ -9,7 +9,7 @@ const APP_URL = process.env.CASTIT_APP_URL || "https://castit.vercel.app";
 
 const config: CapacitorConfig = {
   appId: "com.castit.app",
-  appName: "CastIt",
+  appName: "RoleIt",
   webDir: "native-shell", // offline fallback screen bundled inside the app
   backgroundColor: "#0F0C09",
   server: {

@@ -74,7 +74,7 @@ export async function getUsableAriaClient(): Promise<AriaClient | null> {
 }
 
 /**
- * Only signed-in CastIt users may use Aria (it costs money per call).
+ * Only signed-in RoleIt users may use Aria (it costs money per call).
  * Returns a 401 Response to send back, or null when the caller is allowed.
  */
 export async function ariaGuard(req: Request): Promise<Response | null> {

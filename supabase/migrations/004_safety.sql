@@ -1,5 +1,5 @@
 -- ════════════════════════════════════════════════════════════════
--- CastIt — Safety: block, report, delete account
+-- RoleIt — Safety: block, report, delete account
 -- Supabase Dashboard → SQL Editor → New query → paste everything → Run.
 -- Safe to run more than once.
 --

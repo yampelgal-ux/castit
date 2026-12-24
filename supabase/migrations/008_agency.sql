@@ -1,5 +1,5 @@
 -- ════════════════════════════════════════════════════════════════
--- CastIt — Agencies
+-- RoleIt — Agencies
 -- An approved pro account (an agent) keeps a roster of actors who agreed to
 -- be represented, and submits them to auditions (open calls / invite links)
 -- in one tap. The submission is owned by the casting director, the actor sees

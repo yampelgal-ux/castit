@@ -27,10 +27,10 @@ function fold(line: string) {
 }
 
 export function buildIcs(events: IcsEvent[]): string {
-  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//CastIt//HE", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//RoleIt//HE", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
   for (const e of events) {
     const allDay = e.start.length <= 10;
-    lines.push("BEGIN:VEVENT", `UID:${e.uid}@castit`, `DTSTAMP:${utc(new Date())}`);
+    lines.push("BEGIN:VEVENT", `UID:${e.uid}@roleit`, `DTSTAMP:${utc(new Date())}`);
     if (allDay) {
       const next = new Date(`${e.start.slice(0, 10)}T12:00:00Z`);
       next.setUTCDate(next.getUTCDate() + 1);
@@ -53,13 +53,13 @@ export function buildIcs(events: IcsEvent[]): string {
 }
 
 /** Hands the file to the phone: it opens in the calendar app. */
-export function addToCalendar(events: IcsEvent[], filename = "castit") {
+export function addToCalendar(events: IcsEvent[], filename = "roleit") {
   if (!events.length) return;
   const blob = new Blob([buildIcs(events)], { type: "text/calendar;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `${filename.replace(/[^\w\u0590-\u05FF -]/g, "").trim() || "castit"}.ics`;
+  a.download = `${filename.replace(/[^\w\u0590-\u05FF -]/g, "").trim() || "roleit"}.ics`;
   document.body.appendChild(a);
   a.click();
   a.remove();

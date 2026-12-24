@@ -92,7 +92,7 @@ export default function ProSignupPage() {
       <form onSubmit={submit} className="px-6 pt-4 space-y-5">
         <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
           <h2 className="font-display text-3xl leading-tight">
-            {L("ברוכים הבאים ל-", "Welcome to ")}<em className="text-gold-gradient not-italic">CastIt Pro</em>.
+            {L("ברוכים הבאים ל-", "Welcome to ")}<em className="text-gold-gradient not-italic">RoleIt Pro</em>.
           </h2>
           <p className="text-text-muted text-sm mt-1.5">{L("ספרו לנו איפה אתם מלהקים.", "Tell us where you cast from.")}</p>
         </motion.div>

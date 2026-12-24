@@ -1,5 +1,5 @@
 -- ════════════════════════════════════════════════════════════════
--- CastIt — Invite links for actors who aren't on CastIt yet
+-- RoleIt — Invite links for actors who aren't on RoleIt yet
 -- A casting director creates a link for a role and sends it on WhatsApp.
 -- The actor opens it, signs up, and lands straight in that audition.
 -- Run AFTER 005_trust.sql. Safe to run more than once.

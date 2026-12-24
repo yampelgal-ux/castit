@@ -3,7 +3,7 @@
 // ════════════════════════════════════════════════════════════════
 // Cloud sync engine
 // ────────────────────────────────────────────────────────────────
-// Every store in CastIt keeps a synchronous localStorage API (fast, works
+// Every store in RoleIt keeps a synchronous localStorage API (fast, works
 // offline). This module transparently mirrors those keys to Supabase
 // (`user_kv`) for the signed-in account:
 //   • write-through: any localStorage.setItem/removeItem on a synced key is

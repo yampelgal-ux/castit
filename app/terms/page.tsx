@@ -3,13 +3,13 @@ import { LegalPage, type LegalSection } from "@/components/LegalPage";
 
 const SECTIONS: LegalSection[] = [
   {
-    he: { title: "מה זה CastIt", body: [
-      "CastIt היא פלטפורמה שמחברת בין שחקנים, דוגמנים ואנשי מקצוע מתחום הליהוק. שחקנים מפרסמים פרופיל, תמונות וסרטונים, ומלהקים מחפשים, שומרים ומזמינים אותם לאודישנים.",
-      "CastIt לא מעסיקה את השחקנים ולא צד להסכמי עבודה ביניהם לבין מלהקים או מפיקים. כל הסכם כזה הוא בין הצדדים בלבד.",
+    he: { title: "מה זה RoleIt", body: [
+      "RoleIt היא פלטפורמה שמחברת בין שחקנים, דוגמנים ואנשי מקצוע מתחום הליהוק. שחקנים מפרסמים פרופיל, תמונות וסרטונים, ומלהקים מחפשים, שומרים ומזמינים אותם לאודישנים.",
+      "RoleIt לא מעסיקה את השחקנים ולא צד להסכמי עבודה ביניהם לבין מלהקים או מפיקים. כל הסכם כזה הוא בין הצדדים בלבד.",
     ] },
-    en: { title: "What CastIt is", body: [
-      "CastIt is a platform that connects actors, models and casting professionals. Talent publish a profile, photos and videos; casting professionals search, save and invite them to auditions.",
-      "CastIt does not employ talent and is not a party to any work agreement between talent and casting directors or producers. Any such agreement is between those parties only.",
+    en: { title: "What RoleIt is", body: [
+      "RoleIt is a platform that connects actors, models and casting professionals. Talent publish a profile, photos and videos; casting professionals search, save and invite them to auditions.",
+      "RoleIt does not employ talent and is not a party to any work agreement between talent and casting directors or producers. Any such agreement is between those parties only.",
     ] },
   },
   {
@@ -26,12 +26,12 @@ const SECTIONS: LegalSection[] = [
   },
   {
     he: { title: "התוכן שלך", body: [
-      "התמונות, הסרטונים והטקסטים שאת/ה מעלה נשארים שלך. בהעלאה את/ה נותן/ת ל-CastIt רשות להציג אותם בתוך השירות למשתמשים אחרים, למשל בפיד, בחיפוש ובקישורי שיתוף שמלהקים שולחים לבמאים.",
+      "התמונות, הסרטונים והטקסטים שאת/ה מעלה נשארים שלך. בהעלאה את/ה נותן/ת ל-RoleIt רשות להציג אותם בתוך השירות למשתמשים אחרים, למשל בפיד, בחיפוש ובקישורי שיתוף שמלהקים שולחים לבמאים.",
       "מעלים רק תוכן שיש לך זכות לפרסם. אם מופיעים בו אנשים נוספים, צריך את הסכמתם.",
       "כשמוחקים סרטון או את החשבון, התוכן יורד מהשירות. עותקים שמשתמשים אחרים כבר שמרו או שיתפו מחוץ לשירות אינם בשליטתנו.",
     ] },
     en: { title: "Your content", body: [
-      "Photos, videos and text you upload stay yours. By uploading you allow CastIt to show them inside the service to other users, for example in the feed, in search, and in share links casting directors send to directors.",
+      "Photos, videos and text you upload stay yours. By uploading you allow RoleIt to show them inside the service to other users, for example in the feed, in search, and in share links casting directors send to directors.",
       "Only upload content you have the right to publish. If other people appear in it, you need their consent.",
       "When you delete a video or your account, the content is removed from the service. Copies other users already saved or shared outside the service are beyond our control.",
     ] },
@@ -79,8 +79,8 @@ export default function TermsPage() {
     <LegalPage
       title={{ he: "תנאי שימוש", en: "Terms of use" }}
       intro={{
-        he: "ברוכים הבאים ל-CastIt. השימוש באפליקציה ובאתר כפוף לתנאים האלה. ההרשמה והשימוש מהווים הסכמה להם.",
-        en: "Welcome to CastIt. Using the app and website is subject to these terms. Signing up and using the service means you agree to them.",
+        he: "ברוכים הבאים ל-RoleIt. השימוש באפליקציה ובאתר כפוף לתנאים האלה. ההרשמה והשימוש מהווים הסכמה להם.",
+        en: "Welcome to RoleIt. Using the app and website is subject to these terms. Signing up and using the service means you agree to them.",
       }}
       sections={SECTIONS}
     />

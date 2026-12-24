@@ -155,7 +155,7 @@ export default function ApprovePage() {
 
       <div className="max-w-[640px] mx-auto px-5 mt-10 text-center">
         <div className="inline-flex items-center gap-1.5 text-[0.6875rem] text-text-subtle">
-          <Sparkles className="w-3 h-3" aria-hidden /> {L("נשלח דרך CastIt · ההצבעות מגיעות ישר למלהק/ת", "Sent with CastIt · votes go straight to the casting director")}
+          <Sparkles className="w-3 h-3" aria-hidden /> {L("נשלח דרך RoleIt · ההצבעות מגיעות ישר למלהק/ת", "Sent with RoleIt · votes go straight to the casting director")}
         </div>
       </div>
 

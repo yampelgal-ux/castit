@@ -24,7 +24,7 @@ const SLIDES: Slide[] = [
   {
     id: "cover",
     eyebrow: "כישרון פוגש הזדמנות",
-    title: "CastIt",
+    title: "RoleIt",
     body: "שחקנים, מלהקים וסוכנויות בתהליך אחד, מההזמנה הראשונה ועד החתימה.",
     tone: "gold",
     visual: (
@@ -40,7 +40,7 @@ const SLIDES: Slide[] = [
     id: "problem",
     eyebrow: "השוק",
     title: "ליהוק שמנוהל בוואטסאפ",
-    body: "הליהוק מתפזר בין מיילים, גיליונות ושיחות, וטייפים הולכים לאיבוד. ב-CastIt כל התהליך במקום אחד.",
+    body: "הליהוק מתפזר בין מיילים, גיליונות ושיחות, וטייפים הולכים לאיבוד. ב-RoleIt כל התהליך במקום אחד.",
     tone: "plum",
     visual: (
       <div className="grid grid-cols-3 gap-3 max-w-md mx-auto">

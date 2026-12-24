@@ -3,8 +3,8 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "CastIt — Where talent meets opportunity",
-    short_name: "CastIt",
+    name: "RoleIt — Where talent meets opportunity",
+    short_name: "RoleIt",
     description:
       "The casting platform for actors, casting directors and talent agencies.",
     start_url: "/welcome?source=pwa",

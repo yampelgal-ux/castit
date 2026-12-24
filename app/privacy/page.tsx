@@ -18,13 +18,13 @@ const SECTIONS: LegalSection[] = [
   },
   {
     he: { title: "מי רואה מה", body: [
-      "הפרופיל, התמונות והסרטונים של שחקנים גלויים לכל משתמשי CastIt, כי זו מטרת השירות: שמלהקים ימצאו אותך.",
+      "הפרופיל, התמונות והסרטונים של שחקנים גלויים לכל משתמשי RoleIt, כי זו מטרת השירות: שמלהקים ימצאו אותך.",
       "טייפים שהוגשו לאודישן גלויים למלהק שהזמין אותם, ולמי שהוא שולח אליו קישור שיתוף (למשל במאי או מפיק).",
       "הודעות גלויות רק למשתתפי השיחה. כתובת המייל לא מוצגת למשתמשים אחרים.",
       "קבצי מדיה נשמרים בכתובות ארוכות ואקראיות. מי שמקבל את הקישור יכול לצפות בקובץ, לכן אל תשתפו קישורים פרטיים ברבים.",
     ] },
     en: { title: "Who sees what", body: [
-      "Talent profiles, photos and videos are visible to all CastIt users, because that's the point of the service: helping casting directors find you.",
+      "Talent profiles, photos and videos are visible to all RoleIt users, because that's the point of the service: helping casting directors find you.",
       "Audition tapes are visible to the casting director who invited them, and to whoever they send a share link to (for example a director or producer).",
       "Messages are visible only to the people in the conversation. Your email address is not shown to other users.",
       "Media files are stored at long random addresses. Anyone with the link can view the file, so don't post private links publicly.",
@@ -79,8 +79,8 @@ export default function PrivacyPage() {
     <LegalPage
       title={{ he: "מדיניות פרטיות", en: "Privacy policy" }}
       intro={{
-        he: "המדיניות הזו מסבירה איזה מידע CastIt שומרת, מי רואה אותו, ומה אפשר לעשות איתו. כתבנו אותה בשפה פשוטה.",
-        en: "This policy explains what information CastIt keeps, who sees it, and what you can do about it. We wrote it in plain language.",
+        he: "המדיניות הזו מסבירה איזה מידע RoleIt שומרת, מי רואה אותו, ומה אפשר לעשות איתו. כתבנו אותה בשפה פשוטה.",
+        en: "This policy explains what information RoleIt keeps, who sees it, and what you can do about it. We wrote it in plain language.",
       }}
       sections={SECTIONS}
     />

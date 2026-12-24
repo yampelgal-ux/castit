@@ -1,12 +1,12 @@
 @echo off
 chcp 65001 >nul
-title CastIt Dev Server
+title RoleIt Dev Server
 color 0E
 cd /d "%~dp0"
 
 echo.
 echo  ============================================
-echo                CastIt - Starting...
+echo                RoleIt - Starting...
 echo  ============================================
 echo.
 

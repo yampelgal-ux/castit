@@ -92,7 +92,7 @@ export default function OnboardingPage() {
                   {t("ob.step", { n: 1 })}
                 </div>
                 <h1 className="font-display text-3xl tracking-editorial leading-[1.05]">
-                  {t("ob.role.title")} <em className="text-gold-gradient not-italic">CastIt</em>?
+                  {t("ob.role.title")} <em className="text-gold-gradient not-italic">RoleIt</em>?
                 </h1>
                 <p className="text-text-muted text-sm mt-2 mb-8">{t("ob.role.sub")}</p>
 

@@ -359,7 +359,7 @@ function RemindersSection({ L }: { L: LFn }) {
         hint={perm === "denied" || push === "denied"
           ? L("ההתראות חסומות בדפדפן. אפשר לאשר אותן בהגדרות האתר.", "Blocked in the browser. Allow them in site settings.")
           : push === "needs-install"
-            ? L("באייפון צריך קודם להוסיף את CastIt למסך הבית (שיתוף ← הוספה למסך הבית), ולהפעיל מתוך האפליקציה.", "On iPhone, first add CastIt to the home screen (Share → Add to Home Screen), then turn this on from there.")
+            ? L("באייפון צריך קודם להוסיף את RoleIt למסך הבית (שיתוף ← הוספה למסך הבית), ולהפעיל מתוך האפליקציה.", "On iPhone, first add RoleIt to the home screen (Share → Add to Home Screen), then turn this on from there.")
             : perm === "unsupported" ? L("המכשיר הזה לא תומך בהתראות.", "This device doesn't support notifications.")
             : push === "on" || push === "off" ? L("הודעות חדשות, הזמנות לאודישן, טייפים ותשובות, גם כשהאפליקציה סגורה.", "New messages, audition invites, tapes and answers, even when the app is closed.") : undefined}
       >
@@ -421,7 +421,7 @@ function AccountSection({ L }: { L: LFn }) {
       <div className="p-4">
         {install.canInstall ? (
           <button onClick={install.prompt} className="w-full h-12 rounded-lg border border-border-strong font-semibold flex items-center justify-center gap-2">
-            <Smartphone className="w-4 h-4" aria-hidden /> {L("התקנת CastIt כאפליקציה", "Install CastIt as an app")}
+            <Smartphone className="w-4 h-4" aria-hidden /> {L("התקנת RoleIt כאפליקציה", "Install RoleIt as an app")}
           </button>
         ) : (
           <Link href="/install" className="w-full h-12 rounded-lg border border-border-strong font-semibold flex items-center justify-center gap-2">

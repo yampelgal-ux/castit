@@ -47,7 +47,7 @@ export function OpenCallView({ code, board = false }: { code: string; board?: bo
         <div className="mt-16 text-center">
           <AlertCircle className="w-10 h-10 mx-auto text-text-subtle" aria-hidden />
           <p className="mt-3 text-sm text-text-muted">{L("ההזמנה הזאת כבר לא פעילה. אפשר לבקש קישור חדש ממי ששלח אותה.", "This invite isn't active anymore. Ask whoever sent it for a new link.")}</p>
-          <Link href="/welcome" className="inline-block mt-6 text-sm underline">{L("מה זה CastIt?", "What's CastIt?")}</Link>
+          <Link href="/welcome" className="inline-block mt-6 text-sm underline">{L("מה זה RoleIt?", "What's RoleIt?")}</Link>
         </div>
       ) : (
         <div className={board ? "mt-2" : "mt-8 max-w-md mx-auto"}>

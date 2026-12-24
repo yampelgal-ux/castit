@@ -133,7 +133,7 @@ const DICT: Record<string, Entry> = {
   "ob.photo.change":   { en: "Change photo", he: "החלפת תמונה" },
   "ob.photo.add":      { en: "Add a profile photo", he: "הוספת תמונת פרופיל" },
   "ob.photo.later":    { en: "You can skip this and add a photo later from your profile settings.", he: "אפשר לדלג ולהוסיף תמונה מאוחר יותר מהגדרות הפרופיל." },
-  "ob.enter":          { en: "Enter CastIt", he: "כניסה ל-CastIt" },
+  "ob.enter":          { en: "Enter RoleIt", he: "כניסה ל-RoleIt" },
   "ob.skipNow":        { en: "Skip for now", he: "לדלג בינתיים" },
 
   // PhotoPicker (shared — appears on onboarding, typecast, etc.)
@@ -336,7 +336,7 @@ const DICT: Record<string, Entry> = {
   "report.note":       { en: "Casting director's note", he: "הערת המלהק/ת" },
   "report.reels":      { en: "Audition reels", he: "רילי אודישן" },
   "report.noReels":    { en: "No reels yet.", he: "אין רילים עדיין." },
-  "report.curated":    { en: "Curated on CastIt", he: "נאסף ב-CastIt" },
+  "report.curated":    { en: "Curated on RoleIt", he: "נאסף ב-RoleIt" },
   "report.presented":  { en: "Presented by", he: "מוצג על ידי" },
 
   // Pro search

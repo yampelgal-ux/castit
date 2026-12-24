@@ -25,11 +25,11 @@ const clip = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1) + "…"
 /** Preview for an invite / open audition link. */
 export async function inviteMetadata(code: string): Promise<Metadata> {
   const d = await rest<any>("rpc/get_public_link", { method: "POST", body: JSON.stringify({ p_slug: code }) });
-  if (!d || d.code !== code || !d.role?.name) return { title: "הזמנה לאודישן · CastIt" };
+  if (!d || d.code !== code || !d.role?.name) return { title: "הזמנה לאודישן · RoleIt" };
   const title = `אודישן: ${d.role.name}${d.project?.title ? ` · ${d.project.title}` : ""}`;
   const by = d.studio || d.proName;
-  const description = clip([by ? `מאת ${by}.` : "", d.role.description || d.message || "הגשת סלף-טייפ דרך CastIt."].filter(Boolean).join(" "), 180);
-  return { title, description, openGraph: { title, description, siteName: "CastIt", type: "website" }, twitter: { card: "summary_large_image", title, description } };
+  const description = clip([by ? `מאת ${by}.` : "", d.role.description || d.message || "הגשת סלף-טייפ דרך RoleIt."].filter(Boolean).join(" "), 180);
+  return { title, description, openGraph: { title, description, siteName: "RoleIt", type: "website" }, twitter: { card: "summary_large_image", title, description } };
 }
 
 /** Preview for a public actor profile. Only cards the actor published (minors without consent have none). */
@@ -42,12 +42,12 @@ export async function profileMetadata(username: string): Promise<Metadata> {
   const card = p?.talent_card;
   if (!p || !card) return {};
   const name = p.name || `@${username}`;
-  const title = `${name} · CastIt`;
-  const description = clip(card.bio || "פרופיל שחקן/ית ב-CastIt: תמונות, סרטונים ומאפיינים.", 180);
+  const title = `${name} · RoleIt`;
+  const description = clip(card.bio || "פרופיל שחקן/ית ב-RoleIt: תמונות, סרטונים ומאפיינים.", 180);
   const photo = typeof card.photo === "string" && card.photo.startsWith("https://") ? card.photo : undefined;
   return {
     title, description,
-    openGraph: { title, description, siteName: "CastIt", type: "profile", ...(photo ? { images: [{ url: photo, alt: name }] } : {}) },
+    openGraph: { title, description, siteName: "RoleIt", type: "profile", ...(photo ? { images: [{ url: photo, alt: name }] } : {}) },
     twitter: { card: photo ? "summary_large_image" : "summary", title, description },
   };
 }
