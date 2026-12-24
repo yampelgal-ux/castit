@@ -1,6 +1,6 @@
 "use client";
 // fetch() for /api/aria/*: attaches the signed-in user's session so the server
-// knows the call comes from a real CastIt account.
+// knows the call comes from a real RoleIt account.
 import { supabase } from "@/lib/supabase";
 import { isCloudConfigured } from "@/lib/cloud/config";
 

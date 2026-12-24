@@ -61,8 +61,8 @@ export default function GuardianPage() {
 
           <div className="mt-6 space-y-3 text-sm leading-relaxed">
             <p>{L(
-              "CastIt היא אפליקציה שבה שחקנים מעלים פרופיל, תמונות וסרטונים, ואנשי ליהוק מחפשים אותם ומזמינים אותם לאודישנים.",
-              "CastIt is an app where actors post a profile, photos and videos, and casting professionals find them and invite them to auditions."
+              "RoleIt היא אפליקציה שבה שחקנים מעלים פרופיל, תמונות וסרטונים, ואנשי ליהוק מחפשים אותם ומזמינים אותם לאודישנים.",
+              "RoleIt is an app where actors post a profile, photos and videos, and casting professionals find them and invite them to auditions."
             )}</p>
             <p>{L(
               `בגלל ש${child} מתחת לגיל 18, הפרופיל מוסתר ממלהקים עד שהורה או אפוטרופוס מאשרים. אחרי האישור, מלהקים מאומתים יוכלו לראות את הפרופיל, לשלוח הודעות ולהזמין לאודישנים.`,
@@ -92,7 +92,7 @@ export default function GuardianPage() {
                 className="w-full h-12 px-4 rounded-2xl bg-bg-elevated border border-border outline-none focus:border-gold" />
               <label className="flex items-start gap-3 text-sm">
                 <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="w-5 h-5 mt-0.5 shrink-0" />
-                <span>{L(`אני ההורה או האפוטרופוס של ${child}, קראתי את ההסבר ואני מאשר/ת את השימוש ב-CastIt.`, `I'm ${child}'s parent or guardian, I read the above and I approve using CastIt.`)}</span>
+                <span>{L(`אני ההורה או האפוטרופוס של ${child}, קראתי את ההסבר ואני מאשר/ת את השימוש ב-RoleIt.`, `I'm ${child}'s parent or guardian, I read the above and I approve using RoleIt.`)}</span>
               </label>
               <button onClick={() => decide(true)} disabled={busy || !agree || parent.trim().length < 2}
                 className="w-full h-12 rounded-full bg-gold text-on-accent font-semibold flex items-center justify-center gap-2 disabled:opacity-40">

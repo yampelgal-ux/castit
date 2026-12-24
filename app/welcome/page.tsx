@@ -124,7 +124,7 @@ export default function WelcomePage() {
               href="/pro"
               className="block text-center text-[0.6875rem] text-text-subtle leading-relaxed hover:text-text-muted"
             >
-              {t("welcome.proLine1")} · <span className="text-gold font-semibold">CastIt Pro <ArrowRight className="w-3 h-3 inline" aria-hidden /></span>
+              {t("welcome.proLine1")} · <span className="text-gold font-semibold">RoleIt Pro <ArrowRight className="w-3 h-3 inline" aria-hidden /></span>
             </Link>
           </motion.div>
 

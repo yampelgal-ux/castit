@@ -108,7 +108,7 @@ export default function AvatarPage() {
           onClick={finish}
           className="w-full h-14 rounded-2xl bg-gold text-on-accent font-semibold hover:bg-gold-dark flex items-center justify-center gap-2"
         >
-          Enter CastIt <ArrowRight className="w-4 h-4" />
+          Enter RoleIt <ArrowRight className="w-4 h-4" />
         </button>
       </div>
     </div>

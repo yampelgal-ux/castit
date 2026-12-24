@@ -18,7 +18,7 @@ const nextConfig = {
       {
         // Basic hardening for every page: no framing (clickjacking), no MIME
         // sniffing, no full URLs leaked to other sites. Camera and mic stay
-        // available to CastIt itself for self-tapes.
+        // available to RoleIt itself for self-tapes.
         source: "/:path*",
         headers: [
           { key: "X-Frame-Options", value: "DENY" },

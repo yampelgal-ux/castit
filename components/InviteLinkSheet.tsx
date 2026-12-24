@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * A link for one role that the casting director sends on WhatsApp to actors not
- * on CastIt yet. The same link can also be listed on the open auditions board.
+ * on RoleIt yet. The same link can also be listed on the open auditions board.
  */
 export function InviteLinkSheet({ role, project, mode = "whatsapp", onClose }: {
   role: Role; project: Project | null; mode?: "whatsapp" | "board"; onClose: () => void;
@@ -123,8 +123,8 @@ export function InviteLinkSheet({ role, project, mode = "whatsapp", onClose }: {
         <p className="text-sm text-text-muted leading-relaxed">
           {mode === "board" ? L("התפקיד יופיע לכל השחקנים באפליקציה בלוח האודישנים הפתוחים. מי שמגיש/ה נכנס/ת לרשימה של התפקיד ושולח/ת טייפ, כמו בהזמנה רגילה.",
              "The role shows to every actor on the app, on the open auditions board. Whoever applies joins this role's list and sends a tape, like a regular invite.") :
-          L("לשחקנים שעוד לא ב-CastIt. הם פותחים את הקישור, נרשמים, וההזמנה לתפקיד מחכה להם באפליקציה. כל מי שמצטרף מופיע כאן ברשימה.",
-             "For actors who aren't on CastIt yet. They open the link, sign up, and the invite for this role is waiting in the app. Everyone who joins shows up in this list.")}
+          L("לשחקנים שעוד לא ב-RoleIt. הם פותחים את הקישור, נרשמים, וההזמנה לתפקיד מחכה להם באפליקציה. כל מי שמצטרף מופיע כאן ברשימה.",
+             "For actors who aren't on RoleIt yet. They open the link, sign up, and the invite for this role is waiting in the app. Everyone who joins shows up in this list.")}
         </p>
 
         {!isCloudConfigured() ? (

@@ -141,7 +141,7 @@ function AddActor({ existing, studio, onAdded, L }: { existing: Set<string>; stu
       </label>
       {err && <p role="alert" className="text-xs text-terra">{err}</p>}
       {q.trim().length >= 2 && hits.length === 0 && (
-        <p className="text-xs text-text-muted">{L("לא נמצאו שחקנים. השחקן/ית צריכ/ה חשבון ב-CastIt.", "No actors found. They need a CastIt account.")}</p>
+        <p className="text-xs text-text-muted">{L("לא נמצאו שחקנים. השחקן/ית צריכ/ה חשבון ב-RoleIt.", "No actors found. They need a RoleIt account.")}</p>
       )}
       {hits.map((t) => (
         <button key={t.id} disabled={!!busy}

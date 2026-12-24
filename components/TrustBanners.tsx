@@ -21,11 +21,11 @@ export function GuardianBanner() {
     const url = await guardianLink(birthYear);
     if (!url) { setState("failed"); return; }
     const text = L(
-      `היי, נרשמתי ל-CastIt, אפליקציה לאודישנים. בגלל שאני מתחת לגיל 18 צריך את האישור שלך כדי שמלהקים יוכלו לראות את הפרופיל שלי: ${url}`,
-      `Hi, I signed up to CastIt, an audition app. Since I'm under 18, I need your approval before casting directors can see my profile: ${url}`
+      `היי, נרשמתי ל-RoleIt, אפליקציה לאודישנים. בגלל שאני מתחת לגיל 18 צריך את האישור שלך כדי שמלהקים יוכלו לראות את הפרופיל שלי: ${url}`,
+      `Hi, I signed up to RoleIt, an audition app. Since I'm under 18, I need your approval before casting directors can see my profile: ${url}`
     );
     try {
-      if (navigator.share) { await navigator.share({ title: "CastIt", text }); setState("idle"); return; }
+      if (navigator.share) { await navigator.share({ title: "RoleIt", text }); setState("idle"); return; }
     } catch { setState("idle"); return; }
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
     try { await navigator.clipboard.writeText(url); } catch {}

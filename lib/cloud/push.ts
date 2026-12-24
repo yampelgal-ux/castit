@@ -3,7 +3,7 @@
 // Phone notifications (Supabase migration 007 + /api/push). Each phone that
 // turns them on stores its push address; events then ask the server to notify
 // the other person. Works on Android and desktop browsers, and on iPhone once
-// CastIt is added to the home screen.
+// RoleIt is added to the home screen.
 
 import { supabase } from "@/lib/supabase";
 import { useLangStore } from "@/lib/i18n";

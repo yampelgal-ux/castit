@@ -1,5 +1,5 @@
 -- ════════════════════════════════════════════════════════════════
--- CastIt — "Real app" migration (run AFTER supabase-schema.sql)
+-- RoleIt — "Real app" migration (run AFTER supabase-schema.sql)
 -- Supabase Dashboard → SQL Editor → New query → paste everything → Run.
 -- Safe to run more than once.
 --

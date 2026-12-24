@@ -39,8 +39,8 @@ export default function ProLandingPage() {
               )}
             </h1>
             <p className="mt-4 text-text-muted text-[0.9375rem] leading-relaxed max-w-sm">
-              {L("CastIt Pro נותן למלהקים, במאים וסוכנים חיפוש מדויק בין פרופילים של שחקנים, ניהול אודישנים מקצה לקצה, וקו ישיר לשחקנים.",
-                "CastIt Pro gives directors, agents and casting professionals a precision search across talent profiles, end-to-end audition management, and a direct line to talent.")}
+              {L("RoleIt Pro נותן למלהקים, במאים וסוכנים חיפוש מדויק בין פרופילים של שחקנים, ניהול אודישנים מקצה לקצה, וקו ישיר לשחקנים.",
+                "RoleIt Pro gives directors, agents and casting professionals a precision search across talent profiles, end-to-end audition management, and a direct line to talent.")}
             </p>
           </motion.div>
 

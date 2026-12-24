@@ -1,4 +1,4 @@
-/** CastIt app mark: a yellow video camera with a white lens and a REC dot on black. */
+/** RoleIt app mark: a yellow video camera with a white lens and a REC dot on black. */
 export function LogoMark({ size = 32, className }: { size?: number; className?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 512 512" className={className} aria-hidden="true">

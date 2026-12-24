@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-        <string>CastIt</string>
+        <string>RoleIt</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -46,10 +46,10 @@
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>CastIt uses the camera to record self-tapes and auditions.</string>
+	<string>RoleIt uses the camera to record self-tapes and auditions.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>CastIt uses the microphone to record self-tapes and practice scenes with Aria.</string>
+	<string>RoleIt uses the microphone to record self-tapes and practice scenes with Aria.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>CastIt lets you pick headshots and existing tapes from your library.</string>
+	<string>RoleIt lets you pick headshots and existing tapes from your library.</string>
 </dict>
 </plist>

@@ -1,12 +1,12 @@
 @echo off
 chcp 65001 >nul
-title CastIt - Dev Server
+title RoleIt - Dev Server
 color 0E
 
 echo.
 echo  ╔════════════════════════════════════════╗
 echo  ║                                        ║
-echo  ║       🎬  CastIt — מפעיל שרת...      ║
+echo  ║       🎬  RoleIt — מפעיל שרת...      ║
 echo  ║                                        ║
 echo  ╚════════════════════════════════════════╝
 echo.

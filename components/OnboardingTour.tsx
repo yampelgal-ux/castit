@@ -21,7 +21,7 @@ type Step = {
 const TALENT_STEPS: Step[] = [
   {
     icon: Sparkles, tone: "gold",
-    title: ["ברוכים הבאים ל-CastIt", "Welcome to CastIt"],
+    title: ["ברוכים הבאים ל-RoleIt", "Welcome to RoleIt"],
     body: ["המקום שבו שחקנים ומלהקים נפגשים. ככה זה עובד, בחצי דקה.", "Where actors and casting directors meet. Here's how it works, in 30 seconds."],
   },
   {
@@ -47,7 +47,7 @@ const TALENT_STEPS: Step[] = [
 const PRO_STEPS: Step[] = [
   {
     icon: Sparkles, tone: "gold",
-    title: ["ברוכים הבאים ל-CastIt", "Welcome to CastIt"],
+    title: ["ברוכים הבאים ל-RoleIt", "Welcome to RoleIt"],
     body: ["כל הליהוק במקום אחד: פרויקטים, תפקידים, טייפים והחלטות. ככה זה עובד.", "All your casting in one place: projects, roles, tapes and decisions. Here's how it works."],
   },
   {

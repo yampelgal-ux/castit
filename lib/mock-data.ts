@@ -560,7 +560,7 @@ const DEMO_STARS_OF_WEEK: StarRanking[] = [
   { rank: 6, talentId: "t6", category: "Comedy", weeklyLikes: 18400, growth: 56 },
 ];
 
-// Original practice scenes written for CastIt (no copyrighted film dialogue).
+// Original practice scenes written for RoleIt (no copyrighted film dialogue).
 export const SCENES: Scene[] = [
   {
     id: "s1",

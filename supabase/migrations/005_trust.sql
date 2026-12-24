@@ -1,5 +1,5 @@
 -- ════════════════════════════════════════════════════════════════
--- CastIt — Trust: approved casting directors, parent consent for minors,
+-- RoleIt — Trust: approved casting directors, parent consent for minors,
 -- and an admin screen (/admin) to run both plus the reports from 004.
 -- Run AFTER 004_safety.sql. Safe to run more than once.
 --

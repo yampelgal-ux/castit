@@ -175,7 +175,7 @@ export default function RoleDetailPage() {
 
         <TapeReminderCard role={role} project={project} subs={subs} onChanged={reload} />
 
-        {/* Invite actors who aren't on CastIt yet */}
+        {/* Invite actors who aren't on RoleIt yet */}
         <button
           onClick={() => setInviting("whatsapp")}
           className="w-full flex items-center gap-2.5 p-2.5 rounded-2xl bg-bg-elevated border border-border hover:border-gold/40 text-sm text-start"
@@ -185,7 +185,7 @@ export default function RoleDetailPage() {
           </div>
           <div className="flex-1">
             <div className="font-semibold">{L("הזמנה בוואטסאפ", "Invite on WhatsApp")}</div>
-            <div className="text-[0.6875rem] text-text-muted">{L("קישור לשחקנים שעוד לא ב-CastIt", "A link for actors not on CastIt yet")}</div>
+            <div className="text-[0.6875rem] text-text-muted">{L("קישור לשחקנים שעוד לא ב-RoleIt", "A link for actors not on RoleIt yet")}</div>
           </div>
           <ChevronRight className="w-4 h-4 text-text-muted" aria-hidden />
         </button>

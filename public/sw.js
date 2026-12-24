@@ -1,4 +1,4 @@
-/* CastIt service worker — offline support for the installed app.
+/* RoleIt service worker — offline support for the installed app.
  *  • App shell & Next.js static bundles: cache-first (they're content-hashed)
  *  • Pages: network-first, falling back to the last cached copy, then /offline
  *  • Images (Unsplash / Dicebear / own icons): stale-while-revalidate
@@ -127,11 +127,11 @@ self.addEventListener("notificationclick", (event) => {
 // front: the in-app notification already shows it there.
 self.addEventListener("push", (event) => {
   let d = {};
-  try { d = event.data ? event.data.json() : {}; } catch { d = { title: "CastIt", body: event.data ? event.data.text() : "" }; }
+  try { d = event.data ? event.data.json() : {}; } catch { d = { title: "RoleIt", body: event.data ? event.data.text() : "" }; }
   event.waitUntil((async () => {
     const wins = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
     if (wins.some((w) => w.visibilityState === "visible" && w.focused)) return;
-    await self.registration.showNotification(d.title || "CastIt", {
+    await self.registration.showNotification(d.title || "RoleIt", {
       body: d.body || "",
       icon: "/brand/icon-192.png",
       badge: "/brand/icon-192.png",

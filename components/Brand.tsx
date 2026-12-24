@@ -8,7 +8,7 @@ export function Brand({ className, size = "md", mark = true }: { className?: str
     <span className={cn("inline-flex items-center gap-[0.3em] whitespace-nowrap font-display font-bold tracking-tight leading-none", sizes[size], className)} dir="ltr">
       {mark && <LogoMark size={marks[size]} />}
       <span>
-        Cast<span className="ms-[0.06em] px-[0.12em] pb-[0.04em] rounded-[0.16em] bg-hi text-on-hi">It</span>
+        Role<span className="ms-[0.06em] px-[0.12em] pb-[0.04em] rounded-[0.16em] bg-hi text-on-hi">It</span>
       </span>
     </span>
   );

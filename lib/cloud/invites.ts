@@ -1,7 +1,7 @@
 "use client";
 
 // Invite links (Supabase migration 006): a casting director makes a link for a
-// role and sends it on WhatsApp to actors who aren't on CastIt yet. The actor
+// role and sends it on WhatsApp to actors who aren't on RoleIt yet. The actor
 // opens /join/<code>, signs up, and the invite lands in their inbox — the same
 // submission a direct invite would create.
 

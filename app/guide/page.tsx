@@ -112,7 +112,7 @@ export default function GuidePage() {
         <div className="absolute -top-20 -left-16 w-72 h-72 rounded-full bg-plum/20 blur-3xl pointer-events-none" />
         <div className="relative max-w-[560px] mx-auto px-6 pt-12 pb-8">
           <div className="font-display text-4xl font-black tracking-editorial">
-            Cast<span className="text-gold">It</span>
+            Role<span className="text-gold">It</span>
           </div>
           <div className="text-[0.6875rem] uppercase tracking-[0.25em] text-gold font-semibold mt-2">
             מדריך למלהק/ת
@@ -203,7 +203,7 @@ export default function GuidePage() {
             <FolderOpen className="w-4 h-4" /> כניסה לסביבת העבודה
           </Link>
           <div className="mt-6 text-[0.6875rem] text-text-subtle">
-            <span className="font-display text-gold">Cast</span>It · פחות לוגיסטיקה, יותר ליהוק
+            <span className="font-display text-gold">Role</span>It · פחות לוגיסטיקה, יותר ליהוק
           </div>
         </div>
       </div>

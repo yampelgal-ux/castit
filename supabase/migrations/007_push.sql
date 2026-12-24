@@ -1,5 +1,5 @@
 -- ════════════════════════════════════════════════════════════════
--- CastIt — Phone notifications (web push)
+-- RoleIt — Phone notifications (web push)
 -- Each phone that turned notifications on stores its push address here.
 -- The app's server sends a notification only between people who already
 -- talk or share an audition, and never across a block.

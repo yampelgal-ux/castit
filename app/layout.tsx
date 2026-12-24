@@ -24,15 +24,15 @@ const assistant = Assistant({
 
 
 export const metadata: Metadata = {
-  title: "CastIt — Where talent meets opportunity",
+  title: "RoleIt — Where talent meets opportunity",
   description: "The social platform for actors, models, and casting professionals. Discover talent, cast roles, and practice scenes with AI.",
-  applicationName: "CastIt",
+  applicationName: "RoleIt",
   keywords: ["casting", "actors", "talent", "auditions", "self-tape", "AI", "scene partner"],
-  authors: [{ name: "CastIt" }],
-  creator: "CastIt",
+  authors: [{ name: "RoleIt" }],
+  creator: "RoleIt",
   appleWebApp: {
     capable: true,
-    title: "CastIt",
+    title: "RoleIt",
     statusBarStyle: "black-translucent",
     startupImage: [
       { url: "/brand/splash-750x1334.png", media: "(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" },
@@ -49,14 +49,14 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: "CastIt — Where talent meets opportunity",
+    title: "RoleIt — Where talent meets opportunity",
     description: "Discover talent. Cast roles. Practice scenes with AI. Built for the next era of casting.",
     type: "website",
-    siteName: "CastIt",
+    siteName: "RoleIt",
   },
   twitter: {
     card: "summary_large_image",
-    title: "CastIt — Where talent meets opportunity",
+    title: "RoleIt — Where talent meets opportunity",
     description: "Discover talent. Cast roles. Practice scenes with AI.",
   },
   formatDetection: { telephone: false },

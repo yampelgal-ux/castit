@@ -8,7 +8,7 @@ import { DEMO_MODE } from "@/lib/cloud/config";
 
 const KEY = "castit_install_banner_dismissed";
 
-/** Small "get the app" strip on phones that haven't installed CastIt yet. */
+/** Small "get the app" strip on phones that haven't installed RoleIt yet. */
 export function InstallBanner() {
   const { lang } = useT();
   const he = lang === "he";
@@ -31,7 +31,7 @@ export function InstallBanner() {
       <div className="flex items-center gap-3 rounded-2xl bg-bg-elevated border border-border shadow-2xl p-2.5">
         <img src="/brand/icon-192.png" alt="" className="w-10 h-10 rounded-xl" />
         <div className="flex-1 min-w-0">
-          <div className="text-sm font-semibold">{he ? "CastIt בטלפון" : "CastIt on your phone"}</div>
+          <div className="text-sm font-semibold">{he ? "RoleIt בטלפון" : "RoleIt on your phone"}</div>
           <div className="text-[0.6875rem] text-text-muted truncate">{he ? "מסך מלא, אייקון והתראות" : "Full screen, icon and alerts"}</div>
         </div>
         {install.canInstall ? (

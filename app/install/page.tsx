@@ -15,7 +15,7 @@ function detect(): Platform {
   return "desktop";
 }
 
-/** How to put CastIt on the phone's home screen, step by step. */
+/** How to put RoleIt on the phone's home screen, step by step. */
 export default function InstallPage() {
   const { lang } = useT();
   const he = lang === "he";
@@ -51,7 +51,7 @@ export default function InstallPage() {
 
       <div className="text-center mb-8">
         <img src="/brand/icon-192.png" alt="" className="w-20 h-20 rounded-3xl mx-auto shadow-xl" />
-        <h1 className="font-display text-3xl mt-4">{L("הורדת CastIt לטלפון", "Get CastIt on your phone")}</h1>
+        <h1 className="font-display text-3xl mt-4">{L("הורדת RoleIt לטלפון", "Get RoleIt on your phone")}</h1>
         <p className="text-sm text-text-muted mt-2">
           {L("האפליקציה תופיע במסך הבית עם אייקון, תיפתח במסך מלא ותשלח התראות, בדיוק כמו אפליקציה מהחנות.",
              "It sits on your home screen with its own icon, opens full screen and sends alerts, just like an app from the store.")}
@@ -61,7 +61,7 @@ export default function InstallPage() {
       {installed ? (
         <div className="rounded-2xl border border-sage/50 bg-sage/10 p-5 text-center">
           <CheckCircle2 className="w-8 h-8 text-sage mx-auto" aria-hidden />
-          <p className="font-semibold mt-2">{L("CastIt כבר מותקנת במכשיר הזה", "CastIt is already installed on this device")}</p>
+          <p className="font-semibold mt-2">{L("RoleIt כבר מותקנת במכשיר הזה", "RoleIt is already installed on this device")}</p>
         </div>
       ) : (
         <>
@@ -92,7 +92,7 @@ export default function InstallPage() {
               <ol className="space-y-3">
                 <Step n={1} icon={<Share className="w-6 h-6" />}>{L("ב-Safari, לוחצים על כפתור השיתוף בתחתית המסך (ריבוע עם חץ למעלה).", "In Safari, tap the Share button at the bottom (a square with an arrow).")}</Step>
                 <Step n={2} icon={<PlusSquare className="w-6 h-6" />}>{L("גוללים למטה ובוחרים ״הוספה למסך הבית״.", "Scroll down and choose “Add to Home Screen”.")}</Step>
-                <Step n={3} icon={<Smartphone className="w-6 h-6" />}>{L("לוחצים ״הוספה״. האייקון של CastIt יופיע במסך הבית, ומשם פותחים את האפליקציה.", "Tap “Add”. The CastIt icon appears on your home screen; open the app from there.")}</Step>
+                <Step n={3} icon={<Smartphone className="w-6 h-6" />}>{L("לוחצים ״הוספה״. האייקון של RoleIt יופיע במסך הבית, ומשם פותחים את האפליקציה.", "Tap “Add”. The RoleIt icon appears on your home screen; open the app from there.")}</Step>
               </ol>
             </>
           )}
@@ -101,7 +101,7 @@ export default function InstallPage() {
             <ol className="space-y-3">
               <Step n={1} icon={<MoreVertical className="w-6 h-6" />}>{L("ב-Chrome, לוחצים על שלוש הנקודות למעלה.", "In Chrome, tap the three dots at the top.")}</Step>
               <Step n={2} icon={<Download className="w-6 h-6" />}>{L("בוחרים ״התקנת אפליקציה״ (או ״הוספה למסך הבית״).", "Choose “Install app” (or “Add to Home screen”).")}</Step>
-              <Step n={3} icon={<Smartphone className="w-6 h-6" />}>{L("מאשרים. CastIt תופיע עם כל שאר האפליקציות שלך.", "Confirm. CastIt appears with the rest of your apps.")}</Step>
+              <Step n={3} icon={<Smartphone className="w-6 h-6" />}>{L("מאשרים. RoleIt תופיע עם כל שאר האפליקציות שלך.", "Confirm. RoleIt appears with the rest of your apps.")}</Step>
             </ol>
           )}
 
